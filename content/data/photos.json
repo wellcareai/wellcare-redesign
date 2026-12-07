@@ -1,0 +1,186 @@
+{
+  "slots": [
+    {
+      "id": "home.hero",
+      "title": "홈 첫 화면 사진",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/home/hero.jpg",
+      "alt": "웰케어클리닉 접수대"
+    },
+    {
+      "id": "home.shortcut.functional",
+      "title": "바로 가기 · 진료 분야 카드",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/consult-1.jpg",
+      "alt": "웰케어클리닉 진료실",
+      "optional": true
+    },
+    {
+      "id": "home.shortcut.checkup",
+      "title": "바로 가기 · 웰케어 검진 프로그램 카드",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/exam-1.jpg",
+      "alt": "리클라이너와 모니터가 놓인 웰케어클리닉 검사실",
+      "optional": true
+    },
+    {
+      "id": "home.shortcut.special",
+      "title": "바로 가기 · 특수 프로그램 카드",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/programs/site/hbot.jpg",
+      "alt": "웰케어클리닉 고압산소치료 장비",
+      "optional": true
+    },
+    {
+      "id": "home.shortcut.life",
+      "title": "바로 가기 · 웰케어 라이프 카드",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/life-kitchen.jpg",
+      "alt": "웰케어 라이프 4층 키친 클래스 공간",
+      "optional": true
+    },
+    {
+      "id": "home.doctor.kim-kyungchul",
+      "title": "홈 의료진 · 김경철 대표원장",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/home/doctor-kim.jpg",
+      "alt": "김경철 대표원장"
+    },
+    {
+      "id": "home.doctor.yoo-eunhye",
+      "title": "홈 의료진 · 유은혜 원장",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/home/doctor-yoo.jpg",
+      "alt": "유은혜 원장"
+    },
+    {
+      "id": "about.director",
+      "title": "진료 철학 · 대표원장 사진 (인용 옆)",
+      "group": "병원소개",
+      "page": "/about",
+      "src": "/photos/about/kim.jpg",
+      "alt": "김경철 대표원장"
+    },
+    {
+      "id": "doctors.kim-kyungchul",
+      "title": "의료진 소개 · 김경철 대표원장",
+      "group": "의료진 소개",
+      "page": "/about/doctors",
+      "src": "/photos/doctors/kim.png",
+      "alt": "김경철 대표원장"
+    },
+    {
+      "id": "doctors.yoo-eunhye",
+      "title": "의료진 소개 · 유은혜 원장",
+      "group": "의료진 소개",
+      "page": "/about/doctors",
+      "src": "/photos/doctors/yoo.png",
+      "alt": "유은혜 원장"
+    },
+    {
+      "id": "special.hbot",
+      "title": "HBOT 고압산소치료 첫 화면",
+      "group": "특수 프로그램",
+      "page": "/special/hbot",
+      "src": "/photos/programs/site/hbot.jpg",
+      "alt": "좌식형 고압산소치료 챔버",
+      "optional": true
+    },
+    {
+      "id": "special.tms",
+      "title": "TMS 경두개자기자극치료 첫 화면",
+      "group": "특수 프로그램",
+      "page": "/special/tms",
+      "src": "/photos/programs/site/tms.jpg",
+      "alt": "치료 의자에 앉아 TMS 치료를 받는 모습",
+      "optional": true
+    },
+    {
+      "id": "special.pbm",
+      "title": "PBM 광생체조절치료 첫 화면",
+      "group": "특수 프로그램",
+      "page": "/special/pbm",
+      "src": "/photos/programs/site/pbm-helmet.jpg",
+      "alt": "머리에 쓰는 광자극치료 장비",
+      "optional": true
+    },
+    {
+      "id": "special.fmt",
+      "title": "FMT 경구용 분변 미생물 이식 치료 첫 화면",
+      "group": "특수 프로그램",
+      "page": "/special/fmt",
+      "src": "/photos/programs/site/fmt.jpg",
+      "alt": "경구용 FMT 캡슐 병",
+      "optional": true
+    }
+  ],
+  "lists": [
+    {
+      "id": "home.hero.more",
+      "title": "홈 첫 화면 이어지는 사진",
+      "group": "홈",
+      "page": "/",
+      "items": [
+        {
+          "src": "/photos/space/lounge-bar.jpg",
+          "alt": "창가 바 테이블이 이어진 웰케어클리닉 복도"
+        },
+        {
+          "src": "/photos/space/consult-2.jpg",
+          "alt": "창가 책상과 의자가 놓인 웰케어클리닉 진료실"
+        },
+        {
+          "src": "/photos/space/lounge-1.jpg",
+          "alt": "책장과 둥근 창이 있는 웰케어클리닉 라운지"
+        }
+      ]
+    },
+    {
+      "id": "home.space",
+      "title": "홈 진료 공간 넘겨 보기",
+      "group": "홈",
+      "page": "/",
+      "items": [
+        {
+          "src": "/photos/space/lounge-1.jpg",
+          "alt": "책장과 둥근 창이 있는 웰케어클리닉 라운지"
+        },
+        {
+          "src": "/photos/space/consult-3.jpg",
+          "alt": "창가 책상과 소파가 놓인 웰케어클리닉 진료실"
+        },
+        {
+          "src": "/photos/space/exam-3.jpg",
+          "alt": "창가에 검사 의자와 모니터가 놓인 웰케어클리닉 검사실"
+        },
+        {
+          "src": "/photos/space/lounge-bar.jpg",
+          "alt": "창가 바 테이블이 이어진 웰케어클리닉 복도"
+        },
+        {
+          "src": "/photos/space/care-1.jpg",
+          "alt": "침대 두 개와 수액 거치대가 놓인 웰케어클리닉 회복실"
+        },
+        {
+          "src": "/photos/space/exam-2.jpg",
+          "alt": "검사 장비와 책상이 놓인 웰케어클리닉 검사실"
+        },
+        {
+          "src": "/photos/space/lounge-2.jpg",
+          "alt": "창가 자리가 이어진 웰케어클리닉 라운지"
+        },
+        {
+          "src": "/photos/space/consult-2.jpg",
+          "alt": "모니터가 놓인 웰케어클리닉 진료실 책상"
+        }
+      ]
+    }
+  ]
+}

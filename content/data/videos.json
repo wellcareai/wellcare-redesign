@@ -1,0 +1,307 @@
+{
+  "channelUrl": "https://www.youtube.com/user/joyks71",
+  "channelName": "김경철의 웰케어: 잘먹고, 잘자기",
+  "featuredCover": "/photos/hub/featured.jpg",
+  "videos": [
+    {
+      "id": "prwBkmQAXb0",
+      "title": "\"의사로서의 제 꿈은 바로..\" 국내 최초 예방의학 클리닉이 벌써 1년이 되었습니다 I 웰케어 클리닉 1주년 기념 영상",
+      "categories": [
+        "H",
+        "J"
+      ],
+      "pages": [],
+      "held": "제56조 제2항 제3호 또는 제8호. 최상급"
+    },
+    {
+      "id": "WFSbfwTY00g",
+      "title": "국내 최초 예방의학 클리닉 웰케어 클리닉을 소개합니다",
+      "categories": [
+        "H",
+        "J"
+      ],
+      "pages": [],
+      "held": "제56조 제2항 제3호 또는 제8호. 최상급"
+    },
+    {
+      "id": "QqxV9OaCRhM",
+      "title": "이화여대 이지선 교수 \"억울함과 스트레스를 이겨내는 방법\"",
+      "categories": [
+        "H",
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ]
+    },
+    {
+      "id": "jx4GXYhJx2s",
+      "title": "다이어트약 부작용, 다이어트약 처방 (feat. 삭센다)",
+      "categories": [
+        "H",
+        "G"
+      ],
+      "pages": [
+        "glycation"
+      ],
+      "held": "약사법. 전문의약품 이름"
+    },
+    {
+      "id": "mJSmAU7eU7c",
+      "title": "자율신경 주사를 맞으면 두통, 소화불량, 생리통이 멈추는 이유",
+      "categories": [
+        "H",
+        "E"
+      ],
+      "pages": [
+        "autonomic"
+      ],
+      "held": "제56조 제2항 제2호. 치료 효과를 오인하게 할 우려"
+    },
+    {
+      "id": "xzd8FIFjkY8",
+      "title": "자율신경주사란 무엇인가?",
+      "categories": [
+        "H",
+        "E"
+      ],
+      "pages": [
+        "autonomic"
+      ]
+    },
+    {
+      "id": "dkND4vrOePY",
+      "title": "위산저하의 진단에서 치료까지의 모든 것",
+      "categories": [
+        "E",
+        "A"
+      ],
+      "pages": [
+        "autonomic",
+        "fatigue"
+      ]
+    },
+    {
+      "id": "ByWAaX-ewe4",
+      "title": "위산저하증의 세가지 원인",
+      "categories": [
+        "E",
+        "A"
+      ],
+      "pages": [
+        "autonomic",
+        "fatigue"
+      ]
+    },
+    {
+      "id": "UysktgDhhwY",
+      "title": "피곤은 간 때문? 간 해독의 두 단계 솔루션 feat. 글루타티온",
+      "categories": [
+        "H",
+        "A"
+      ],
+      "pages": [
+        "fatigue"
+      ]
+    },
+    {
+      "id": "2VvumxNQZ9E",
+      "title": "내 몸에 맞는 비타민 찾기 - 영양유전체 이야기",
+      "categories": [
+        "D"
+      ],
+      "pages": [
+        "gut"
+      ]
+    },
+    {
+      "id": "6QqPle2jchs",
+      "title": "향후 20년을 결정하는 갱년기에 꼭 먹어야 하는 필수 영양제_개인맞춤 영양으로 질병을 치료한다",
+      "categories": [
+        "D"
+      ],
+      "pages": [
+        "gut"
+      ]
+    },
+    {
+      "id": "hR6FvkQ5hDY",
+      "title": "불필요한 영양제를 줄이고 나에게 딱 필요한 3가지 영양제를 먹자",
+      "categories": [
+        "D"
+      ],
+      "pages": [
+        "gut"
+      ]
+    },
+    {
+      "id": "R_J05iu5uvY",
+      "title": "내게 맞는 좋은 음식을 어떻게 알 수 있을까?",
+      "categories": [
+        "D"
+      ],
+      "pages": [
+        "gut"
+      ]
+    },
+    {
+      "id": "RNNvv7TTd7I",
+      "title": "장은 제 2의 뇌, 장내미생물 건강을 위한 4가지 원칙 feat.마이크로바이옴 NGS 분석",
+      "categories": [
+        "C",
+        "D"
+      ],
+      "pages": [
+        "brain",
+        "gut"
+      ]
+    },
+    {
+      "id": "ae0OlRIWWNw",
+      "title": "불안과 불면증, 꼭 약에 의존해야 될까? I TMS 치료 두번째 이야기",
+      "categories": [
+        "C"
+      ],
+      "pages": [
+        "brain"
+      ]
+    },
+    {
+      "id": "GvpKQfjdybg",
+      "title": "약 없이도 우울증을 치료하는 법 I TMS 치료 첫번째 이야기",
+      "categories": [
+        "C",
+        "B"
+      ],
+      "pages": [
+        "brain",
+        "stress"
+      ],
+      "held": "제56조 제2항 제2호. 치료 효과를 오인하게 할 우려"
+    },
+    {
+      "id": "vwNJjvOV8Ew",
+      "title": "스트레스와 우울증의 AI를 이용한 진단과 TMS 비약물 치료",
+      "categories": [
+        "C",
+        "B"
+      ],
+      "pages": [
+        "brain",
+        "stress"
+      ]
+    },
+    {
+      "id": "qm0F4myu_tM",
+      "title": "당신에게 꼭 맞는 약물,비약물 맞춤 불면 치료",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ]
+    },
+    {
+      "id": "MuWcSP41r88",
+      "title": "당신이 잠을 못자는 것에는 다 이유가 있다. 불면을 부르는 습관과 환경.",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ]
+    },
+    {
+      "id": "V2Mt6WO2jSc",
+      "title": "불면증을 치유하는 영양제 6가지",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ],
+      "held": "제56조 제2항 제2호. 치료 효과를 오인하게 할 우려"
+    },
+    {
+      "id": "FBdEXUyoFr4",
+      "title": "불면을 치료하는 네가지 호르몬들",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ]
+    },
+    {
+      "id": "deN9FsHGThc",
+      "title": "수면제 정말 괜찮을까? - 수면제의 모든 종류와 부작용",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ],
+      "held": "약사법. 전문의약품 이름"
+    },
+    {
+      "id": "KbaHPeoWqK8",
+      "title": "왜 나는 잠을 못잘까? 생체시계와 불면의 원인",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ]
+    },
+    {
+      "id": "5hsrk1CrzXw",
+      "title": "대한민국 꿀잠프로젝트 (1) 불면 치료의 모든 것",
+      "categories": [
+        "B"
+      ],
+      "pages": [
+        "stress"
+      ]
+    },
+    {
+      "id": "O9GOdQzcT0Y",
+      "title": "피로하고 무기력한데 이유를 모르겠어요 - 신경정신피로, 도파민이 열쇠다",
+      "categories": [
+        "A"
+      ],
+      "pages": [
+        "fatigue"
+      ]
+    },
+    {
+      "id": "BJbDzJ-BJzk",
+      "title": "소변유기산 검사를 통해 내게 필요한 영양소 선택하기",
+      "categories": [
+        "A"
+      ],
+      "pages": [
+        "fatigue"
+      ]
+    },
+    {
+      "id": "c4nqLt7Os8k",
+      "title": "당신이 늘 피곤한 이유 - 부신호르몬이란?",
+      "categories": [
+        "A"
+      ],
+      "pages": [
+        "fatigue"
+      ]
+    },
+    {
+      "id": "PTJJzZekpe0",
+      "title": "만성피로 세 가지 원인과 치료법",
+      "categories": [
+        "A"
+      ],
+      "pages": [
+        "fatigue"
+      ]
+    }
+  ]
+}

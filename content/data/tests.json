@@ -1,0 +1,361 @@
+{
+  "groups": [
+    {
+      "id": "autonomic-brain",
+      "label": "자율신경 · 뇌",
+      "items": [
+        {
+          "id": "hrv",
+          "title": "자율신경 (HRV) 검사",
+          "body": [
+            "HRV(Heart Rate Variability) 검사는 심박간격의 변동성을 측정하는 방법입니다. 맥파의 변이와 파동의 측정을 통해 스트레스와 만성피로를 측정합니다.",
+            "또한 교감신경과 부교감신경 등을 측정하여 이에 따른 맞춤 관리를 하게 합니다."
+          ],
+          "programs": [
+            "fatigue",
+            "stress",
+            "brain",
+            "autonomic"
+          ],
+          "image": {
+            "src": "/photos/tests/hrv-device.png",
+            "alt": "자율신경 검사 장비와 손가락 센서"
+          }
+        },
+        {
+          "id": "qeeg",
+          "title": "정량적 뇌파 검사 (QEEG)",
+          "body": [
+            "웰케어클리닉에선 아이메디신의 iSyncBrain 뇌파 장비를 통해 뇌파를 측정합니다."
+          ],
+          "programs": [
+            "stress",
+            "brain"
+          ],
+          "image": {
+            "src": "/photos/tests/qeeg-device.png",
+            "alt": "뇌파 측정 장비"
+          }
+        },
+        {
+          "id": "sleep-band",
+          "title": "스마트밴드를 통한 수면 패턴의 측정",
+          "body": [
+            "핏빗(스마트밴드) 착용을 일주일 동안 하고 난 뒤 어플을 통해 수면 패턴(수면의 양, 깊은 잠과 얕은 잠의 패턴 등)을 파악하여 수면 개선에 대한 계획을 세워 드립니다."
+          ],
+          "programs": [
+            "stress"
+          ],
+          "image": {
+            "src": "/photos/tests/sleep-band.png",
+            "alt": "스마트밴드 수면 기록 화면"
+          }
+        }
+      ]
+    },
+    {
+      "id": "metabolism",
+      "label": "대사 · 영양",
+      "items": [
+        {
+          "id": "organic-acid",
+          "title": "소변유기산 검사",
+          "body": [
+            "소변유기산검사는 소변 내의 유기산 물질을 분석하여 대사 균형 상태를 평가하는 검사입니다. 특히 지방대사, 탄수화물대사, 미토콘드리아대사, 신경전달물질대사, 항산화대사, 간해독 대사를 통해 내게 맞는 영양소를 직접적으로 추천할 수 있는 것이 특징입니다."
+          ],
+          "programs": [
+            "fatigue",
+            "stress",
+            "brain",
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/organic-acid-report.png",
+            "alt": "소변유기산 검사 결과지"
+          }
+        },
+        {
+          "id": "nutrigenome",
+          "title": "영양 유전체 검사",
+          "body": [
+            "개인 맞춤 영양 유전체(20종)을 통해 나에게 선천적으로 부족한 영양소를 파악한 후 맞춤 영양제를 추천합니다."
+          ],
+          "programs": [
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/nutrigenome.png",
+            "alt": "영양 유전체 검사 결과지"
+          }
+        },
+        {
+          "id": "food-igg",
+          "title": "푸드 항체 검사",
+          "body": [
+            "만성 음식물 과민증은 특정 음식물에 대해 우리 몸이 이상 반응(과민성 설사나, 피로감, 피부 알러지 등)을 보이는 것을 말합니다. 혈액을 통해 222종의 만성 음식물에 대한 과민반응을 면역검사인 IgG 검사를 통해 확인합니다."
+          ],
+          "programs": [
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/food-igg.png",
+            "alt": "푸드 항체 검사 안내"
+          }
+        },
+        {
+          "id": "body-composition",
+          "title": "체성분 검사",
+          "body": [
+            "인체의 성분 (수분, 지방, 근육 등) 의 수치와 비만여부를 측정하는 검사"
+          ],
+          "programs": [
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/body-composition.jpg",
+            "alt": "체성분 분석 장비",
+            "fit": "cover"
+          }
+        },
+        {
+          "id": "sarcopenia",
+          "title": "근감소 검사",
+          "body": [
+            "디파이의 안단테핏을 활용한 데이터를 분석하여 정적균형검사, 보행속도검사, 의자에서 일어나기 검사 등으로 종합점수를 산출하여 노화로 일어나는 노쇠의 정도와 근감소증 여부 및 노쇠발생 가능성과 신체나이를 확인하는 검사"
+          ],
+          "programs": [
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/sarcopenia.png",
+            "alt": "근감소 검사 장비"
+          }
+        },
+        {
+          "id": "cgm",
+          "title": "연속혈당측정기 (CGM)",
+          "body": [
+            "혈당 체크를 위해 매번 손끝을 찌르지 않고 피부에 센서를 부착하여 일정 시간마다 연속적으로 혈당을 측정하고 모니터링 할 수 있는 시스템으로 하루 중 혈당수치의 변화, 음식에 따른 혈당수치의 변화 등을 잘 관찰 할 수 있습니다. 본원에서는 리브레와 Dexcom G7 (카카오 파스타) 보유중이며 환자분 개인의 특성에 맞는 처방을 제공하고 있습니다."
+          ],
+          "programs": [
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/cgm-compare.png",
+            "alt": "연속혈당측정기 센서 비교"
+          }
+        },
+        {
+          "id": "age",
+          "title": "당독소 (AGE)",
+          "body": [
+            "당이 인체 조직의 단백질이나 지방에 결합하여 산화스트레스 및 염증 등을 유발하여 다양한 문제를 일으키는데 이를 최종당화산물 또는 당독소라고 합니다."
+          ],
+          "programs": [
+            "fatigue",
+            "glycation"
+          ],
+          "image": {
+            "src": "/photos/tests/age-device.png",
+            "alt": "당독소 측정 장비"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gut",
+      "label": "장",
+      "items": [
+        {
+          "id": "microbiome",
+          "title": "장내미생물 (마이크로바이옴) 검사",
+          "body": [
+            "본원에서는 대변으로 장내 마이크로바이옴을 분석하고, 장유형과 종합장내미생물건강지수(GMHS)를 파악하며 염증수치, 질환별 위험도를 확인합니다. 이에 따른 기능의학적 치료와 장유형에 따른 맞춤형 유산균 등을 선택할 수 있게 합니다."
+          ],
+          "programs": [
+            "gut",
+            "stress"
+          ],
+          "image": {
+            "src": "/photos/tests/microbiome-equipment.png",
+            "alt": "장내미생물 분석 장비"
+          }
+        },
+        {
+          "id": "calprotectin",
+          "title": "대변 칼프로텍틴 (calprotectin) 검사",
+          "body": [
+            "대변의 염증정도를 확인하고, 맞춤형 치료 계획 수립에 도움을 줍니다."
+          ],
+          "programs": [
+            "gut"
+          ],
+          "image": {
+            "src": "/photos/tests/calprotectin.jpg",
+            "alt": "검사 키트",
+            "fit": "cover"
+          }
+        },
+        {
+          "id": "gut-panel",
+          "title": "소변유기산 검사 & 혈액 검사",
+          "body": [
+            "소변유기산의 장내미생물 패널(gut panel) 항목을 확인하고 유해균 및 곰팡이균(진균) 감염여부를 확인하여 치료합니다."
+          ],
+          "programs": [
+            "gut"
+          ],
+          "image": {
+            "src": "/photos/tests/gut-panel.jpg",
+            "alt": "소변과 혈액 검사",
+            "fit": "cover"
+          }
+        },
+        {
+          "id": "helicobacter",
+          "title": "헬리코박터파이로리 항체검사",
+          "body": [
+            "헬리코박터파이로리 감염 의심 환자의 혈청 또는 혈장 검체를 이용함으로써 감염 여부를 신속하게 진단합니다."
+          ],
+          "programs": [
+            "gut"
+          ],
+          "image": {
+            "src": "/photos/tests/helicobacter.jpg",
+            "alt": "항체 검사",
+            "fit": "cover"
+          }
+        },
+        {
+          "id": "gastric-acid",
+          "title": "위산저하증 검사",
+          "body": [
+            "위산분비기능을 검사하여 맞춤형 치료 계획을 수립합니다."
+          ],
+          "programs": [
+            "gut"
+          ],
+          "image": {
+            "src": "/photos/tests/gastric-acid.jpg",
+            "alt": "위산 검사",
+            "fit": "cover"
+          }
+        }
+      ]
+    },
+    {
+      "id": "minerals",
+      "label": "중금속 · 미네랄",
+      "items": [
+        {
+          "id": "hair-mineral",
+          "title": "모발 미네랄 검사",
+          "body": [
+            "모발 미네랄 검사는 모발 채취를 통해 만성적인 중금속 오염과 미네랄의 균형 상태를 확인하여, 질병 예방 및 건강 습관을 증진시킬 수 있습니다."
+          ],
+          "programs": [
+            "brain",
+            "glycation",
+            "detox"
+          ],
+          "image": {
+            "src": "/photos/tests/mineral-table.png",
+            "alt": "모발 미네랄 검사 결과표"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hormone-immune",
+      "label": "호르몬 · 면역",
+      "items": [
+        {
+          "id": "saliva-hormone",
+          "title": "타액 호르몬 (코르티솔과 부신 호르몬) 측정",
+          "body": [
+            "불면의 원인을 알기 위해서 아침, 점심, 오후, 자기 전 4회의 타액호르몬을 측정하여 부신 역전이 있는 지 평가합니다. 불면을 해결하기 위해서는 스트레스를 완화시키고, 오전에 부신 기능을 회복하는 것이 중요합니다."
+          ],
+          "programs": [
+            "stress"
+          ],
+          "image": {
+            "src": "/photos/tests/cortisol-chart.png",
+            "alt": "하루 코티솔 분비 곡선"
+          }
+        },
+        {
+          "id": "adrenal",
+          "title": "부신 호르몬 : cortisol, DHEA",
+          "body": [
+            "코르티솔(cortisol)은 부신 피질에서 분비되는 호르몬으로, 외부 스트레스와 같은 자극에 맞서 몸이 최대의 에너지를 만들어 낼 수 있도록 하는 과정에서 분비됩니다.",
+            "DHEA는 부신 수질에서 만들어지고 몇몇 효소에 의해 대사되어 다른 물질로 전이가 이루어지는데, 남성의 체내에서는 남성호르몬인 테스토스테론으로, 여성에서는 여성호르몬인 에스트로겐으로 각각 전환됩니다."
+          ],
+          "programs": [
+            "fatigue"
+          ],
+          "image": {
+            "src": "/photos/tests/stress-chart.png",
+            "alt": "스트레스에 따른 코티솔 변화 곡선"
+          }
+        },
+        {
+          "id": "sex-hormone",
+          "title": "성 호르몬 : Estradiol, Testosterone",
+          "body": [
+            "여성호르몬 — 여성에 주로 존재하는 성호르몬으로, 에스트로겐 중 가장 강력하고 대표적인 호르몬입니다.",
+            "남성호르몬 — 남성의 대표적인 성(性) 호르몬으로 자신감 형성과 남성 역할의 수행에 기여합니다."
+          ],
+          "programs": [
+            "fatigue"
+          ],
+          "image": {
+            "src": "/photos/tests/meno-chart.png",
+            "alt": "나이에 따른 성호르몬의 변화"
+          }
+        },
+        {
+          "id": "growth-hormone",
+          "title": "성장호르몬",
+          "body": [
+            "성장호르몬은 성장기 발달에 세포 증식의 촉진과 관련해서 중요한 역할을 하고, 성인에게는 신진대사에 효과가 있다고 알려진 호르몬입니다."
+          ],
+          "programs": [
+            "fatigue"
+          ]
+        },
+        {
+          "id": "nk",
+          "title": "NK 면역 검사",
+          "body": [
+            "NK 면역 검사는 우리 몸속의 중요한 방어 세포인 자연살해세포 (Natural Killer)를 말합니다. 암이나 외부의 바이러스가 우리 몸을 공격하면 일차적으로 가장 먼저 싸움을 하며 막아내는 것이 바로 NK 검사입니다. 따라서 NK 검사는 혈액으로 쉽게 할 수 있는 면역 검사라고 할 수 있습니다."
+          ],
+          "programs": [
+            "fatigue"
+          ],
+          "image": {
+            "src": "/photos/tests/nk-chart.png",
+            "alt": "NK 세포 활성도 분포"
+          }
+        }
+      ]
+    }
+  ],
+  "featured": [
+    {
+      "id": "hrv"
+    },
+    {
+      "id": "qeeg"
+    },
+    {
+      "id": "cgm",
+      "image": {
+        "src": "/photos/tests/cgm-photos.png",
+        "alt": "연속혈당측정기 센서와 앱 화면"
+      }
+    },
+    {
+      "id": "sarcopenia"
+    }
+  ]
+}

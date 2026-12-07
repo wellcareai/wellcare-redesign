@@ -1,0 +1,61 @@
+{
+  "name": "웰케어클리닉",
+  "en": "WELLCARE",
+  "enFull": "WELL CARE CLINIC",
+  "legalName": "웰케어의원",
+  "director": "김경철",
+  "telephone": "02-2135-8360",
+  "telephoneDots": "02-2135-8360",
+  "telephoneE164": "+82-2-2135-8360",
+  "fax": "02-2135-8361",
+  "address": {
+    "street": "선릉로 571, 5층",
+    "locality": "강남구",
+    "region": "서울",
+    "country": "KR",
+    "full": "서울 강남구 선릉로 571, 5층 웰케어클리닉 (역삼동 682-23)"
+  },
+  "kakaoChat": "https://pf.kakao.com/_MWcxeb/chat",
+  "kakaoChannel": "https://pf.kakao.com/_MWcxeb",
+  "email": "wellcareclinic@naver.com",
+  "businessNumber": "178-94-01785",
+  "naverPlaceId": "1211828788",
+  "hours": [
+    {
+      "label": "평일",
+      "value": "08:30–17:30"
+    },
+    {
+      "label": "토요일",
+      "value": "08:30–14:00"
+    },
+    {
+      "label": "점심시간",
+      "value": "12:30–13:30"
+    },
+    {
+      "label": "일요일, 공휴일",
+      "value": "휴진"
+    }
+  ],
+  "hoursLine": "평일 08:30–17:30 · 토요일 08:30–14:00 · 일요일, 공휴일 휴진",
+  "social": [
+    {
+      "key": "youtube",
+      "label": "유튜브",
+      "href": "https://www.youtube.com/user/joyks71"
+    },
+    {
+      "key": "blog",
+      "label": "네이버 블로그",
+      "href": "https://blog.naver.com/wellcareclinic"
+    }
+  ],
+  "notices": [
+    {
+      "category": "이벤트",
+      "title": "혈당 CGM 50% 이벤트",
+      "link": ""
+    }
+  ]
+}

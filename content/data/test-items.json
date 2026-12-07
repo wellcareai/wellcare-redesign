@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "slug": "hrv",
+      "name": "자율신경 검사 (HRV)",
+      "how": "편안히 앉은 상태에서 센서를 붙이고 짧은 시간 동안 심박을 측정합니다. 통증 없이 진행됩니다.",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "ages",
+      "name": "당독소 검사 (AGEs)",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "organic-acid",
+      "name": "소변유기산 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "nk-cell",
+      "name": "NK 면역 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "adrenal-hormone",
+      "name": "부신호르몬 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "sex-hormone",
+      "name": "성호르몬 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "growth-hormone",
+      "name": "성장호르몬 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "saliva-hormone",
+      "name": "타액 호르몬 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "qeeg",
+      "name": "정량적 뇌파 검사 (QEEG)",
+      "how": "젤 없이 건식 장비를 머리에 쓰고 편안히 앉아 측정합니다.",
+      "prep": "",
+      "result": "AI 분석 결과지를 당일 받아 보고, 의료진이 결과를 설명해 드립니다.",
+      "cost": []
+    },
+    {
+      "slug": "alzheimer-risk",
+      "name": "알츠하이머 위험 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "genome",
+      "name": "유전체 검사 (테라젠 · EDGC)",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "gut-microbiome",
+      "name": "마이크로바이옴 검사",
+      "how": "",
+      "prep": "병원에서 검사 키트를 받아 집에서 대변을 채취한 뒤, 병원에 가져오시면 됩니다.",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "calprotectin",
+      "name": "대변 칼프로텍틴 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "blood",
+      "name": "혈액검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "helicobacter",
+      "name": "헬리코박터균 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "gastric-acid",
+      "name": "위산저하증 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "hair-mineral",
+      "name": "모발 미네랄 검사",
+      "how": "두피 가까운 뒷머리에서 소량만 채취합니다.",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "body-composition",
+      "name": "체성분 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "food-igg",
+      "name": "푸드 항체 검사",
+      "how": "",
+      "prep": "",
+      "result": "",
+      "cost": []
+    },
+    {
+      "slug": "cgm",
+      "name": "연속혈당측정기 (CGM)",
+      "how": "팔 뒤쪽에 동전만 한 센서를 붙이고, 샤워 · 운동 등 평소 생활을 그대로 하면서 측정합니다.",
+      "prep": "",
+      "result": "",
+      "cost": []
+    }
+  ]
+}

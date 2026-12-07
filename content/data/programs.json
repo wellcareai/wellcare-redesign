@@ -1,0 +1,90 @@
+{
+  "functional": [
+    {
+      "slug": "fatigue",
+      "name": "만성피로 · 면역증강 케어",
+      "short": "만성피로 · 면역증강",
+      "href": "/functional/fatigue",
+      "summary": "쉬어도 남아 있는 피로, 자주 떨어지는 면역력.",
+      "who": "만성피로가 있는데 병원에서 검사를 해도 원인을 못 찾는 경우"
+    },
+    {
+      "slug": "stress",
+      "name": "불면 · 우울 · 뇌건강 케어",
+      "short": "불면 · 우울 · 뇌건강",
+      "href": "/functional/stress",
+      "summary": "잠 · 기분 · 집중력은 뇌와 자율신경, 호르몬이 함께 만드는 리듬입니다.",
+      "who": "급성 스트레스로 인해 불안, 우울, 불면 등을 심하게 경험하는 성인"
+    },
+    {
+      "slug": "gut",
+      "name": "장건강 · 마이크로바이옴 케어",
+      "short": "장건강 · 마이크로바이옴",
+      "href": "/functional/gut",
+      "summary": "장은 소화뿐 아니라 면역 · 기분 · 피부와도 이어져 있습니다.",
+      "who": "장이 안좋아서 내시경 검사를 해봐도 특별한 이상이 없다고 나와 답답하신 분"
+    },
+    {
+      "slug": "autonomic",
+      "name": "자율신경실조 케어",
+      "short": "자율신경실조",
+      "href": "/functional/autonomic",
+      "summary": "심장 · 호흡 · 소화 · 체온을 스스로 조절하는 자율신경.",
+      "who": ""
+    },
+    {
+      "slug": "detox",
+      "name": "해독 · 중금속 케어",
+      "short": "해독 · 중금속",
+      "href": "/functional/detox",
+      "summary": "생활 속에서 조금씩 쌓이는 중금속과 흐트러진 미네랄 균형.",
+      "who": "미네랄 및 중금속 상태를 확인하고 싶은 분"
+    },
+    {
+      "slug": "glycation",
+      "name": "당독소 · 영양 케어",
+      "short": "당독소 · 영양",
+      "href": "/functional/glycation",
+      "summary": "무엇을, 어떻게 먹느냐가 혈당과 당독소, 체중을 만듭니다.",
+      "who": "불필요한 영양제를 너무 많이 섭취하고 있어 맞춤 영양이 필요한 분"
+    }
+  ],
+  "special": [
+    {
+      "slug": "hbot",
+      "name": "HBOT 고압산소치료",
+      "short": "HBOT",
+      "href": "/special/hbot",
+      "summary": "고압 환경에서 순수 산소를 호흡하여 조직의 산소 공급과 회복을 돕습니다.",
+      "who": "피로 회복이 더디다고 느끼는 분",
+      "cost": []
+    },
+    {
+      "slug": "tms",
+      "name": "TMS 경두개자기자극치료",
+      "short": "TMS",
+      "href": "/special/tms",
+      "summary": "집중·수면·정서의 변화, 뇌 신경회로의 조절을 도와줍니다.",
+      "who": "기분 저하, 의욕 감소와 무기력이 지속되는 경우",
+      "cost": []
+    },
+    {
+      "slug": "pbm",
+      "name": "PBM 광생체조절치료",
+      "short": "PBM",
+      "href": "/special/pbm",
+      "summary": "특정 파장의 빛으로 세포의 에너지 대사를 자극하여 회복과 염증 조절을 돕습니다.",
+      "who": "집중력 저하, 브레인포그가 반복되는 분",
+      "cost": []
+    },
+    {
+      "slug": "fmt",
+      "name": "FMT 경구용 분변 미생물 이식 치료",
+      "short": "FMT",
+      "href": "/special/fmt",
+      "summary": "건강한 공여자의 장내미생물을 경구 캡슐로 이식하여 장 생태계의 회복을 돕습니다.",
+      "who": "잦은 설사, 복부 불편감이 지속되는 분",
+      "cost": []
+    }
+  ]
+}
