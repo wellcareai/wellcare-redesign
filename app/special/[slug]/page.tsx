@@ -51,7 +51,7 @@ export default async function SpecialDetail({ params }: Props) {
       <FaqBand items={faq} tone="sand" />
       {program.cost?.some((c) => c.value.trim()) && (
         <div className="wrap py-14">
-          <PriceSlot prices={program.cost} className="max-w-[560px]" />
+          <PriceSlot prices={program.cost} title="비용" className="max-w-[560px]" />
         </div>
       )}
     </>

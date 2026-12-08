@@ -457,14 +457,15 @@ export function TierCard({ n, name, en, target, base, tests, desc, cost }: { n: 
 
 export type Price = { kind: string; label: string; value: string };
 
-export function PriceSlot({ prices, className = "" }: { prices: Price[]; className?: string }) {
+/** 비용 칸. 값이 없으면 그리지 않는다. title 을 주면 칸 위에 작은 제목(12-08: 바닥글 앞에 상자만 덩그러니 놓이지 않게) */
+export function PriceSlot({ prices, className = "", title }: { prices: Price[]; className?: string; title?: string }) {
   const filled = prices.filter((p) => p.value.trim());
   if (filled.length === 0) return null;
-  return (
-    <dl className={`flex flex-col rounded-card bg-paper p-5 md:p-6 ${className}`}>
+  const box = (
+    <dl className={`flex flex-col rounded-card bg-paper p-5 md:p-6 ${title ? "" : className}`}>
       <dt className="sr-only">비용</dt>
       {filled.map((p, i) => (
-        <dd key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
+        <dd key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line py-3 first-of-type:border-t-0 first-of-type:pt-0 last:pb-0">
           <span className="flex items-center gap-2 text-body text-primary">
             {p.kind && <span className="rounded-sm border border-line-muted px-2 py-0.5 text-label text-secondary">{p.kind}</span>}
             {p.label}
@@ -473,5 +474,12 @@ export function PriceSlot({ prices, className = "" }: { prices: Price[]; classNa
         </dd>
       ))}
     </dl>
+  );
+  if (!title) return box;
+  return (
+    <div className={`flex flex-col gap-4 ${className}`}>
+      <h2 className="text-h3 text-primary">{title}</h2>
+      {box}
+    </div>
   );
 }

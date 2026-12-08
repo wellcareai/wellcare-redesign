@@ -80,7 +80,7 @@ export default async function TestPage({ params }: Props) {
           </dl>
         )}
 
-        <PriceSlot prices={item.cost} className="max-w-[560px]" />
+        <PriceSlot prices={item.cost} title="비용" className="max-w-[560px]" />
         </div>
       </div>
 

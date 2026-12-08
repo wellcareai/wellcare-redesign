@@ -22,6 +22,7 @@ const GROUPS = {
   doctors: "의료진",
   videos: "웰케어TV",
   books: "저서",
+  prices: "비용",
 } as const;
 
 export const DOCS: DocMeta[] = [
@@ -70,6 +71,13 @@ export const DOCS: DocMeta[] = [
     group: GROUPS.clinic,
     note: "글이 하나라도 있으면 /news 와 글 쪽이 열립니다. slug 는 영문 주소(예: sleep-and-cortisol), category 는 증상 · 검사 · 용어 · 생활 중 하나, date 는 2026-12-04 형식, youtube 는 원장님 영상 id 나 주소(비우면 채널 링크). 메뉴에 넣는 것은 따로 요청해 주세요.",
   },
+  {
+    id: "non-covered",
+    path: "content/data/non-covered.json",
+    title: "비급여 진료비용 고지",
+    group: GROUPS.prices,
+    note: "바닥글 '비급여고지' 쪽의 표. 금액은 원 단위 숫자만(쉼표 없이). 최소와 최대가 같으면 한 금액, 다르면 '최소 ~ 최대'로 보입니다. 표를 고치면 고지 기준일도 함께 바꿔 주세요.",
+  },
   { id: "tests", path: "content/data/tests.json", title: "기능의학 검사 전체 (옛 쪽 · 화면에 안 씀)", group: GROUPS.tests, note: "옛 /functional/tests 쪽 원고. 지금은 진료 분야로 이동해 화면에 쓰이지 않습니다." },
   { id: "doctors", path: "content/data/doctors.json", title: "의료진", group: GROUPS.doctors, note: "학력·경력·진료표. week 의 평일은 종일/오전/오후/휴진, sat 은 토요 진료 주차입니다." },
   { id: "videos", path: "content/data/videos.json", title: "웰케어TV 영상", group: GROUPS.videos, note: "유튜브 id 와 제목. 썸네일은 public/videos/<id>.jpg 에 따로 넣어야 합니다." },
@@ -86,7 +94,8 @@ export function findDoc(id: string): DocMeta | undefined {
 
 /* ───────── 저장소 ───────── */
 
-const REPO = process.env.GITHUB_REPO ?? "wellcareai/wellcareclinic-website";
+// 12-08: v2(이 저장소)가 기본. v1(wellcareclinic-website)에 잘못 저장되지 않게
+const REPO = process.env.GITHUB_REPO ?? "wellcareai/wellcare-redesign";
 const BRANCH = process.env.GITHUB_BRANCH ?? "main";
 
 function ghToken(): string | undefined {
