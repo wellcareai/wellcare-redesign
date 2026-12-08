@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { HeroSlide } from "@/lib/hero";
-import { SPLASH_CLASS, SPLASH_LIFT_EVENT } from "@/lib/splash";
 
 /**
  * 홈 첫 화면 공간 사진 — 2026-12-06. 병원 실사 여러 장을 조용히 넘겨 보여 준다.
@@ -17,7 +16,6 @@ import { SPLASH_CLASS, SPLASH_LIFT_EVENT } from "@/lib/splash";
  * - WCAG 2.2.2: 5초 넘게 자동으로 움직이므로 멈춤 버튼은 꼭 둔다. 화면 밖이거나 탭이 숨으면 저절로 쉰다.
  * - 움직임 줄이기 설정: 자동 넘김 · 멈춤 버튼 · 가림막 없음(첫 장 고정).
  * - 첫 장만 먼저(priority) 받고, 나머지는 첫 장이 그려진 뒤에 붙인다.
- * - 홈 첫 진입 인트로(components/Splash.tsx)가 떠 있으면 그동안 타이머를 세우고, 인트로가 걷히기 시작할 때부터 7초를 센다.
  * 시간 · 곡선 토큰: globals.css "첫 화면" 절(--hero-slide, --hero-wipe, --ease-hero).
  */
 
@@ -41,7 +39,6 @@ export default function HeroSlides({
   const [onScreen, setOnScreen] = useState(true);
   const [pageShown, setPageShown] = useState(true);
   const [rest, setRest] = useState(false);
-  const [held, setHeld] = useState(false);
   const many = slides.length > 1;
 
   // 움직임 줄이기 — 처음 값과 바뀔 때 모두 반영
@@ -68,20 +65,6 @@ export default function HeroSlides({
     };
   }, []);
 
-  // 첫 진입 인트로(Splash)가 떠 있는 동안은 첫 장 7초를 세지 않는다 — 걷히기 시작할 때부터 센다. 신호를 못 받아도 5초 뒤에는 푼다
-  useEffect(() => {
-    if (!document.documentElement.classList.contains(SPLASH_CLASS)) return;
-    const hold = (v: boolean) => setHeld(v);
-    hold(true);
-    const release = () => hold(false);
-    window.addEventListener(SPLASH_LIFT_EVENT, release);
-    const t = window.setTimeout(release, 5000);
-    return () => {
-      window.removeEventListener(SPLASH_LIFT_EVENT, release);
-      window.clearTimeout(t);
-    };
-  }, []);
-
   // 첫 장이 자리 잡은 뒤 나머지 사진을 붙인다
   useEffect(() => {
     if (!many) return;
@@ -90,7 +73,7 @@ export default function HeroSlides({
   }, [many]);
 
   const auto = many && !reduced;
-  const running = auto && playing && onScreen && pageShown && !held;
+  const running = auto && playing && onScreen && pageShown;
 
   const next = () => {
     setRest(true);

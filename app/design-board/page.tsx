@@ -13,7 +13,6 @@ import { ArticleBody, ArticleCard } from "@/components/Articles";
 import PhotoSlotCard from "@/components/admin/PhotoSlotCard";
 import HeroSlides from "@/components/HeroSlides";
 import { ColumnCard } from "@/components/Columns";
-import Splash from "@/components/Splash";
 import type { Article } from "@/lib/articles";
 
 /**
@@ -485,47 +484,6 @@ export default function DesignBoard() {
             </div>
           </div>
           <p className="text-small text-secondary">사진 모서리 14 (자동). 카드 안 위쪽 사진은 media-flat 으로 빼고 카드가 깎는다.</p>
-        </section>
-
-        <section className="flex flex-col gap-5">
-          <h2 className="text-h2">첫 진입 인트로 (Splash · 2026-12-06 로고 영상 v2 연출)</h2>
-          <p className="text-body text-secondary">
-            이 탭에서 홈에 처음 들어올 때만 한 번 나옵니다(다른 쪽에서 들어오거나 새로고침하면 없음, 움직임 줄이기 설정이면 없음). 어두운 바탕(#0E1317) 가운데 W 마크가 크게: 가는 네온 선이 먼저 그려지고 → 실제 로고 리본이 뒤따라 채워지고 → 둘레에 은은한 청록 빛 → W 가 작아지며 위로, 아래에 &lsquo;웰케어의원&rsquo;과 로고의 &lsquo;WellCare Clinic&rsquo; 글자가 가운데에서 양옆으로 드러나고 → 전체가 위로 걷히며 첫 화면이 드러납니다.
-            로고는 원본 그림 그대로를 잘라 씁니다(마크 · 글자판, 어두운 바탕용 흰 글자판). 네온 빛은 이 인트로 안에서만 씁니다. 건너뛰기 버튼은 없습니다(12-06 대표 지시). 아무 곳 클릭 · Esc · Enter 로 바로 걷힙니다. 아래 견본은 걷히기 전 끝 상태이고 &lsquo;다시 보기&rsquo;로 재생합니다.
-            크기: 처음 W 폭 = 화면 폭 78%(최대 800, 화면 높이 이내), 끝 W = 0.733 배, 한글 = 그 10%(40~84px, Pretendard 700), 영문 글자판 높이 = 4.5%(18~38px).
-          </p>
-          <Splash demo />
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] border-t border-line-strong text-left text-body">
-              <thead>
-                <tr className="border-b border-line text-small text-secondary">
-                  <th className="py-3 pr-4 font-semibold">시간(초)</th>
-                  <th className="py-3 pr-4 font-semibold">무엇이</th>
-                  <th className="py-3 font-semibold">값</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["0 ~ 0.2", "어두운 바탕만", "화면 전체(머리말 위까지), #0E1317"],
-                  ["0.2 ~ 1.3", "가운데 큰 W 에 네온 선 그리기", "선 #A6F5EA · 굵기 2.2(마크 좌표) · 청록 빛 번짐"],
-                  ["0.35 ~ 1.45", "실제 로고 리본이 뒤따라 채워짐", "W 가운데 선을 굵기 72 로 그린 마스크가 열림"],
-                  ["1.35 ~ 1.55", "원본 마크로 겹쳐 바뀜", "마스크 없는 원본 그림(끝 상태 = 원본 그대로)"],
-                  ["1.45 ~ 1.75", "네온 선 사라짐", "투명도 1 → 0"],
-                  ["1.4 ~ 1.9", "W 둘레 청록 빛", "번짐 0 → W 폭의 2.75%(800 에서 22px), 투명도 0.4. 깜빡임 없음"],
-                  ["1.8 ~ 2.4", "W 가 작아지며 위로", "1.364 배 → 1 배(= 처음의 0.733 배), 아래 묶음 높이의 절반만큼 위로"],
-                  ["2.05 ~ 2.6", "‘웰케어의원’", "가운데에서 양옆으로 드러나며 16px 올라옴"],
-                  ["2.3 ~ 2.8", "‘WellCare Clinic’(로고 글자판)", "가운데에서 양옆으로"],
-                  ["2.95 ~ 3.65", "전체가 위로 걷힘", "동시에 첫 화면 사진 열림 시작, 첫 장 7초도 이때부터"],
-                ].map(([t, what, v]) => (
-                  <tr key={t} className="border-b border-line">
-                    <td className="py-3 pr-4 font-semibold tabular-nums text-primary">{t}</td>
-                    <td className="py-3 pr-4 text-primary">{what}</td>
-                    <td className="py-3 text-secondary">{v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </section>
 
         <section className="flex flex-col gap-5">

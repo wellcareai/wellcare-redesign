@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { CLINIC, SITE_URL } from "@/lib/clinic";
 import { clinicJsonLd } from "@/lib/schema";
-import { SPLASH_INIT_SCRIPT } from "@/lib/splash";
 import { COLOR_PREVIEW, DEFAULT_THEME, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -40,8 +39,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" className="h-full" data-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        {/* 홈 첫 진입 인트로 조건(홈 · 세션 첫 방문 · 움직임 줄이기 아님) — 첫 그림 전에 html 에 표시를 붙인다(lib/splash.ts) */}
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />

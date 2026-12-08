@@ -3,7 +3,6 @@ import CardRail from "@/components/CardRail";
 import HomeColumns from "@/components/Columns";
 import HeroSlides from "@/components/HeroSlides";
 import IntroReveal from "@/components/IntroReveal";
-import Splash from "@/components/Splash";
 import { HoursList, LineBlock, NoticeList, ShortcutTiles, StepRow, type Shortcut } from "@/components/blocks";
 import VisitMap from "@/components/VisitMap";
 import { SectionHead, SubwayIcon, TextLink } from "@/components/ui";
@@ -47,9 +46,6 @@ const HERO_TITLE = ["당신의", "인생", "오후를", "함께합니다"];
 export default function Home() {
   return (
     <>
-      {/* 0. 첫 진입 인트로 — 이 탭에서 홈에 처음 들어올 때만(lib/splash.ts). 그 밖에는 그려지지 않는다(display none) */}
-      <Splash />
-
       {/*
        * 1. 첫 화면 — 사진만 크게(사진 위 글 · 막 없음). 병원 실사 넉 장이 가림막으로 바뀌고, 멈춤 버튼만 사진 왼쪽 아래 모서리(HeroSlides).
        * 2026-12-06 대표 "사진 밑에 순서 나오는 게 별로" → 사진 아래 공간 안내 줄을 없앴다.
