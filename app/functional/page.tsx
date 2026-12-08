@@ -29,7 +29,7 @@ export default function FunctionalPage() {
                 href={p.href}
                 className="group flex h-full min-h-[200px] flex-col gap-3 rounded-card bg-paper p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:p-7"
               >
-                <h2 className="text-[20px] font-bold leading-[1.4] text-primary md:text-[24px] group-hover:text-accent">{p.name}</h2>
+                <h2 className="text-[22px] font-bold leading-[1.4] text-primary md:text-[24px] group-hover:text-accent">{p.name}</h2>
                 <p className="flex-1 text-body-16 text-secondary">{getCare(p.slug)?.lead[0]}</p>
                 <span className="inline-flex items-center gap-2 text-small font-semibold text-accent">
                   자세히 보기

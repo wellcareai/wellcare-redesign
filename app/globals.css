@@ -8,7 +8,13 @@
 @theme static {
   /* 2026-10-26 피그마 변경: 본문 Asta Sans(300/400/500/600), 워드마크 Pretendard Medium */
   --font-sans: "Asta Sans", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --font-logo: "Pretendard", "Asta Sans", "Apple SD Gothic Neo", sans-serif;
+  --font-logo: "Pretendard Variable", "Pretendard", "Asta Sans", "Apple SD Gothic Neo", sans-serif;
+  /*
+   * 2026-12-07 헬로웰 톤 — 서체를 역할별로 나눈다(레퍼런스 실측: 제목 Pretendard Variable, 영문 라벨 Inter, 본문 Asta Sans).
+   * display · h1 · h2 · h3 · lead 는 --font-display, 영문 대문자 라벨(label-en)은 --font-en. 본문은 --font-sans 그대로.
+   */
+  --font-display: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-en: "Inter", "Pretendard Variable", "Pretendard", sans-serif;
 
   --color-*: initial;
   --color-white: #ffffff;
@@ -21,7 +27,7 @@
    */
   /* Text */
   --color-primary: #1d2226;
-  --color-secondary: #3d4449;
+  --color-secondary: #50565c; /* 2026-12-07 헬로웰 톤: 본문 보조 회색을 한 단계 밝게(흰 바탕 7.3) */
   --color-tertiary: #5b636a;
   --color-accent: #2b5a8c; /* 흰 바탕 7.13, tint 위 6.22 */
   --color-ondark: #ffffff;
@@ -37,6 +43,8 @@
   --color-brand: #1f3a5f; /* 흰 글자 대비 11.49 */
   --color-band: #22406a;
   --color-ink: #1d2226;
+  /* 2026-12-07 헬로웰 톤: 바닥글 바탕(거의 검정) */
+  --color-night: #111315;
   --color-chip: #8a9bb0;
   --color-overlay: #1f1c1a;
   /* 카카오톡 버튼만 카카오 노란색 (2026-11-28 병원 요청) */
@@ -82,88 +90,111 @@
 /*
  * 타이포 계단 — 2026-12-05 G1(design-1205.md 4절), PC / 모바일:
  * display 56/34 · h1 44/30 · h2 36/26 · h3 21/18 · lead 19/17 · body-16(긴 본문) 17/16 · body 16 · small 14.
- * 14px 아래는 없다(caption · eyebrow · label 도 14). 굵기는 본문 500, 제목(h1 · h2 · display · h3 · lead) 700 — 2026-12-06 레퍼런스 적용으로 800 → 700(대표 결정 대기).
+ * 2026-12-07 큰 글씨(50~70대 이용, 병원 요청): 한 단계 키움 — h3 24/20 · lead 21/19 · large 20 · body 18 · body-16 19/18 · small · caption · eyebrow · label 16 · 영문 라벨 15/14.
+ * 16px 아래 글자는 없다(영문 대문자 라벨만 15/14 — 대문자 · 굵게라 실제 글자 높이는 한글 16 보다 크다). 본문 줄간격 1.7. 굵기는 본문 500, 제목(h1 · h2 · display · h3 · lead) 700 — 2026-12-06 레퍼런스 적용으로 800 → 700(대표 결정 대기).
  */
 @utility text-display {
-  font-size: clamp(34px, 3.9vw, 56px);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  /* 2026-12-07 헬로웰 톤: 큰 문장은 가는 굵기(레퍼런스 brand 문장 38px · 300) */
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 400; /* 1280 미만은 획이 너무 가늘어 400, 1280 이상 300 (12-07 리뷰) */
+  @media (width >= 80rem) {
+    font-weight: 300;
+  }
+  line-height: 1.36;
+  letter-spacing: -0.025em;
 }
 @utility text-h1 {
-  font-size: clamp(30px, 3.05vw, 44px);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
 }
 @utility text-h2 {
-  font-size: clamp(26px, 2.5vw, 36px);
-  font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: -0.02em;
+  /* 레퍼런스 구간 문장(lead-ko) 25.6px · 600 · 자간 -0.035em · 줄간 1.55 를 조금 키운 값 */
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
 }
 @utility text-h3 {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: 24px;
+  }
+}
+@utility text-lead {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: -0.02em;
   @media (width >= 48rem) {
     font-size: 21px;
   }
 }
-@utility text-lead {
-  font-size: 17px;
-  font-weight: 700;
+@utility text-large {
+  font-size: 20px;
+  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+@utility text-body {
+  font-size: 18px;
+  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
   line-height: 1.7;
+  letter-spacing: -0.01em;
+}
+@utility text-body-16 {
+  font-size: 18px;
+  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
+  line-height: 1.75;
   letter-spacing: -0.01em;
   @media (width >= 48rem) {
     font-size: 19px;
   }
 }
-@utility text-large {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-}
-@utility text-body {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-}
-@utility text-body-16 {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.75;
-  letter-spacing: -0.01em;
-  @media (width >= 48rem) {
-    font-size: 17px;
-  }
-}
 @utility text-small {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
   line-height: 1.5;
   letter-spacing: 0;
 }
 @utility text-caption {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;
 }
 @utility text-eyebrow {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;
 }
 @utility text-label {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;
+}
+/* 2026-12-07 헬로웰 톤: 영문 대문자 라벨 — 레퍼런스 eyebrow-en(Inter 16 · 700 · 0.04em) */
+@utility label-en {
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 15px;
+  }
 }
 
 /*
@@ -199,7 +230,7 @@
 
 /* 아이브로우 — Accent 색 */
 @utility eyebrow {
-  font-size: 14px;
+  font-size: 16px; /* 12-07 큰 글씨 */
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: 0;
@@ -219,7 +250,7 @@
   border-radius: var(--radius-btn);
   background-color: var(--btn-bg, var(--color-white));
   color: var(--btn-fg, var(--color-primary));
-  font-size: 16px;
+  font-size: 18px; /* 12-07 큰 글씨 */
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -239,7 +270,7 @@
   min-height: 40px;
   padding: 8px 16px;
   gap: 6px;
-  font-size: 14px;
+  font-size: 16px; /* 12-07 큰 글씨 */
   letter-spacing: 0;
 }
 @utility btn-lg {
@@ -353,7 +384,7 @@
   padding: 6px 12px;
   background-color: var(--color-tint);
   color: var(--color-primary);
-  font-size: 14px;
+  font-size: 16px; /* 12-07 큰 글씨 */
   line-height: 1.5;
   letter-spacing: 0;
   white-space: nowrap;
@@ -365,7 +396,7 @@
   padding: 8px 16px 8px 14px;
   border: 1px solid var(--color-brand);
   color: var(--color-primary);
-  font-size: 14px;
+  font-size: 16px; /* 12-07 큰 글씨 */
   line-height: 1.5;
   letter-spacing: 0;
   white-space: nowrap;
@@ -373,7 +404,8 @@
 
 /*
  * 쪽 전환 — 쪽을 열 때 첫 제목 묶음(작은 머리 → h1 → 설명 → 버튼)만 짧게 한 번 나타난다(8px, 0.45s, 0.05s 간격).
- * 2026-12-06 언슬롭: 쪽 전체가 떠오르던 것과 구간마다 걸리던 떠오름(reveal)은 없앴다. 본문은 처음부터 제자리.
+ * 2026-12-06 언슬롭: 쪽 전체가 떠오르던 것과 구간마다 걸리던 떠오름(reveal)은 없앴다.
+ * 2026-12-07 헬로웰 톤: 구간 글 떠오름은 레퍼런스 값으로 다시 넣었다 — 바로 아래 "구간 글 떠오름" 절.
  * 홈 첫 화면은 아래 "첫 화면 모션" 절이 따로 맡는다. `app/template.tsx` 가 경로마다 `page-enter` 를 다시 마운트한다.
  */
 @keyframes page-in {
@@ -411,12 +443,35 @@
 }
 
 /*
+ * 구간 글 떠오름 — 2026-12-07 헬로웰 톤. 레퍼런스 .reveal 을 잰 값 그대로: 24px 아래 · 투명 → 제자리, 0.9s, 지연 없음(글마다 따로 화면에 들어올 때).
+ * 글에 `.reveal` 을 붙이면 components/Reveals.tsx 가 처음 그릴 때 화면 아래에 있는 것에만 data-armed 를 걸고, 들어오면 data-inview 로 넘긴다(한 번).
+ * 숨김은 data-armed 가 있을 때만 — 자바스크립트가 없거나 늦어도, 첫 화면에 이미 보이던 글도 처음부터 보인다. 움직임 줄이기에서는 없음.
+ * 붙인 곳: SectionHead(작은 머리 · 제목 · 링크), 홈 바로 가기 타일 글(PC), 병원 소개 글 · 첫 진료 단계 · 의료진 · 소식 · 칼럼(카드는 하나씩) · 오시는 길.
+ * 사진(진료 공간 줄 등) · 첫 화면 · 소개 블록에는 걸지 않는다 — 레퍼런스도 사진은 띄우지 않고, 첫 화면 · 소개는 각자 모션이 따로 있다.
+ * 키보드 초점이 들어오면 바로 보인다(Reveals 의 focusin + 아래 :focus-within).
+ */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal[data-armed] {
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+    }
+    .reveal[data-armed]:not([data-inview], :focus-within) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
+
+/*
  * 첫 화면 — 2026-12-06 레퍼런스(헬로웰, plan/ref-hellowell-1206.md) 적용. 부품은 components/HeroSlides.tsx.
  * 사진만 크게: 사진 위 글 · 막이 없다. 제목 · 글자 링크는 사진 아래 소개 블록(app/page.tsx). 사진 아래 공간 안내 줄은 대표 지적으로 없앴고(12-06), 멈춤 버튼만 사진 왼쪽 아래 모서리.
  * 토큰: --hero-slide 7s(한 장, HeroSlides 가 넣음) · --hero-wipe 1.4s(가림막 전환) · --ease-hero(등장 · 전환 곡선).
  * 1) 등장(한 번): 사진이 안쪽 둥근 판에서 칸 가득으로 열린다(1.5s). 투명도를 쓰지 않아 첫 그림이 늦어지지 않는다.
- * 2) 전환: 새 장이 이전 장 위에서 오른쪽 → 왼쪽으로 열리는 가림막(clip-path), 장마다 1.08 → 1 로 아주 느리게 확대 해제.
- *    넘김 시점 = 보이지 않는 타이머(.hero-timer)가 끝났을 때. data-running 이 없으면(멈춤 · 화면 밖 · 탭 숨김) 타이머와 확대가 같이 멈춘다.
+ * 2) 전환: 새 장이 이전 장 위에서 오른쪽 → 왼쪽으로 열리는 가림막(clip-path).
+ *    2026-12-07 장마다 걸던 1.08 → 1 확대 해제(hero-kb)는 없앴다 — 사진이 원본보다 더 늘어나 보여 화질이 깨져 보였다. 사진은 늘 제 크기(1배).
+ *    넘김 시점 = 보이지 않는 타이머(.hero-timer)가 끝났을 때. data-running 이 없으면(멈춤 · 화면 밖 · 탭 숨김) 타이머가 멈춘다.
  * 3) 스크롤: 첫 화면을 떠날 때 사진만 칸 안에서 느리게 내려간다(시차). 스크롤 연동 CSS 를 지원하는 브라우저에서만.
  * 움직임 줄이기: 위 세 가지 모두 없음(자동 넘김 없음, 첫 장 고정). 멈춤 버튼도 그리지 않는다.
  */
@@ -427,10 +482,6 @@
 @keyframes hero-wipe {
   from { clip-path: inset(0 0 0 100%); }
   to { clip-path: inset(0 0 0 0); }
-}
-@keyframes hero-kb {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
 }
 @keyframes hero-bar {
   from { transform: scaleX(0); }
@@ -508,38 +559,42 @@
   }
 
   /*
-   * 멈춤 버튼 — 사진 왼쪽 아래 모서리에 작게(2026-12-06 공간 안내 줄 삭제 후). 흰 원 + 먹색 그림이라 어떤 사진 위에서도 보인다.
-   * 누르는 영역 44. 왼쪽 = 컨테이너 왼쪽 선. 1024 이상에서는 화면 왼쪽 아래 '색 시안' 버튼(확인용, 16 + 약 64)과 겹치지 않게 최소 96.
-   * 오른쪽 아래는 떠 있는 카카오톡 원 자리라 쓰지 않는다.
+   * 멈춤 버튼 — 2026-12-07 사진 오른쪽 아래로 옮기고 작게(왼쪽 아래 흰 원이 뜬금없다는 지적).
+   * 보이는 크기 32(반투명 먹색 원 + 흰 그림, 밝은 사진 위에서도 3:1 이상), 누르는 영역은 ::after 로 44.
+   * 오른쪽 = 컨테이너 오른쪽 선. 768 이상에서는 화면 오른쪽 아래에 떠 있는 카카오톡 원(오른쪽 12~24 + 폭 약 64)과 겹치지 않게 최소 104.
    */
   .hero-toggle {
     position: absolute;
     z-index: 3;
-    left: var(--container-pad);
+    right: var(--container-pad);
     bottom: 16px;
     display: flex;
-    width: 44px;
-    height: 44px;
+    width: 32px;
+    height: 32px;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(29 34 38 / 0.14);
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.92);
-    color: var(--color-primary);
+    background: rgb(17 19 21 / 0.55);
+    color: var(--color-white);
     cursor: pointer;
-    transition: background-color 0.16s, border-color 0.16s;
+    transition: background-color 0.16s;
+  }
+  .hero-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
   }
   .hero-toggle:hover {
-    background: var(--color-white);
-    border-color: var(--color-ink);
+    background: rgb(17 19 21 / 0.8);
   }
   .hero-toggle:focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-white);
     outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-ink);
   }
-  @media (width >= 64rem) {
+  @media (width >= 48rem) {
     .hero-toggle {
-      left: max(96px, (100% - var(--container-site)) / 2);
+      right: max(104px, (100% - var(--container-site)) / 2);
       bottom: 24px;
     }
   }
@@ -550,12 +605,6 @@
     }
     .hero-slide[data-wipe] {
       animation: hero-wipe var(--hero-wipe) var(--ease-hero) both;
-    }
-    .hero-slide:is([data-state="active"], [data-state="prev"]) .hero-photo {
-      animation: hero-kb calc(var(--hero-slide, 7s) + var(--hero-wipe)) linear both paused;
-    }
-    .hero[data-running] .hero-slide .hero-photo {
-      animation-play-state: running;
     }
   }
 
@@ -716,26 +765,23 @@
 }
 
 /*
- * 첫 진입 인트로(스플래시) — 2026-12-06 대표 지시. 같은 날 로고 영상 v2(../logo-video/logo2.html, 어두운 바탕)와 같은 연출로 바꿨다.
+ * 첫 진입 인트로(스플래시) — 2026-12-06 대표 지시(로고가 네온처럼 그려지고 → 히어로). 2026-12-07 화질 · 연출 다시 짬(사용자 "퀄리티 높여").
  * 부품 components/Splash.tsx, 조건 lib/splash.ts(<head> 스크립트가 html 에 splash-on · splash-run 을 붙인다: 홈 · 세션 첫 방문 · 움직임 줄이기 아님).
  * 네온 빛 번짐은 대표가 직접 지정한 것이라 이 인트로 안에서만 쓴다(다른 곳의 '빛 번짐 금지'는 그대로).
- * 타이밍(초): 0 어두운 바탕(#0E1317) → 0.2~1.3 가운데 큰 W 에 가는 네온 선 그리기 → 0.35~1.45 실제 로고 리본이 뒤따라 채워짐(마스크)
- *   → 1.35~1.55 마스크 없는 원본 마크로 겹쳐 바뀜 · 1.45~1.75 선 사라짐 → 1.4~1.9 W 둘레 청록 빛(깜빡임 없음)
- *   → 1.8~2.4 W 가 0.733 배로 줄며 위로 → 2.05~2.6 '웰케어의원' · 2.3~2.8 로고의 'WellCare Clinic' 글자가 가운데에서 양옆으로
- *   → 2.95~3.65 전체가 위로 걷힘(끝에 visibility hidden — 자바스크립트가 죽어도 사라지고 클릭을 막지 않는다).
- * 크기: --wd = 처음 W 폭(화면 폭 78% · 최대 800 · 화면 높이 이내). 끝 W = 0.733 배, 한글 = wd 의 10%(40~84px), 영문 글자판 높이 = wd 의 4.5%(18~38px).
- * 끝 상태(애니메이션 없음) = 작아진 원본 마크 + 빛 + 이름 두 줄. 디자인보드 견본(.splash-demo)은 이 끝 상태로 서 있다가 data-play 로 다시 돈다.
- * 걷히는 순간에 맞춰 첫 화면 등장(hero-curtain) · 모바일 소개 제목 등장을 2.95초 늦춘다(splash-run). 건너뛰면(splash-skip) 그 자리에서 새로 시작한다.
+ * 12-07 에 바꾼 것: 944px 그림을 5배 늘려 흐리던 마크 → 벡터 외곽선(clipPath) + 4배 업스케일 그림 채움. 가운데 근사선 네온 → 실제 외곽선을 따라 그리는 네온.
+ *   굵은 선 마스크로 채우던 것(덩어리가 먼저 보임) → 외곽선이 다 그려질 즈음 리본이 한 번에 차오름. 글자는 가운데서 양옆 → 아래에서 한 줄씩. 영문은 벡터. 3.65s → 3.1s.
+ * 타이밍(초): 0.15~1.6 W 외곽선 네온 그리기(1.3 부터 사라짐) → 0.9~1.5 리본 차오름 → 1.1~1.7 W 둘레 청록 빛
+ *   → 1.45~2.1 W 가 0.6 배로 줄며 위로 → 1.75 '웰케어의원' · 1.85 'WellCare Clinic' 이 아래에서 떠오름(0.7)
+ *   → 2.5~3.1 전체가 위로 걷힘(끝에 visibility hidden — 자바스크립트가 죽어도 사라지고 클릭을 막지 않는다).
+ * 크기: --wd = 처음 W 폭(화면 폭 60% · 최대 560 · 화면 높이 62% 이내). 끝 W = 0.6 배, 한글 = wd 의 8.5%(34~56px), 영문 높이 = wd 의 4%(16~28px).
+ * 끝 상태(애니메이션 없음) = 작아진 마크 + 빛 + 이름 두 줄. 디자인보드 견본(.splash-demo)은 이 끝 상태로 서 있다가 data-play 로 다시 돈다.
+ * 걷히는 순간에 맞춰 첫 화면 등장(hero-curtain) · 모바일 소개 제목 등장을 늦춘다(splash-run). 건너뛰면(splash-skip) 그 자리에서 새로 시작한다.
  */
 @keyframes splash-line {
-  0% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  71% { stroke-dashoffset: 0; opacity: 1; animation-timing-function: linear; }
-  80.6% { stroke-dashoffset: 0; opacity: 1; }
+  0% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  70% { stroke-dashoffset: 0; opacity: 1; animation-timing-function: linear; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes splash-fill {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
 }
 @keyframes splash-show {
   from { opacity: 0; }
@@ -743,21 +789,15 @@
 }
 @keyframes splash-glow {
   from { filter: drop-shadow(0 0 0 rgb(61 214 192 / 0)); }
-  to { filter: drop-shadow(0 0 calc(var(--wd) * 0.0275) rgb(61 214 192 / 0.4)); }
+  to { filter: drop-shadow(0 0 calc(var(--wd) * 0.03) rgb(61 214 192 / 0.35)); }
 }
 @keyframes splash-settle {
-  from { transform: translateY(var(--dy)) scale(1.364); }
+  from { transform: translateY(var(--dy)) scale(1.6667); }
   to { transform: none; }
 }
-@keyframes splash-ko {
-  0% { clip-path: inset(-10% 50% -10% 50%); transform: translateY(16px); opacity: 0; }
-  40% { opacity: 1; }
-  100% { clip-path: inset(-10% 0 -10% 0); transform: none; opacity: 1; }
-}
-@keyframes splash-en {
-  0% { clip-path: inset(0 50% 0 50%); opacity: 0; }
-  40% { opacity: 1; }
-  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+@keyframes splash-rise {
+  from { transform: translateY(110%); }
+  to { transform: none; }
 }
 @keyframes splash-lift {
   from { clip-path: inset(0 0 0 0); visibility: visible; }
@@ -795,13 +835,13 @@
     overflow: hidden;
     background: #0e1317;
     color: var(--color-white);
-    --wd: min(78vw, 800px, 100svh);
-    --ko: clamp(40px, calc(var(--wd) * 0.1), 84px);
-    --en-h: clamp(18px, calc(var(--wd) * 0.045), 38px);
+    --wd: min(80vw, 560px, 62svh); /* 12-08 리뷰: 모바일 W 140 → 약 190px. PC 는 560 그대로 */
+    --ko: clamp(34px, calc(var(--wd) * 0.085), 56px);
+    --en-h: clamp(16px, calc(var(--wd) * 0.04), 28px);
     --g1: calc(var(--wd) * 0.07);
-    --g2: max(14px, calc(var(--wd) * 0.04));
-    /* 처음에 W 를 화면 한가운데로 내려 두는 거리 = 아래 묶음(간격 + 한글 + 간격 + 영문) 높이의 절반 */
-    --dy: calc((var(--g1) + var(--ko) + var(--g2) + var(--en-h)) / 2);
+    --g2: max(12px, calc(var(--wd) * 0.03));
+    /* 처음에 W 를 화면 한가운데로 내려 두는 거리 = 아래 묶음(간격 + 한글 줄 + 간격 + 영문) 높이의 절반 */
+    --dy: calc((var(--g1) + var(--ko) * 1.2 + var(--g2) + var(--en-h)) / 2);
   }
   html.splash-on .splash,
   .splash-demo {
@@ -821,86 +861,83 @@
     align-items: center;
   }
   .splash-mark {
-    width: calc(var(--wd) * 0.7333);
-    aspect-ratio: 290 / 160;
+    width: calc(var(--wd) * 0.6);
+    aspect-ratio: 1136 / 640;
   }
   .splash-w {
     display: block;
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: drop-shadow(0 0 calc(var(--wd) * 0.0275) rgb(61 214 192 / 0.4));
+    filter: drop-shadow(0 0 calc(var(--wd) * 0.03) rgb(61 214 192 / 0.35));
   }
-  /* 마스크 안의 굵은 선 — 다 그려진 상태(끝)가 기본 */
-  .splash-fill {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 72;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 0;
-  }
+  /* 네온 외곽선 — 굵기는 경로 단위(potrace 좌표 = 화면의 0.1 배 축소 전) 60 ≈ 처음 크기(560px)에서 약 3px. 다 그려진 뒤 사라진 상태가 기본.
+   * vector-effect: non-scaling-stroke 는 쓰지 않는다 — 그러면 pathLength 가 무시돼 선이 처음부터 다 보인다 */
   .splash-line {
     fill: none;
     stroke: #a6f5ea;
-    stroke-width: 2.2;
-    stroke-linecap: round;
+    stroke-width: 60;
     stroke-linejoin: round;
     stroke-dasharray: 1 1;
     stroke-dashoffset: 0;
     opacity: 0;
-    filter: drop-shadow(0 0 1px rgb(166 245 234 / 0.9)) drop-shadow(0 0 3.5px rgb(95 214 196 / 0.75));
+  }
+  /* 네온 빛 번짐 — 변환 없는 감싸개에 건다. 0.1 배 변환이 걸린 경로에 걸면 번짐 반경도 0.1 배가 돼 빛이 사라진다(12-07 리뷰).
+   * 반경은 viewBox 단위(가로 1136 → 화면 약 336px, 약 0.3 배)라 마크 크기를 따라 줄고 는다 */
+  .splash-line-glow {
+    filter: drop-shadow(0 0 7px rgb(166 245 234 / 0.95)) drop-shadow(0 0 32px rgb(95 214 196 / 0.9));
+  }
+  /* 이름 줄 — 줄마다 넘침을 가려 아래에서 한 줄씩 떠오른다 */
+  .splash-name {
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .splash-name > * {
+    display: block;
+  }
+  .splash-name-ko {
+    margin-top: var(--g1);
   }
   .splash-ko {
-    margin: var(--g1) 0 0;
+    margin: 0;
     color: var(--color-white);
     font-family: var(--font-logo);
     font-size: var(--ko);
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.2;
     letter-spacing: -0.02em;
   }
-  /* 원본 로고 그림에서 'WellCare Clinic' 글자 영역(x 303~944, y 48~112)만 잘라 보인다 */
-  .splash-en {
-    width: calc(var(--en-h) * 641 / 64);
-    height: var(--en-h);
+  .splash-name-en {
     margin-top: var(--g2);
-    background-image: url("/logo/wellcare-white.png");
-    background-repeat: no-repeat;
-    background-size: calc(var(--en-h) * 944 / 64) calc(var(--en-h) * 160 / 64);
-    background-position: calc(var(--en-h) * -303 / 64) calc(var(--en-h) * -48 / 64);
+  }
+  .splash-en {
+    height: var(--en-h);
+    width: auto;
   }
   /* 재생 — 실제 인트로(html.splash-on)와 보드 견본(data-play)이 같은 연출 */
   :is(html.splash-on .splash, .splash[data-play]) .splash-line {
-    animation: splash-line 1.55s linear 0.2s both;
-  }
-  :is(html.splash-on .splash, .splash[data-play]) .splash-fill {
-    animation: splash-fill 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+    animation: splash-line 1.45s linear 0.15s both;
   }
   :is(html.splash-on .splash, .splash[data-play]) .splash-ribbon {
-    animation: splash-show 0.01s linear 0.35s both;
-  }
-  :is(html.splash-on .splash, .splash[data-play]) .splash-ribbon-full {
-    animation: splash-show 0.2s var(--ease-page) 1.35s both;
+    animation: splash-show 0.6s var(--ease-page) 0.9s both;
   }
   :is(html.splash-on .splash, .splash[data-play]) .splash-w {
-    animation: splash-glow 0.5s var(--ease-page) 1.4s both;
+    animation: splash-glow 0.6s var(--ease-page) 1.1s both;
   }
   :is(html.splash-on .splash, .splash[data-play]) .splash-mark {
-    animation: splash-settle 0.6s cubic-bezier(0.65, 0, 0.35, 1) 1.8s both;
+    animation: splash-settle 0.65s cubic-bezier(0.65, 0, 0.35, 1) 1.45s both;
   }
   :is(html.splash-on .splash, .splash[data-play]) .splash-ko {
-    animation: splash-ko 0.55s var(--ease-hero) 2.05s both;
+    animation: splash-rise 0.7s var(--ease-hero) 1.75s both;
   }
   :is(html.splash-on .splash, .splash[data-play]) .splash-en {
-    animation: splash-en 0.5s var(--ease-hero) 2.3s both;
+    animation: splash-rise 0.7s var(--ease-hero) 1.85s both;
   }
   html.splash-on .splash {
-    animation: splash-lift 0.7s var(--ease-hero) 2.95s both;
+    animation: splash-lift 0.6s var(--ease-hero) 2.5s both;
   }
   html.splash-on .splash-in {
-    animation: splash-in-up 0.7s var(--ease-hero) 2.95s both;
+    animation: splash-in-up 0.6s var(--ease-hero) 2.5s both;
   }
   html.splash-skip .splash:not(.splash-demo) {
     animation: splash-lift-skip 0.5s var(--ease-hero) both;
@@ -909,10 +946,10 @@
     animation: none;
   }
 
-  /* 인트로 밑의 첫 화면 — 걷히는 순간(2.95s)에 맞춰 등장을 늦춘다. 건너뛰면 그 자리에서 새로 시작 */
+  /* 인트로 밑의 첫 화면 — 걷히는 순간(2.5s)에 맞춰 등장을 늦춘다. 건너뛰면 그 자리에서 새로 시작 */
   @media (prefers-reduced-motion: no-preference) {
     html.splash-run .hero-media-in {
-      animation-delay: 2.95s;
+      animation-delay: 2.5s;
     }
     html.splash-skip .hero-media-in {
       animation: hero-curtain-skip 1.5s var(--ease-hero) both;
@@ -921,7 +958,7 @@
   @media (prefers-reduced-motion: no-preference) and (width < 64rem) {
     html.splash-run .page-enter .intro .intro-rise,
     html.splash-run .intro .intro-word > span {
-      animation-delay: calc(var(--d, 0s) + 3.2s);
+      animation-delay: calc(var(--d, 0s) + 2.75s);
     }
     html.splash-skip .page-enter .intro .intro-rise {
       animation: intro-rise-skip 0.8s var(--ease-hero) both;
@@ -950,6 +987,7 @@
   @media (min-width: 1024px) {
     :root {
       --container-pad: 40px;
+      --header-h: 80px; /* 2026-12-07 헬로웰 톤: 레퍼런스 머리말 80 */
     }
   }
 

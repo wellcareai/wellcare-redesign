@@ -14,8 +14,9 @@ import "./globals.css";
  * 서체 — 피그마 2026-10-26: 본문 Asta Sans(구글 폰트, next/font 목록에 없음), 워드마크 Pretendard(jsDelivr).
  * 둘 다 next/font 가 못 받아서 <link> 로 건다.
  */
-const ASTA_SANS = "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap";
-const PRETENDARD = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css";
+// 2026-12-07 헬로웰 톤: 영문 라벨용 Inter 를 같은 요청에 붙인다
+const ASTA_SANS = "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&family=Inter:wght@700&display=swap";
+const PRETENDARD = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

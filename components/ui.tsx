@@ -169,14 +169,15 @@ export function SectionHead({
 }) {
   const center = align === "center";
   return (
-    <div className={`${center ? "flex flex-col items-center gap-2 text-center" : "flex flex-wrap items-end justify-between gap-x-6 gap-y-1 md:gap-x-8"} ${className}`}>
-      <div className="flex flex-col gap-2">
-        {eyebrow && <p className="text-caption font-bold text-accent">{eyebrow}</p>}
-        <h2 id={id} className="text-h2 text-primary">
+    <div className={`${center ? "flex flex-col items-center gap-3 text-center" : "flex flex-wrap items-end justify-between gap-x-6 gap-y-1 md:gap-x-8"} ${className}`}>
+      <div className={`flex flex-col gap-3 ${center ? "items-center" : ""}`}>
+        {/* 2026-12-07 헬로웰 톤: 작은 머리는 영문 대문자 라벨(Inter) — 레퍼런스 eyebrow-en */}
+        {eyebrow && <p className="reveal label-en text-primary">{eyebrow}</p>}
+        <h2 id={id} className="reveal text-h2 text-primary">
           {title}
         </h2>
       </div>
-      {link && <TextLink link={link} className={center ? "" : "-mb-2 md:mb-0"} />}
+      {link && <TextLink link={link} className={`reveal ${center ? "" : "-mb-2 md:mb-0"}`} />}
     </div>
   );
 }
@@ -187,7 +188,7 @@ export function SectionHead({
  * size="lg"(18px)는 홈 소개 블록 · 바로 가기 타일, 기본(16px)은 구간 머리.
  */
 export function TextLink({ link, size = "md", className = "" }: { link: HeadLink; size?: "md" | "lg"; className?: string }) {
-  const cls = `tlink inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-sm font-bold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${size === "lg" ? "text-[18px] leading-[1.5]" : "text-body"} ${className}`;
+  const cls = `tlink inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-sm font-bold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${size === "lg" ? "text-[18px] leading-[1.5] md:text-[19px]" : "text-body"} ${className}`;
   if (link.external) {
     return (
       <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>

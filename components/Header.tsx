@@ -35,9 +35,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-base">
       {/* 2026-12-05 G1: 사이트 컨테이너(wrap, 1200)에 맞춰 로고가 본문과 같은 왼쪽 선에 선다 */}
-      <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-4">
+      <div className="mx-auto flex h-[var(--header-h)] w-full max-w-[1520px] items-center justify-between gap-4 px-[var(--container-pad)] lg:px-10">
         <Logo />
-        <nav ref={nav} className="hidden h-full items-stretch text-body text-primary lg:flex xl:gap-2" aria-label="주 메뉴">
+        <nav ref={nav} className="hidden h-full items-stretch text-body text-primary lg:flex xl:gap-4" aria-label="주 메뉴">
           {NAV.map((m, i) => {
             const here = isMenuActive(m, pathname);
             return (
@@ -45,7 +45,7 @@ export default function Header() {
                 <Link
                   href={m.href}
                   aria-current={here ? "page" : undefined}
-                  className={`relative flex h-full items-center whitespace-nowrap px-3 font-medium transition-colors xl:px-4 hover:text-accent group-focus-within:text-accent ${
+                  className={`relative flex h-full items-center whitespace-nowrap px-3 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-[-0.02em] xl:text-[18px] transition-colors xl:px-4 hover:text-accent group-focus-within:text-accent ${
                     here ? "text-accent" : ""
                   }`}
                 >

@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // 2026-12-07 첫 화면 사진만 품질 90(HeroSlides). 나머지는 기본 75
+  images: { qualities: [75, 90] },
   agentRules: false,
   partialPrefetching: true,
   // 관리자 사진 올리기(작업 F) — 브라우저가 4MB 이하 JPEG 로 줄여 보낸다. 서버 액션 기본 한도 1MB 를 넘으므로 여유 있게.
