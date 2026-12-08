@@ -91,7 +91,7 @@
  * 타이포 계단 — 2026-12-05 G1(design-1205.md 4절), PC / 모바일:
  * display 56/34 · h1 44/30 · h2 36/26 · h3 21/18 · lead 19/17 · body-16(긴 본문) 17/16 · body 16 · small 14.
  * 2026-12-07 큰 글씨(50~70대 이용, 병원 요청): 한 단계 키움 — h3 24/20 · lead 21/19 · large 20 · body 18 · body-16 19/18 · small · caption · eyebrow · label 16 · 영문 라벨 15/14.
- * 16px 아래 글자는 없다(영문 대문자 라벨만 15/14 — 대문자 · 굵게라 실제 글자 높이는 한글 16 보다 크다). 본문 줄간격 1.7. 굵기는 본문 500, 제목(h1 · h2 · display · h3 · lead) 700 — 2026-12-06 레퍼런스 적용으로 800 → 700(대표 결정 대기).
+ * 16px 아래 글자는 없다(영문 대문자 라벨만 15/14 — 대문자 · 굵게라 실제 글자 높이는 한글 16 보다 크다). 본문 줄간격 1.7. 굵기(12-08 위계 벌림): 주제목 h1 · h2 700, 소제목 h3 · lead 600, 본문(large · body · body-16 · small) 400, 작은 라벨(caption · eyebrow · label) 500. display 는 가는 300/400.
  */
 @utility text-display {
   /* 2026-12-07 헬로웰 톤: 큰 문장은 가는 굵기(레퍼런스 brand 문장 38px · 300) */
@@ -107,7 +107,7 @@
 @utility text-h1 {
   font-family: var(--font-display);
   font-size: clamp(28px, 2.6vw, 38px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.42;
   letter-spacing: -0.03em;
 }
@@ -115,7 +115,7 @@
   /* 레퍼런스 구간 문장(lead-ko) 25.6px · 600 · 자간 -0.035em · 줄간 1.55 를 조금 키운 값 */
   font-family: var(--font-display);
   font-size: clamp(24px, 2.1vw, 30px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.035em;
 }
@@ -141,19 +141,19 @@
 }
 @utility text-large {
   font-size: 20px;
-  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
+  font-weight: 400; /* 12-08: 제목 700 · 소제목 600 · 본문 400 으로 위계 벌림(크기는 그대로) */
   line-height: 1.5;
   letter-spacing: -0.01em;
 }
 @utility text-body {
   font-size: 18px;
-  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
+  font-weight: 400; /* 12-08: 제목 700 · 소제목 600 · 본문 400 으로 위계 벌림(크기는 그대로) */
   line-height: 1.7;
   letter-spacing: -0.01em;
 }
 @utility text-body-16 {
   font-size: 18px;
-  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
+  font-weight: 400; /* 12-08: 제목 700 · 소제목 600 · 본문 400 으로 위계 벌림(크기는 그대로) */
   line-height: 1.75;
   letter-spacing: -0.01em;
   @media (width >= 48rem) {
@@ -162,7 +162,7 @@
 }
 @utility text-small {
   font-size: 16px;
-  font-weight: 500; /* 12-07 리뷰: 50~70대 가독성 — 굵기는 500 유지, 색만 한 단계 밝게 */
+  font-weight: 400; /* 12-08: 제목 700 · 소제목 600 · 본문 400 으로 위계 벌림(크기는 그대로) */
   line-height: 1.5;
   letter-spacing: 0;
 }
@@ -598,6 +598,12 @@
       bottom: 24px;
     }
   }
+  /* 12-08: 1024 이상은 떠 있는 것이 전화 + 카카오톡 묶음 카드(오른쪽 24 + 폭 192)라 그만큼 더 비킨다 */
+  @media (width >= 64rem) {
+    .hero-toggle {
+      right: max(232px, (100% - var(--container-site)) / 2);
+    }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .hero-media-in {
@@ -854,14 +860,49 @@
 
   body {
     font-family: var(--font-sans);
-    /* Asta Sans 가변 굵기 — 2026-11-29 대표 "폰트 더 굵게": 450 → 500 */
-    font-weight: 500;
+    /* Asta Sans 가변 굵기 — 12-08 "주제목 · 부제목 · 내용 굵기를 다르게": 본문 500 → 400 (제목 700 · 소제목 600) */
+    font-weight: 400;
     letter-spacing: -0.01em;
     background-color: var(--color-base);
     color: var(--color-primary);
     -webkit-font-smoothing: antialiased;
     word-break: keep-all;
     overflow-wrap: anywhere;
+  }
+
+  /*
+   * 외국어 안내 쪽(/en · /zh · /ja, 2026-12-08) — 글을 감싼 lang 요소에 건다.
+   * 중국어 · 일본어는 한글 글꼴(Asta Sans · Pretendard)에 글자가 없어 한국식 한자 모양이 섞이지 않게 그 언어의 시스템 글꼴만 쓴다.
+   * 낱말 사이 띄어쓰기가 없는 언어라 keep-all(한국어 어절 단위 줄바꿈)을 푼다.
+   */
+  [lang="zh-Hans"] {
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  [lang="ja"] {
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+    --font-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  }
+  [lang="zh-Hans"],
+  [lang="ja"] {
+    font-family: var(--font-sans);
+    word-break: normal;
+    overflow-wrap: break-word;
+    line-break: strict;
+    letter-spacing: 0;
+  }
+  /* 일본어 제목은 문절 단위로 줄을 바꾼다(지원 브라우저만) — '午 / 後' 처럼 낱말 가운데서 끊기지 않게 */
+  [lang="ja"] :is(h1, h2, h3) {
+    word-break: auto-phrase;
+  }
+  [lang="en"] {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  /* 외국어 쪽 안에 한국어를 그대로 둔 곳(주소 등)은 한국어 규칙으로 되돌린다 */
+  :is([lang="zh-Hans"], [lang="ja"], [lang="en"]) [lang="ko"] {
+    font-family: "Asta Sans", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
   }
 
   /* 2026-11-28 대표 요청: 제목은 굵게 (윔클리닉 제목 굵기 참고). 원래 Light 300 */

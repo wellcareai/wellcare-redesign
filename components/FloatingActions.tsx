@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CLINIC } from "@/lib/clinic";
+import { HTML_LANG, UI, localeOf } from "@/lib/i18n";
 
 /**
  * 화면에 떠 있는 버튼 (2026-11-16 수정 요청, 2026-11-28 정리).
@@ -15,6 +16,9 @@ import { CLINIC } from "@/lib/clinic";
  *  - 모바일: 화면 아래 고정 띠 한 줄(세 칸). 본문은 띠 높이만큼 아래 여백을 두어 가리지 않는다(globals.css `quick-bar`).
  *    2026-12-06 대표 "하단 버튼 3개 좀 나눠지게": 세 칸을 따로 떨어진 버튼(높이 48, 모서리 12, 사이 8)으로. 카카오 노랑 · 나머지 흰 바탕 + 회색 테두리. 띠 높이 8 + 48 + 8 = 64.
  *  - PC: 오른쪽 원 세 개는 그대로, 바닥글(footer)이 화면에 들어오면 숨는다.
+ * 2026-12-08 사용자 "챗봇도 이런 식으로, 디자인은 좀 다르게"(헬로웰의 전화 + 카카오톡 묶음 카드 참고):
+ *  - 1024 이상: 원 대신 두 칸 묶음 카드 하나(폭 192, 모서리 14, 그림자 없음). 위 = 먹색 칸 '전화 상담' + 번호, 아래 = 카카오 노랑 칸 '카카오톡 상담'.
+ *    오시는 길 원은 PC 에서 뺐다(머리말 메뉴 · 홈 구간에 있다). 768~1023 은 카카오톡 원 하나, 모바일 아래 띠는 그대로.
  */
 
 const ICON = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", "aria-hidden": true } as const;
@@ -67,26 +71,56 @@ export default function FloatingActions() {
 
   if (pathname.startsWith("/admin")) return null;
 
+  // 2026-12-08: 외국어 안내 쪽(/en · /zh · /ja)에서는 이름표만 그 언어로, 번호는 국가번호 붙여서. '오시는 길'은 그 쪽의 구간으로
+  const locale = localeOf(pathname);
+  const ui = locale ? UI[locale] : null;
+  const items = ui
+    ? [
+        { ...ITEMS[0], label: ui.bar.kakao },
+        { ...ITEMS[1], label: ui.bar.phone },
+        { ...ITEMS[2], label: ui.bar.location, href: `/${locale}#location`, external: true },
+      ]
+    : ITEMS;
+
   return (
     <nav
-      aria-label="빠른 연결"
+      lang={locale ? HTML_LANG[locale] : undefined}
+      aria-label={ui ? ui.quick : "빠른 연결"}
       className={`quick-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-base px-3 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] md:inset-x-auto md:px-0 md:pt-0 md:bottom-8 md:right-6 md:border-0 md:bg-transparent md:pb-0 md:transition-opacity min-[1360px]:right-3 ${
         nearFooter ? "md:pointer-events-none md:opacity-0" : ""
       }`}
     >
-      {/*
-       * 2026-12-05 G1: PC 는 컨테이너(1200) 바깥 여백에 들어가게 64px 원을 오른쪽 아래 세로로(1440 기준 여백 120 안).
-       * 화면 폭 1360 미만이면 여백이 좁아 카카오톡 하나만 남긴다 — 전화는 머리말, 오시는 길은 홈 구간 · 메뉴에 있다.
-       */}
-      <ul className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-2">
-        {ITEMS.map((it) => {
+      {/* 1024 이상 = 묶음 카드(전화 | 카카오톡), 768~1023 = 카카오톡 원 하나, 모바일 = 아래 띠 세 칸 */}
+      <div className="hidden w-max min-w-[192px] flex-col overflow-hidden rounded-[14px] border border-ink/10 lg:flex">
+        <a
+          href={`tel:${CLINIC.telephoneE164}`}
+          className="flex items-center gap-3 bg-ink px-4 py-3.5 text-white transition-colors hover:bg-[#2a3137] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+        >
+          {ITEMS[1].icon}
+          <span className="flex flex-col leading-[1.25]">
+            <span className="text-[16px] font-medium text-white/80">{ui ? ui.phoneLabel : "전화 상담"}</span>
+            <span className={`whitespace-nowrap font-bold tabular-nums tracking-[-0.01em] ${ui ? "text-[16px]" : "text-[18px]"}`}>{ui ? CLINIC.telephoneE164 : CLINIC.telephone}</span>
+          </span>
+        </a>
+        <a
+          href={CLINIC.kakaoChat}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 bg-kakao px-4 py-3.5 text-[17px] font-bold text-black/85 transition-colors hover:bg-[#f5dc00] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink [&_svg]:text-black"
+        >
+          {ITEMS[0].icon}
+          <span>{ui ? ui.kakaoLabel : "카카오톡 상담"}</span>
+        </a>
+      </div>
+      <ul className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-2 lg:hidden">
+        {items.map((it) => {
           const cls = `flex h-12 items-center justify-center gap-2 rounded-[var(--radius-btn)] border text-small font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:size-16 md:flex-col md:gap-0.5 md:rounded-pill md:border md:leading-none md:tracking-[-0.02em] ${
             it.solid
               ? "border-kakao bg-kakao text-black/85 hover:bg-[#f5dc00] md:border-kakao md:hover:border-[#f5dc00] [&_svg]:text-black"
               : "border-line-muted bg-white text-primary hover:border-brand hover:text-accent md:border-line-muted md:bg-white md:hover:border-brand"
           }`;
           return (
-            <li key={it.label} className={it.solid ? "" : "md:hidden min-[1360px]:block"}>
+            <li key={it.label} className={it.solid ? "" : "md:hidden"}>
               {it.external ? (
                 <a href={it.href} className={cls} {...(it.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {it.icon}

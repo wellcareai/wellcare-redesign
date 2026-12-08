@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { CLINIC, SOCIAL } from "@/lib/clinic";
+import { CLINIC_NAME_INTL, HTML_LANG, UI, localeOf, type Locale } from "@/lib/i18n";
 import { FOOTER_LINKS } from "@/lib/nav";
 
 /** 사업자 정보 한 줄 — 값은 clinic.json 그대로 */
@@ -44,6 +48,9 @@ function SocialIcon({ k }: { k: (typeof SOCIAL)[number]["key"] }) {
  * 찾는 순서(어디 · 전화 · 언제)가 먼저, 사업자 정보는 작게. 값은 전부 clinic.json 그대로.
  */
 export default function Footer() {
+  // 2026-12-08: 외국어 안내 쪽에서는 그 언어 바닥글 — 주소로 언어를 알아야 해서 클라이언트 부품이 됐다(서버에서도 그대로 그려진다)
+  const locale = localeOf(usePathname());
+  if (locale) return <IntlFooter locale={locale} />;
   return (
     // 2026-12-07 헬로웰 톤: 레퍼런스 바닥글처럼 왼쪽 병원 이름 | 오른쪽에 주소 · 사업자 정보 · 메뉴 · 전화 · 저작권을 세로로 쌓는다
     <footer className="bg-night text-white">
@@ -104,6 +111,76 @@ export default function Footer() {
               ))}
             </div>
           </div>
+
+          <p className="border-t border-white/15 pt-5 text-white/60">Copyright ⓒ WellCare Clinic</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/** 외국어 안내 쪽 바닥글 — 같은 틀에 그 언어 이름표. 사업자 정보 값(상호 · 대표원장)은 등록된 한글 그대로 */
+function IntlFooter({ locale }: { locale: Locale }) {
+  const ui = UI[locale];
+  const f = ui.footer;
+  const legal: [string, string, boolean][] = [
+    [f.legal.name, CLINIC.legalName, true],
+    [f.legal.director, CLINIC.director, true],
+    [f.legal.biz, CLINIC.businessNumber, false],
+    [f.legal.fax, CLINIC.fax, false],
+    [f.legal.email, CLINIC.email, false],
+  ];
+  const links = [
+    { href: "/", label: f.korean },
+    { href: "/terms", label: f.terms },
+    { href: "/privacy", label: f.privacy },
+  ];
+  return (
+    <footer lang={HTML_LANG[locale]} className="bg-night text-white">
+      <div className="wrap grid gap-10 pb-12 pt-14 lg:grid-cols-12 lg:gap-6 lg:pb-20 lg:pt-20">
+        <div className="lg:col-span-4">
+          <Link href={`/${locale}`} className="rounded-sm font-[family-name:var(--font-display)] text-[22px] font-semibold leading-[1.4] text-white underline-offset-4 hover:underline">
+            {CLINIC_NAME_INTL}
+          </Link>
+          <p className="mt-2 text-white/65" lang="ko">
+            {CLINIC.name}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-7 text-small lg:col-span-7 lg:col-start-6">
+          <address className="flex flex-col gap-1 not-italic text-white/85">
+            <span>{ui.address}</span>
+            <span className="text-white/65" lang="ko">
+              {CLINIC.address.full}
+            </span>
+            <a href={`tel:${CLINIC.telephoneE164}`} className="mt-3 flex items-baseline gap-3 self-start text-white underline-offset-4 hover:underline">
+              <span className="label-en text-white/70">Tel</span>
+              <span className="font-[family-name:var(--font-display)] text-[22px] font-light tabular-nums">{CLINIC.telephoneE164}</span>
+            </a>
+          </address>
+
+          <dl className="flex flex-wrap gap-x-5 gap-y-1">
+            {legal.map(([k, v, ko]) => (
+              <div key={k} className="flex gap-1.5">
+                <dt className="font-semibold text-white/70">{k}</dt>
+                <dd className="text-white/85" lang={ko ? "ko" : undefined}>
+                  {v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <nav aria-label={f.menu}>
+            <ul className="flex flex-wrap gap-x-5">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} hrefLang="ko" className="flex min-h-9 items-center text-white/70 underline-offset-4 hover:text-white hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <p className="border-t border-white/15 pt-5 text-white/60">Copyright ⓒ WellCare Clinic</p>
         </div>

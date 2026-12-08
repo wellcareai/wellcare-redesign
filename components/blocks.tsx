@@ -90,13 +90,20 @@ export function StepRow({ steps, className = "" }: { steps: Step[]; className?: 
 }
 
 /*
- * ── 과정 · 순서 단계 카드 — 2026-12-06 대표 "카드형으로, 레퍼런스처럼"(헬로웰 '처음 오시는 분' 카드: 흰 바탕 · 1px 연한 테두리 · 모서리 10 ·
- * 안쪽 24×28 · 제목 19/700 · 설명 16 회색 · 칸 사이 16, 그림자 없음). 카드 위에 단계 번호(01~, accent)만 더했다.
- * 1 열(모바일) → 2 열(768 이상) → 1024 이상은 단계 수에 맞춰(4개 4열, 5개 5열, 6개 이상 3열). 화살표 · 가로 넘김 없음.
- * size="sm" 은 접힌 칸(작용 기전) 안의 작은 글자. tone="panel" 은 큰 면(bg-panel) 위 — 흐름 띠(FlowBand), 면 위 반투명 카드.
+ * ── 과정 · 순서 단계 칸 — 2026-12-08 사용자 "치료 프로세스나 순서 있는 것은 이런 식으로"(헬로웰 '치료 프로세스' 칸).
+ * 칸끼리 1px 선을 나눠 쓰는 붙은 격자(사이 틈 · 둥근 모서리 · 그림자 없음) · 큰 번호(1~, accent 700) → 큰 제목(가는 400) → 회색 설명.
+ * 12-06 의 떨어진 둥근 카드(모서리 10 · 사이 16 · 번호 01 작게)를 갈음한다.
+ * 1 열(모바일) → 2 열(768 이상) → 넓은 화면은 단계 수에 맞춰(3개 3열, 4개 4열 · 5개 5열은 1280 이상, 6개 이상 3열). 화살표 · 가로 넘김 없음.
+ * size="sm" 은 접힌 칸(작용 기전) 안의 작은 글자. tone="panel" 은 큰 면(bg-panel) 위.
  * 원고 문장은 그대로(말줄임 · 축소 없음). 마우스 올림 효과 없음(링크가 아님).
  */
-const PROCESS_COLS: Record<number, string> = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4", 5: "md:grid-cols-2 lg:grid-cols-5" };
+const PROCESS_COLS: Record<number, string> = {
+  1: "",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-2 lg:grid-cols-3",
+  4: "md:grid-cols-2 xl:grid-cols-4",
+  5: "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+};
 
 export function ProcessSteps({
   steps,
@@ -112,13 +119,21 @@ export function ProcessSteps({
   const panel = tone === "panel";
   const cols = steps.length > 5 ? "md:grid-cols-2 lg:grid-cols-3" : PROCESS_COLS[steps.length];
   const sm = size === "sm";
-  const card = panel ? "border-on-panel/25 bg-on-panel/[0.06]" : "border-line bg-white";
+  const line = panel ? "border-on-panel/25" : "border-line";
   return (
-    <ol className={`grid gap-3 md:gap-4 ${cols} ${className}`}>
+    <ol className={`grid border-l border-t ${line} ${panel ? "" : "bg-white"} ${cols} ${className}`}>
       {steps.map((s, i) => (
-        <li key={i} className={`flex flex-col gap-2 rounded-[10px] border text-left ${card} ${sm ? "px-5 py-4" : "px-6 py-5 md:px-7 md:py-6"}`}>
-          <span className={`text-small font-bold tabular-nums ${panel ? "text-on-panel-accent" : "text-accent"}`}>{String(i + 1).padStart(2, "0")}</span>
-          <h3 className={`${sm ? "text-body-16 font-semibold" : "text-[18px] font-bold leading-[1.45] md:text-[19px]"} ${panel ? "text-on-panel" : "text-primary"}`}>{s.title}</h3>
+        <li key={i} className={`flex flex-col border-b border-r text-left ${line} ${sm ? "gap-2 px-5 py-5 md:px-6 md:py-6" : "gap-3 px-6 py-7 md:px-8 md:py-9 xl:px-7"}`}>
+          <span
+            className={`font-[family-name:var(--font-en)] font-bold leading-none tabular-nums ${sm ? "text-[26px]" : "text-[34px] md:text-[40px]"} ${panel ? "text-on-panel-accent" : "text-accent"}`}
+          >
+            {i + 1}
+          </span>
+          <h3
+            className={`font-[family-name:var(--font-display)] font-normal tracking-[-0.02em] ${sm ? "text-body-16" : "mt-1 text-[21px] leading-[1.4] md:text-[24px]"} ${panel ? "text-on-panel" : "text-primary"}`}
+          >
+            {s.title}
+          </h3>
           {s.notes?.map((n, j) => (
             <p key={j} className={`text-body leading-[1.7] ${panel ? "text-on-panel" : "text-secondary"}`}>
               {n}

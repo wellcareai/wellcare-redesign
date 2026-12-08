@@ -23,6 +23,10 @@ const STATIC = [
   "/non-covered",
   "/terms",
   "/privacy",
+  // 외국어 안내 한 쪽씩(2026-12-08)
+  "/en",
+  "/zh",
+  "/ja",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

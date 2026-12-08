@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CLINIC } from "@/lib/clinic";
+import { CLINIC_NAME_INTL, HTML_LANG, UI, localeOf, type Locale } from "@/lib/i18n";
 import { NAV, isMenuActive, type NavLink } from "@/lib/nav";
+import LangMenu from "./LangMenu";
 import { ExternalIcon, KakaoIcon } from "./ui";
 
 /**
@@ -14,6 +16,7 @@ import { ExternalIcon, KakaoIcon } from "./ui";
  * - PC(1024px 이상): 주 메뉴 다섯. 마우스를 올리거나 키보드 초점이 가면 그 메뉴 바로 아래에 하위 메뉴만 내려온다(CSS group-hover/focus-within).
  *   예전 화면 가득 펼쳐지던 메가 메뉴·전체 메뉴 버튼은 뺐다.
  * - 모바일: 메뉴 버튼 → 서랍(같은 다섯 묶음).
+ * - 2026-12-08: 오른쪽에 언어 메뉴(LangMenu). 외국어 안내 쪽(/en · /zh · /ja)에서는 한국어 메뉴 대신 그 쪽 구간으로 가는 메뉴(IntlHeader).
  */
 export default function Header() {
   const pathname = usePathname();
@@ -31,6 +34,9 @@ export default function Header() {
     const el = document.activeElement;
     if (el instanceof HTMLElement && nav.current?.contains(el)) el.blur();
   }, [pathname]);
+
+  const locale = localeOf(pathname);
+  if (locale) return <IntlHeader locale={locale} />;
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-base">
@@ -67,7 +73,8 @@ export default function Header() {
             );
           })}
         </nav>
-        <div className="flex shrink-0 items-center gap-3 md:gap-4">
+        <div className="flex shrink-0 items-center gap-1 md:gap-3">
+          <LangMenu current="ko" />
           <a href={`tel:${CLINIC.telephoneE164}`} className="hidden text-small font-semibold tabular-nums text-primary hover:text-accent min-[1360px]:block">
             {CLINIC.telephone}
           </a>
@@ -90,6 +97,38 @@ export default function Header() {
         </div>
       </div>
       <Drawer open={drawer} onClose={() => setDrawer(false)} />
+    </header>
+  );
+}
+
+/**
+ * 외국어 안내 쪽 머리말 — 로고 | 같은 쪽 구간 메뉴(1024 이상) | 언어 메뉴 · 전화(768 이상).
+ * 한 쪽짜리라 모바일 서랍은 없다(구간은 스크롤, 연락은 아래 띠).
+ */
+function IntlHeader({ locale }: { locale: Locale }) {
+  const ui = UI[locale];
+  return (
+    <header lang={HTML_LANG[locale]} className="sticky top-0 z-40 border-b border-line bg-base">
+      <div className="mx-auto flex h-[var(--header-h)] w-full max-w-[1520px] items-center justify-between gap-4 px-[var(--container-pad)] lg:px-10">
+        <Logo href={`/${locale}`} label={ui.home} />
+        <nav className="hidden h-full items-stretch text-primary lg:flex xl:gap-2" aria-label={CLINIC_NAME_INTL}>
+          {ui.nav.map((n) => (
+            <a
+              key={n.id}
+              href={`/${locale}#${n.id}`}
+              className="flex h-full items-center whitespace-nowrap px-3 font-[family-name:var(--font-display)] text-[16px] font-semibold transition-colors hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink xl:px-4 xl:text-[17px]"
+            >
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex shrink-0 items-center gap-1 md:gap-3">
+          <LangMenu current={locale} label={ui.langMenu} />
+          <a href={`tel:${CLINIC.telephoneE164}`} className="hidden text-small font-semibold tabular-nums text-primary hover:text-accent md:block">
+            {CLINIC.telephoneE164}
+          </a>
+        </div>
+      </div>
     </header>
   );
 }
@@ -189,9 +228,9 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 /** 흰 바탕용 로고 — 병원 실제 로고(public/logo/wellcare.png, 944×160) */
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", href = "/", label = "웰케어클리닉 홈" }: { className?: string; href?: string; label?: string }) {
   return (
-    <Link href="/" className={`flex shrink-0 items-center ${className}`} aria-label="웰케어클리닉 홈">
+    <Link href={href} className={`flex shrink-0 items-center ${className}`} aria-label={label}>
       <Image src="/logo/wellcare.png" alt={CLINIC.en} width={944} height={160} priority className="h-[26px] w-auto md:h-[30px]" />
     </Link>
   );
