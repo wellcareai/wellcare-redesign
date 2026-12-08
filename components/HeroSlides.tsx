@@ -34,7 +34,6 @@ export default function HeroSlides({
   const root = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(true);
   const [reduced, setReduced] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
   const [pageShown, setPageShown] = useState(true);
@@ -73,7 +72,7 @@ export default function HeroSlides({
   }, [many]);
 
   const auto = many && !reduced;
-  const running = auto && playing && onScreen && pageShown;
+  const running = auto && onScreen && pageShown;
 
   const next = () => {
     setRest(true);
@@ -119,28 +118,8 @@ export default function HeroSlides({
           </div>
         </div>
 
-        {auto && (
-          <>
-            <span key={index} className="hero-timer" aria-hidden onAnimationEnd={next} />
-            <button
-              type="button"
-              className="hero-toggle"
-              aria-label={playing ? "공간 사진 넘기기 멈춤" : "공간 사진 넘기기 다시 재생"}
-              onClick={() => setPlaying((p) => !p)}
-            >
-              {playing ? (
-                <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden>
-                  <rect x="3" y="2" width="2.4" height="10" rx="0.6" fill="currentColor" />
-                  <rect x="8.6" y="2" width="2.4" height="10" rx="0.6" fill="currentColor" />
-                </svg>
-              ) : (
-                <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden>
-                  <path d="M4 2.4v9.2a.5.5 0 0 0 .76.43l7.4-4.6a.5.5 0 0 0 0-.85l-7.4-4.6A.5.5 0 0 0 4 2.4Z" fill="currentColor" />
-                </svg>
-              )}
-            </button>
-          </>
-        )}
+        {/* 2026-12-08 사용자 요청으로 멈춤 버튼을 뺐다. 화면 밖 · 탭 숨김 · 움직임 줄이기에서는 그대로 쉰다 */}
+        {auto && <span key={index} className="hero-timer" aria-hidden onAnimationEnd={next} />}
       </div>
     </section>
   );

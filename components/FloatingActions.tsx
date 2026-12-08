@@ -91,22 +91,22 @@ export default function FloatingActions() {
       }`}
     >
       {/* 1024 이상 = 묶음 카드(전화 | 카카오톡), 768~1023 = 카카오톡 원 하나, 모바일 = 아래 띠 세 칸 */}
-      <div className="hidden w-max min-w-[192px] flex-col overflow-hidden rounded-[14px] border border-ink/10 lg:flex">
+      <div className="hidden w-max min-w-[164px] flex-col overflow-hidden rounded-[12px] border border-ink/10 lg:flex">
         <a
           href={`tel:${CLINIC.telephoneE164}`}
-          className="flex items-center gap-3 bg-ink px-4 py-3.5 text-white transition-colors hover:bg-[#2a3137] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+          className="flex items-center gap-2.5 bg-ink px-3.5 py-2.5 text-white transition-colors hover:bg-[#2a3137] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
         >
           {ITEMS[1].icon}
           <span className="flex flex-col leading-[1.25]">
             <span className="text-[16px] font-medium text-white/80">{ui ? ui.phoneLabel : "전화 상담"}</span>
-            <span className={`whitespace-nowrap font-bold tabular-nums tracking-[-0.01em] ${ui ? "text-[16px]" : "text-[18px]"}`}>{ui ? CLINIC.telephoneE164 : CLINIC.telephone}</span>
+            <span className={`whitespace-nowrap font-bold tabular-nums tracking-[-0.01em] ${ui ? "text-[16px]" : "text-[17px]"}`}>{ui ? CLINIC.telephoneE164 : CLINIC.telephone}</span>
           </span>
         </a>
         <a
           href={CLINIC.kakaoChat}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 bg-kakao px-4 py-3.5 text-[17px] font-bold text-black/85 transition-colors hover:bg-[#f5dc00] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink [&_svg]:text-black"
+          className="flex items-center gap-2.5 bg-kakao px-3.5 py-2.5 text-[16px] font-bold text-black/85 transition-colors hover:bg-[#f5dc00] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink [&_svg]:text-black"
         >
           {ITEMS[0].icon}
           <span>{ui ? ui.kakaoLabel : "카카오톡 상담"}</span>
