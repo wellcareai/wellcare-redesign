@@ -188,7 +188,7 @@ export function HoursList({ className = "" }: { className?: string }) {
 
 /*
  * ── 바로 가기 타일 — 2026-12-06 레퍼런스(헬로웰) 적용. 항목 하나가 링크 하나.
- * PC(1024 이상): 화면 반반 타일 — 한쪽은 가장자리까지 꽉 찬 실사, 다른 쪽은 흰 바탕 가운데 정렬 글(이름 → 포인트 색 '자세히 보기' → 한 줄). 좌우 번갈아. 카드 · 테두리 없음.
+ * PC(1024 이상): 화면 반반 타일 — 한쪽은 가장자리까지 꽉 찬 실사, 다른 쪽은 흰 바탕 가운데 정렬 글(영문 라벨 → 이름 → 포인트 색 '자세히 보기' → 한 줄). 좌우 번갈아. 카드 · 테두리 없음.
  * 1024 미만: 가는 선 줄 목록 — 작은 사진(88) + 이름 · 한 줄 + 오른쪽 꺾쇠. 사진이 비면(관리자에서 비운 경우) 같은 자리를 단색 면으로.
  */
 
@@ -212,20 +212,20 @@ export function ShortcutTiles({ items, className = "" }: { items: Shortcut[]; cl
               )}
             </span>
             {/*
-             * 2026-12-07 헬로웰 톤 — PC 타일 글: 영문 라벨 → 한 줄 문장(제목 서체 600) → 메뉴 이름 글자 링크.
-             * 레퍼런스(eyebrow-en → lead-ko → link-orange) 순서. 문장 · 이름은 원래 desc · title 그대로라 새 문구는 없다.
+             * PC 타일 글: 영문 라벨 → 메뉴 이름(큰 제목) → '자세히 보기' → 한 줄 설명.
+             * 12-07 에 헬로웰 순서(라벨 → 설명 문장 크게 → 메뉴 이름 링크)로 바꿨다가 12-08 사용자 결정으로 되돌림 —
+             * 웰케어 설명은 광고 문구가 아니라 크게 키울 이유가 없고, 50~70대는 메뉴 이름이 커야 찾기 쉽다. 영문 라벨 · 가는 제목 서체는 유지.
              * 1024 미만 줄 목록은 예전 그대로(이름 + 한 줄).
              */}
             <span className="flex min-w-0 flex-1 flex-col gap-1 lg:items-center lg:justify-center lg:gap-0 lg:px-12 lg:text-center">
               {s.en && <span className="reveal label-en hidden text-primary lg:block">{s.en}</span>}
               <span className="text-h3 text-primary group-hover:text-accent lg:hidden">{s.title}</span>
-              <span className="reveal hidden max-w-[460px] font-[family-name:var(--font-display)] text-[28px] font-semibold leading-[1.5] tracking-[-0.035em] text-primary [text-wrap:balance] lg:mt-6 lg:block xl:text-[32px]">
-                {tieDots(s.desc)}
-              </span>
-              <span className="reveal tlink hidden min-h-[44px] items-center gap-1.5 text-[19px] font-bold leading-[1.5] text-accent lg:mt-8 lg:inline-flex">
-                <span className="tlink-label">{s.title}</span>
+              <span className="reveal hidden font-[family-name:var(--font-display)] text-[30px] font-semibold leading-[1.4] tracking-[-0.035em] text-primary lg:mt-5 lg:block xl:text-[34px]">{s.title}</span>
+              <span className="reveal tlink hidden min-h-[44px] items-center gap-1.5 text-[19px] font-bold leading-[1.5] text-accent lg:mt-4 lg:inline-flex">
+                <span className="tlink-label">자세히 보기</span>
                 {s.external ? <ExternalIcon /> : <Chevron size={18} className="tlink-arrow" />}
               </span>
+              <span className="reveal hidden max-w-[420px] text-body text-secondary [text-wrap:balance] lg:mt-3 lg:block">{tieDots(s.desc)}</span>
               <span className="text-body text-secondary [text-wrap:balance] lg:hidden"><DotList text={s.desc} /></span>
             </span>
             <span className="shrink-0 text-accent lg:hidden">{s.external ? <ExternalIcon size={16} /> : <Chevron size={20} />}</span>
