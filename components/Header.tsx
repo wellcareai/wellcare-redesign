@@ -55,7 +55,7 @@ export default function Header() {
                 {/* 하위 메뉴 — 그 메뉴 바로 아래. 위 여백(pt-2)은 마우스가 지나가는 다리라 hover 가 끊기지 않는다 */}
                 <div className={`invisible absolute top-full z-10 pt-2 opacity-0 ${i === NAV.length - 1 ? "right-0" : "left-0"} transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`}>
                   {/* 마지막 메뉴는 오른쪽 맞춤 — 1024 폭에서 하위 메뉴가 화면 밖으로 5px 나가 가로 스크롤이 생겼다(2026-12-06) */}
-                  <ul className="flex min-w-[240px] flex-col rounded-card border border-line bg-white p-2">
+                  <ul className="flex w-max min-w-[240px] flex-col whitespace-nowrap rounded-card border border-line bg-white p-2">
                     {m.items.map((it) => (
                       <li key={it.href}>
                         <SubLink link={it} active={pathname === it.href} />
