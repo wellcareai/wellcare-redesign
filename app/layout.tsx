@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { CLINIC, SITE_URL } from "@/lib/clinic";
 import { clinicJsonLd } from "@/lib/schema";
-import { SPLASH_INIT_SCRIPT } from "@/lib/splash";
 import { COLOR_PREVIEW, DEFAULT_THEME, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -14,8 +13,9 @@ import "./globals.css";
  * 서체 — 피그마 2026-10-26: 본문 Asta Sans(구글 폰트, next/font 목록에 없음), 워드마크 Pretendard(jsDelivr).
  * 둘 다 next/font 가 못 받아서 <link> 로 건다.
  */
-const ASTA_SANS = "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap";
-const PRETENDARD = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css";
+// 2026-12-07 헬로웰 톤: 영문 라벨용 Inter 를 같은 요청에 붙인다
+const ASTA_SANS = "https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&family=Inter:wght@700&display=swap";
+const PRETENDARD = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,8 +39,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" className="h-full" data-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        {/* 홈 첫 진입 인트로 조건(홈 · 세션 첫 방문 · 움직임 줄이기 아님) — 첫 그림 전에 html 에 표시를 붙인다(lib/splash.ts) */}
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />

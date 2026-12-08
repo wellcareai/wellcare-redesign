@@ -43,10 +43,10 @@ export default async function HomeColumns() {
   if (posts.length === 0) return null;
   return (
     <section aria-labelledby="home-column" className="wrap flex flex-col gap-8 pb-section lg:gap-12">
-      <SectionHead align="center" id="home-column" title="칼럼" link={{ href: BLOG_URL, label: "블로그 더 보기", external: true }} />
+      <SectionHead align="center" id="home-column" eyebrow="Column" title="칼럼" link={{ href: BLOG_URL, label: "블로그 더 보기", external: true }} />
       <ul className="grid gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
         {posts.map((p) => (
-          <li key={p.href} className="border-t border-line pt-6 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0">
+          <li key={p.href} className="reveal border-t border-line pt-6 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0">
             <ColumnCard post={p} />
           </li>
         ))}

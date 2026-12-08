@@ -45,55 +45,57 @@ function SocialIcon({ k }: { k: (typeof SOCIAL)[number]["key"] }) {
  */
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
-      <div className="wrap flex flex-col gap-8 pb-10 pt-12 lg:gap-16 lg:pb-12 lg:pt-20">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
-          <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:gap-6">
-            <Link href="/" className="rounded-sm text-[20px] font-bold leading-[1.4] text-white hover:underline hover:underline-offset-4">
-              {CLINIC.name}
-            </Link>
-            <address className="flex flex-col items-start gap-2 not-italic">
-              <span className="text-body text-white">{CLINIC.address.full}</span>
-              <a href={`tel:${CLINIC.telephoneE164}`} aria-label={`전화 ${CLINIC.telephone}`} className="text-[24px] font-bold leading-[1.4] tabular-nums text-white underline-offset-4 hover:underline">
-                {CLINIC.telephone}
-              </a>
-            </address>
-          </div>
-
-          <nav aria-label="바닥글 메뉴" className="grid grid-cols-2 gap-x-6 text-small text-white lg:col-span-4 lg:col-start-9">
-            {FOOTER_LINKS.map((col, i) => (
-              <ul key={i} className="flex flex-col">
-                {col.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="flex min-h-9 items-center underline-offset-4 hover:underline">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </nav>
+    // 2026-12-07 헬로웰 톤: 레퍼런스 바닥글처럼 왼쪽 병원 이름 | 오른쪽에 주소 · 사업자 정보 · 메뉴 · 전화 · 저작권을 세로로 쌓는다
+    <footer className="bg-night text-white">
+      <div className="wrap grid gap-10 pb-12 pt-14 lg:grid-cols-12 lg:gap-6 lg:pb-20 lg:pt-20">
+        <div className="lg:col-span-4">
+          <Link href="/" className="rounded-sm font-[family-name:var(--font-display)] text-[22px] font-semibold leading-[1.4] tracking-[-0.02em] text-white underline-offset-4 hover:underline">
+            {CLINIC.name}
+          </Link>
+          <p className="label-en mt-2 text-white/65">WellCare Clinic</p>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-white/20 pt-6 text-small lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-          <div className="flex flex-col gap-2">
-            <dl className="flex flex-wrap gap-x-5 gap-y-1">
-              {LEGAL.map(([k, v]) => (
-                <div key={k} className="flex gap-1.5">
-                  <dt className="text-white/65">{k}</dt>
-                  <dd className="text-white/85">{v}</dd>
-                </div>
+        <div className="flex flex-col gap-7 text-small lg:col-span-7 lg:col-start-6">
+          <address className="flex flex-col gap-1 not-italic text-white/85">
+            <span>{CLINIC.address.full}</span>
+            <a href={`tel:${CLINIC.telephoneE164}`} aria-label={`전화 ${CLINIC.telephone}`} className="mt-3 flex items-baseline gap-3 self-start text-white underline-offset-4 hover:underline">
+              <span className="label-en text-white/70">Tel</span>
+              <span className="font-[family-name:var(--font-display)] text-[22px] font-light tabular-nums">{CLINIC.telephone}</span>
+            </a>
+          </address>
+
+          <dl className="flex flex-wrap gap-x-5 gap-y-1">
+            {LEGAL.map(([k, v]) => (
+              <div key={k} className="flex gap-1.5">
+                <dt className="font-semibold text-white/70">{k}</dt>
+                <dd className="text-white/85">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <nav aria-label="바닥글 메뉴">
+            <ul className="flex flex-wrap gap-x-5">
+              {FOOTER_LINKS.flat().map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="flex min-h-9 items-center text-white/70 underline-offset-4 hover:text-white hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
               ))}
-            </dl>
-            <p className="text-white/65">Copyright ⓒ WellCare Clinic</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-5">
-            <Link href="/terms" className="text-white/85 underline-offset-4 hover:underline">
-              이용약관
-            </Link>
-            <Link href="/privacy" className="font-semibold text-white underline-offset-4 hover:underline">
-              개인정보처리방침
-            </Link>
+              <li>
+                <Link href="/terms" className="flex min-h-9 items-center text-white/70 underline-offset-4 hover:text-white hover:underline">
+                  이용약관
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="flex min-h-9 items-center font-semibold text-white underline-offset-4 hover:underline">
+                  개인정보처리방침
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="flex flex-wrap items-center justify-end gap-4">
             <div className="flex gap-2 text-white">
               {SOCIAL.map((s) => (
                 <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="hover:text-white/75">
@@ -102,6 +104,8 @@ export default function Footer() {
               ))}
             </div>
           </div>
+
+          <p className="border-t border-white/15 pt-5 text-white/60">Copyright ⓒ WellCare Clinic</p>
         </div>
       </div>
     </footer>

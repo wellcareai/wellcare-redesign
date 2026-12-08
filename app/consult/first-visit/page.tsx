@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import PageHead from "@/components/PageHead";
-import { ExpandRow, LineBlock, ReserveButtons, STEP_ICONS } from "@/components/blocks";
+import { DotList, ExpandRow, LineBlock, ReserveButtons, STEP_ICONS } from "@/components/blocks";
 import { SectionHead } from "@/components/ui";
 import { getCare } from "@/lib/care";
 import { HOURS } from "@/lib/clinic";
@@ -65,7 +65,7 @@ export default function FirstVisitPage() {
                 {s.bring && (
                   <p className="mt-1 flex flex-wrap gap-x-3 text-body text-primary">
                     <span className="font-semibold text-accent">준비물</span>
-                    {s.bring}
+                    <span><DotList text={s.bring} /></span>
                   </p>
                 )}
               </div>

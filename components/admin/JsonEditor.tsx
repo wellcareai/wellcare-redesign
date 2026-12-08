@@ -15,6 +15,7 @@ type Path = (string | number)[];
 
 /** 주소·파일 이름으로 쓰이는 키 — 바꾸면 링크가 끊기니 읽기 전용 */
 const READONLY = new Set(["slug", "source", "id", "href", "kind", "key", "status"]);
+const COST_KINDS = ["비급여", "급여", "외국인"];
 
 /** 자주 나오는 키의 한글 이름 */
 const LABEL: Record<string, string> = {
@@ -41,6 +42,10 @@ const LABEL: Record<string, string> = {
   answer: "답",
   steps: "단계",
   number: "번호",
+  baseDate: "고지 기준일",
+  groupName: "분류 이름",
+  min: "최소 금액(원)",
+  max: "최대 금액(원)",
   faq: "자주 묻는 질문",
   summary_faq: "요약 Q&A",
   figures: "그림",
@@ -215,7 +220,7 @@ function blank(sample: J): J {
 function summaryOf(v: J, i: number): string {
   if (v && typeof v === "object" && !Array.isArray(v)) {
     const o = v as { [k: string]: J };
-    for (const k of ["title", "heading", "name", "question", "label", "lead", "text", "id", "slug"]) {
+    for (const k of ["title", "heading", "name", "groupName", "question", "label", "lead", "text", "id", "slug"]) {
       const x = o[k];
       if (typeof x === "string" && x) return x.length > 60 ? `${x.slice(0, 60)}…` : x;
       if (Array.isArray(x) && typeof x[0] === "string") return `${(x[0] as string).slice(0, 60)}…`;
@@ -308,7 +313,21 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
                       const ro = READONLY.has(c);
                       return (
                         <td key={c} className="border-b border-line px-1 py-2">
-                          {typeof cell === "boolean" ? (
+                          {key === "cost" && c === "kind" ? (
+                            /* 12-08: 비용 구분은 고를 수 있게(다른 문서의 kind 는 그대로 읽기 전용) */
+                            <select
+                              aria-label={`${i + 1}번째 ${labelOf(c)}`}
+                              className={INPUT}
+                              value={typeof cell === "string" ? cell : ""}
+                              onChange={(e) => onChange([...path, i, c], e.target.value)}
+                            >
+                              {COST_KINDS.map((k) => (
+                                <option key={k} value={k}>
+                                  {k}
+                                </option>
+                              ))}
+                            </select>
+                          ) : typeof cell === "boolean" ? (
                             <input
                               type="checkbox"
                               aria-label={`${i + 1}번째 ${labelOf(c)}`}

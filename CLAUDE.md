@@ -4,17 +4,16 @@
 
 **이 파일은 항상 유지한다.** 저장소를 비우거나 재구성해도 지우지 않고 새 상태에 맞춰 갱신한다 (2026-10-25 사용자 지시).
 
-## 2026-12-06 첫 진입 인트로 (가지 ref-1206) — 대표 "처음 들어오면 로고가 네온처럼 그려지고 … 그다음 히어로" → 같은 날 로고 영상 v2 를 보고 "배포해"(영상과 같은 연출로 교체)
+## 2026-12-07 헬로웰 톤 · 구간 글 떠오름 · 첫 화면 사진 (가지 design/hellowell-tone)
 
-부품 `components/Splash.tsx`, 조건 · 경로 `lib/splash.ts`, 값 · 타이밍 globals.css "첫 진입 인트로" 절. 기준 영상: `../logo-video/logo2.html`(theme=dark) · `../logo-video/out/wellcare_logo_v2_dark.mp4`. **네온 빛 번짐은 대표가 직접 지정한 것이라 이 인트로 안에서만 쓴다** — 다른 곳의 빛 번짐 · 그림자 금지는 그대로.
+- **구간 글 떠오름 복원** — 12-06 에 없앤 `reveal` 을 레퍼런스(헬로웰 `.reveal`)에서 잰 값으로 다시 넣었다: 24px 아래 · 투명 → 제자리, 0.9s ease, 지연 없음. 값은 globals.css "구간 글 떠오름" 절, 동작은 `components/Reveals.tsx`(`app/template.tsx` 가 `page-enter` 감싸개로 씀, 자기 아래 `.reveal` 만 훑음). 처음 화면에 보이던 글 · 자바스크립트 없음 · 움직임 줄이기 · 키보드 초점(focusin + `:focus-within`)에서는 숨기지 않는다. 카드 목록은 `li` 하나씩, 사진 줄(CardRail) · 첫 화면 · 소개 블록에는 걸지 않는다. 아래 "움직임" 줄의 '떠오름을 없앴다'는 이것으로 대체
+- **첫 화면 사진** — 장마다 걸던 1.08 → 1 확대 해제(hero-kb)를 없앴다(사진이 더 늘어나 화질이 깨져 보임). 첫 화면 사진만 next/image 품질 90(`next.config` `images.qualities: [75, 90]`). 첫 화면 4장(photos/home/hero.jpg, photos/space/lounge-bar · consult-2 · lounge-1)은 원본이 옛 사이트 이미지(2000~2560, 늘린 흔적)라 Real-ESRGAN x4plus(ncnn, 원본 그대로 넣고 4배 → 3840 으로 줄임, JPEG q2)로 다시 만들었다. 미리 줄여 넣으면 간판 글자가 뭉개져서 원본 그대로 넣는다. 진료실 사진의 작은 책 표지 글자처럼 원래 안 읽히던 부분은 AI 가 획을 지어낸다. 되돌리기는 git 의 이전 파일. 병원 원본 사진(가로 3000 이상)을 받으면 그것으로 바꾼다
+- **멈춤 버튼** — 사진 왼쪽 아래 흰 원 → 오른쪽 아래 작은 반투명 먹색 원(보이는 32, 누르는 영역 44). 768 이상 오른쪽 최소 104(카카오톡 원과 겹치지 않게). 아래 "첫 화면" 줄의 왼쪽 아래 설명은 이것으로 대체
+- **큰 글씨(50~70대, 병원 요청)** — 글자 계단 한 단계 키움: body 18 · body-16 18/19 · large 20 · lead 19/21 · h3 20/24 · small · caption · eyebrow · label · chip · btn-sm 16 · 버튼 18 · 머리말 메뉴 17/18(xl) · 영문 대문자 라벨 14/15. **16px 아래 글자는 두지 않는다**(영문 대문자 라벨만 예외). 12-08: 홈 소개 문단 19/20, 카드 제목(진료 분야 · 검진) 22/24, '·' 목록은 `DotList`(components/blocks.tsx)로 항목 단위 줄바꿈, 모바일 인트로 `--wd` 80vw. 값은 globals.css 타이포 계단 머리말. display · h1 · h2 는 그대로
 
-- **언제** — 이 탭(세션)에서 홈("/")에 처음 들어올 때만 한 번. 다른 쪽에서 홈으로 오거나 새로고침하면 없다. 움직임 줄이기 설정이면 없다. `<head>` 스크립트(`SPLASH_INIT_SCRIPT`)가 첫 그림 전에 html 에 `splash-on` · `splash-run` 을 붙이고 로고 그림(36KB)을 먼저 받게 한다. sessionStorage `wc-splash` 는 어느 쪽이든 처음 열릴 때 남긴다. 클래스가 없으면 인트로는 display none
-- **순서(약 3.65초)** — 어두운 바탕(#0E1317) 가운데 큰 W(폭 = 화면 78% · 최대 800): 가는 네온 선 그리기(0.2~1.3s) → 실제 로고 리본이 뒤따라 채워짐(0.35~1.45s, 가운데 선을 굵기 72 로 그린 마스크) → 원본 마크로 겹쳐 바뀜(1.35~1.55s) · 선 사라짐 → 둘레 청록 빛(1.4~1.9s, 깜빡임 없음) → W 가 0.733 배로 줄며 위로(1.8~2.4s) → '웰케어의원'(2.05~2.6s) · 로고의 'WellCare Clinic' 글자판(2.3~2.8s)이 가운데에서 양옆으로 → 위로 걷힘(2.95~3.65s)
-- **로고** — 원본 그림 `public/logo/wellcare-white.png` 을 잘라 쓴다(마크 x 4~286, 글자 x 303~944 · y 48~112). 끝 상태 마크 = 원본 그대로. `SPLASH_W_PATH` 는 리본 가운데 선 근사 경로(네온 선 + 채움 마스크용) — 로고를 고친 것이 아니다. 한글 이름은 `CLINIC.legalName`(Pretendard 700). 슬로건 줄은 인트로에서 뺐다(바로 아래 소개 블록에 같은 문장)
-- **첫 화면과 맞물림** — `splash-run` 이 있는 동안 hero-curtain 을 2.95s, 모바일 소개 제목 등장을 3.2s 늦춘다. HeroSlides 는 `wc-splash-lift` 이벤트를 받을 때부터 첫 장 7초를 센다. `splash-run` 은 6.2초 뒤 지운다(바로 지우면 늦춘 값이 풀리며 등장이 건너뛴다)
-- **건너뛰기** — 버튼은 없다(12-06 대표 "건너뛰기 버튼 삭제", 다시 넣지 않는다). 아무 곳 클릭 · Esc · Enter → html 에 `splash-skip`(0.5s 로 걷힘, 첫 화면 등장은 이름만 다른 같은 키프레임으로 그 자리에서 새로 시작). `splash-skip` 은 지우지 않는다(지우면 등장이 다시 돈다)
-- **안전장치** — CSS 만으로도 3.65초에 걷히고 visibility hidden. 자바스크립트는 끝나면 `splash-on` 을 지운다(4.9초 타이머도 있음). 장식은 aria-hidden, 본문은 그대로 읽힌다
-- **주의** — html 클래스 이름에 `intro` 를 쓰지 말 것(홈 소개 블록의 `.intro` 와 겹친다)
+## 첫 진입 인트로 — 12-08 삭제
+
+12-06 대표 지시로 넣었던 홈 첫 진입 인트로(로고 네온 → 걷힘, `components/Splash.tsx` · `lib/splash.ts`)를 12-08 사용자 요청으로 지웠다. 부품 · 조건 스크립트 · globals.css 절 · 디자인보드 견본 · 전용 그림(`public/logo/wellcare-mark-4x.jpg`, `wellcare-en-white.svg`) · 첫 화면 타이머 맞물림까지 함께 뺐다. 되살리려면 커밋 34e01ab 의 파일을 참고(git 기록에 있음).
 
 ## 2026-12-06 효과 넷 (가지 ref-1206) — 대표 "좀 고급스러운 효과를 줄 만한 게 없나"
 
@@ -278,6 +277,7 @@
 - `JsonEditor` 는 JSON 모양대로 폼을 만든다. 키는 더하거나 뺄 수 없고(slug·id·href 등은 읽기 전용), 목록은 추가·삭제·순서 바꾸기. 저장 때 최상위 키 모양이 같은지 검사한다. 영상 파일 업로드는 없다(사진은 아래 '사진 바꾸기')
 - cacheComponents 라서 쿠키 읽는 `Gate` 를 Suspense 안에 두고 `loading.tsx` 를 둔다. `dynamic`/`dynamicParams` 는 쓰지 않는다. 편집 쪽은 `generateStaticParams` 로 문서 id 를 미리 낸다
 - `robots.ts` 가 `/admin` 을 막고, admin 쪽 metadata 는 noindex
+- **12-08 v2 어드민** — 저장 저장소 기본값을 v2(`wellcareai/wellcare-redesign`)로 바꿈(전에는 v1 `wellcareclinic-website` 로 잘못 커밋될 수 있었다). 배포처에 `ADMIN_PASSWORD` · `GITHUB_TOKEN` · `GITHUB_REPO=wellcareai/wellcare-redesign` 필요. 비급여 고지표를 `content/data/non-covered.json`(`baseDate`, `groups[{groupName, items[{name,min,max}]}]`)으로 옮겨 관리 쪽 '비용' 묶음에서 표로 고친다. 비용 칸 구분(kind)은 표에서 급여 · 비급여 · 외국인 고르기(다른 문서의 kind 는 읽기 전용 그대로). `PriceSlot` 에 `title`(검사 상세 · 특수 프로그램은 "비용" 제목), 첫 줄 위 선 버그 수정
 - **사진 바꾸기(2026-12-04 작업 F, 요청서 2-7)** — 화면 사진의 경로 · 설명(alt) 원본은 `content/data/photos.json` 하나(`slots`: 자리 하나 `{id, title, group, page, src, alt, optional?}`, `lists`: 넘겨 보기 `{id, …, items[]}`). 화면은 `lib/photos.ts` 의 `photo(id)` · `photoOrNone(id)` · `photoList(id)` 로만 읽는다 — 코드 · doctors.json · programs.json · program-extras 에 사진 경로를 다시 적지 말 것(옛 `HERO`, doctors.json `photo`, programs.json `photo` 는 지웠다). 자리: home.hero · home.shortcut.{functional,checkup,special,life} · home.space(목록) · home.doctor.<slug> · about.director · doctors.<slug> · special.{hbot,tms,pbm,fmt}. optional 자리는 비우면 단색 면(바로 가기 카드 · 특수 첫 화면). 저서 표지 · 영상 썸네일은 범위 밖
   - 화면 `/admin/photos`(`components/admin/PhotoAdmin.tsx` + 카드 `PhotoSlotCard.tsx`, 보드에 상태 견본). 고르면 브라우저가 canvas 로 긴 변 2400px · JPEG 0.85 로 줄여(4MB 넘으면 품질을 낮춰 재시도, 그래도 넘으면 오류) 바로 미리 보여 주고, [저장]을 눌러야 올라간다. 원본 20MB 넘으면 거절(`lib/admin/prepare-image.ts`)
   - 서버 액션 `lib/admin/photo-actions.ts` `savePhoto` — 로그인 확인 → 화면이 받은 photos.json sha 와 지금 sha 비교(다르면 '새로고침' 안내) → 파일 앞 바이트로 jpg · png · webp 확인(MIME · 이름 안 믿음) → 서버가 만든 이름 `public/photos/uploads/<자리id>-<시각>.<확장자>` 로 이미지 커밋(`writeNewFile`, 로컬 모드는 fs) → photos.json 커밋. 두 번째가 실패하면 올린 경로를 돌려줘 [다시 저장] 때 같은 파일을 쓴다. **이전 사진 파일은 지우지 않는다**(되돌리기 대비, uploads 폴더는 쌓인다). 깃허브 모드는 1~2분 뒤 반영

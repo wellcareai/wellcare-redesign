@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { CLINIC, HOURS, type Notice } from "@/lib/clinic";
 import { Arrow, Chevron, ExternalIcon, KakaoCta, Minus, PhoneIcon, Plus } from "./ui";
 
@@ -11,6 +11,19 @@ import { Arrow, Chevron, ExternalIcon, KakaoCta, Minus, PhoneIcon, Plus } from "
 
 /** 가운뎃점이 줄 첫머리로 떨어지지 않게 앞말에 붙인다(글자는 그대로, 공백만 줄바꿈 없는 공백으로) — 2026-12-06 */
 export const tieDots = (s: string) => s.replace(/ · /g, "\u00A0· ");
+
+/** " · " 로 이은 목록을 항목 단위로만 줄바꿈한다(12-08 리뷰: "복용 중인 / 약과 영양제" 처럼 말 덩어리가 갈리지 않게). 점은 앞 항목에 붙는다.
+ * 점이 없는 문장이나 14자를 넘는 항목은 묶지 않는다(좁은 화면에서 가로로 넘치지 않게) */
+export function DotList({ text }: { text: string }) {
+  const items = text.split(" · ");
+  if (items.length < 2 || items.some((t) => t.length > 14)) return tieDots(text);
+  return items.map((t, i) => (
+    <Fragment key={i}>
+      {i > 0 && " "}
+      <span className="whitespace-nowrap">{i < items.length - 1 ? `${t}\u00A0·` : t}</span>
+    </Fragment>
+  ));
+}
 
 /* ── 단계 줄 — 첫 진료 5단계 (TABLE 78 단계명). 단순 선 아이콘 + 이름, 번호는 화면 낭독기와 순서 목록이 맡는다 ── */
 
@@ -59,7 +72,7 @@ export function StepRow({ steps, className = "" }: { steps: Step[]; className?: 
   return (
     <ol className={`grid border-b border-line lg:grid-cols-5 lg:gap-6 lg:border-b-0 ${className}`}>
       {steps.map((s, i) => (
-        <li key={s.title} className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-3 border-t border-line py-6 lg:flex lg:flex-col lg:gap-4 lg:pb-0 lg:pt-6">
+        <li key={s.title} className="reveal grid grid-cols-[44px_minmax(0,1fr)] gap-x-3 border-t border-line py-6 lg:flex lg:flex-col lg:gap-4 lg:pb-0 lg:pt-6">
           <span className="text-small font-bold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
           <div className="flex flex-col gap-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden className="text-accent">
@@ -141,7 +154,7 @@ export function NoticeList({ notices, className = "" }: { notices: Notice[]; cla
           </>
         );
         return (
-          <li key={n.title} className="border-t border-line first:border-t-0">
+          <li key={n.title} className="reveal border-t border-line first:border-t-0">
             {external ? (
               <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
                 {body}
@@ -175,18 +188,19 @@ export function HoursList({ className = "" }: { className?: string }) {
 
 /*
  * ── 바로 가기 타일 — 2026-12-06 레퍼런스(헬로웰) 적용. 항목 하나가 링크 하나.
- * PC(1024 이상): 화면 반반 타일 — 한쪽은 가장자리까지 꽉 찬 실사, 다른 쪽은 흰 바탕 가운데 정렬 글(이름 → 포인트 색 '자세히 보기' → 한 줄). 좌우 번갈아. 카드 · 테두리 없음.
+ * PC(1024 이상): 화면 반반 타일 — 한쪽은 가장자리까지 꽉 찬 실사, 다른 쪽은 흰 바탕 가운데 정렬 글(영문 라벨 → 이름 → 포인트 색 '자세히 보기' → 한 줄). 좌우 번갈아. 카드 · 테두리 없음.
  * 1024 미만: 가는 선 줄 목록 — 작은 사진(88) + 이름 · 한 줄 + 오른쪽 꺾쇠. 사진이 비면(관리자에서 비운 경우) 같은 자리를 단색 면으로.
  */
 
-export type Shortcut = { title: string; desc: string; href: string; external?: boolean; photo?: { src: string; alt: string } };
+/** en — PC 타일 위 영문 라벨(2026-12-07 헬로웰 톤). 없으면 라벨 없이 */
+export type Shortcut = { title: string; desc: string; en?: string; href: string; external?: boolean; photo?: { src: string; alt: string } };
 
 export function ShortcutTiles({ items, className = "" }: { items: Shortcut[]; className?: string }) {
   return (
     <ul className={`border-t border-line lg:border-t-0 ${className}`}>
       {items.map((s, i) => {
         const cls =
-          "tlink-host group flex items-center gap-4 border-b border-line py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink lg:grid lg:h-[clamp(420px,38vw,600px)] lg:grid-cols-2 lg:gap-0 lg:border-b-0 lg:py-0";
+          "tlink-host group flex items-center gap-4 border-b border-line py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink lg:grid lg:h-[clamp(520px,50vw,720px)] lg:grid-cols-2 lg:gap-0 lg:border-b-0 lg:py-0";
         const body = (
           <>
             <span className={`tile-photo media-flat relative block size-[88px] shrink-0 overflow-hidden rounded-media lg:size-auto lg:h-full lg:rounded-none ${s.photo ? "bg-paper" : "bg-panel"} ${i % 2 ? "lg:order-2" : ""}`}>
@@ -197,13 +211,22 @@ export function ShortcutTiles({ items, className = "" }: { items: Shortcut[]; cl
                 </span>
               )}
             </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-1 lg:items-center lg:justify-center lg:gap-3 lg:px-10 lg:text-center">
-              <span className="text-h3 text-primary group-hover:text-accent lg:text-[28px] lg:leading-[1.35] lg:group-hover:text-primary">{s.title}</span>
-              <span className="tlink hidden min-h-[44px] items-center gap-1.5 text-[18px] font-bold leading-[1.5] text-accent lg:inline-flex">
+            {/*
+             * PC 타일 글: 영문 라벨 → 메뉴 이름(큰 제목) → '자세히 보기' → 한 줄 설명.
+             * 12-07 에 헬로웰 순서(라벨 → 설명 문장 크게 → 메뉴 이름 링크)로 바꿨다가 12-08 사용자 결정으로 되돌림 —
+             * 웰케어 설명은 광고 문구가 아니라 크게 키울 이유가 없고, 50~70대는 메뉴 이름이 커야 찾기 쉽다. 영문 라벨 · 가는 제목 서체는 유지.
+             * 1024 미만 줄 목록은 예전 그대로(이름 + 한 줄).
+             */}
+            <span className="flex min-w-0 flex-1 flex-col gap-1 lg:items-center lg:justify-center lg:gap-0 lg:px-12 lg:text-center">
+              {s.en && <span className="reveal label-en hidden text-primary lg:block">{s.en}</span>}
+              <span className="text-h3 text-primary group-hover:text-accent lg:hidden">{s.title}</span>
+              <span className="reveal hidden font-[family-name:var(--font-display)] text-[30px] font-semibold leading-[1.4] tracking-[-0.035em] text-primary lg:mt-5 lg:block xl:text-[34px]">{s.title}</span>
+              <span className="reveal tlink hidden min-h-[44px] items-center gap-1.5 text-[19px] font-bold leading-[1.5] text-accent lg:mt-4 lg:inline-flex">
                 <span className="tlink-label">자세히 보기</span>
                 {s.external ? <ExternalIcon /> : <Chevron size={18} className="tlink-arrow" />}
               </span>
-              <span className="text-body text-secondary [text-wrap:balance] lg:max-w-[400px]">{tieDots(s.desc)}</span>
+              <span className="reveal hidden max-w-[420px] text-body text-secondary [text-wrap:balance] lg:mt-3 lg:block">{tieDots(s.desc)}</span>
+              <span className="text-body text-secondary [text-wrap:balance] lg:hidden"><DotList text={s.desc} /></span>
             </span>
             <span className="shrink-0 text-accent lg:hidden">{s.external ? <ExternalIcon size={16} /> : <Chevron size={20} />}</span>
           </>
@@ -403,7 +426,7 @@ export function TierCard({ n, name, en, target, base, tests, desc, cost }: { n: 
     <article className="flex h-full flex-col gap-5 rounded-card bg-paper p-6 md:p-7">
       <header className="flex flex-col gap-1.5">
         <span className="text-small font-semibold text-accent">{n}</span>
-        <h2 className="text-[20px] font-bold leading-[1.4] text-primary md:text-[24px]">{name}</h2>
+        <h2 className="text-[22px] font-bold leading-[1.4] text-primary md:text-[24px]">{name}</h2>
         {en && (
           <span lang="en" className="text-caption font-semibold text-secondary">
             {en}
@@ -434,14 +457,15 @@ export function TierCard({ n, name, en, target, base, tests, desc, cost }: { n: 
 
 export type Price = { kind: string; label: string; value: string };
 
-export function PriceSlot({ prices, className = "" }: { prices: Price[]; className?: string }) {
+/** 비용 칸. 값이 없으면 그리지 않는다. title 을 주면 칸 위에 작은 제목(12-08: 바닥글 앞에 상자만 덩그러니 놓이지 않게) */
+export function PriceSlot({ prices, className = "", title }: { prices: Price[]; className?: string; title?: string }) {
   const filled = prices.filter((p) => p.value.trim());
   if (filled.length === 0) return null;
-  return (
-    <dl className={`flex flex-col rounded-card bg-paper p-5 md:p-6 ${className}`}>
+  const box = (
+    <dl className={`flex flex-col rounded-card bg-paper p-5 md:p-6 ${title ? "" : className}`}>
       <dt className="sr-only">비용</dt>
       {filled.map((p, i) => (
-        <dd key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
+        <dd key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line py-3 first-of-type:border-t-0 first-of-type:pt-0 last:pb-0">
           <span className="flex items-center gap-2 text-body text-primary">
             {p.kind && <span className="rounded-sm border border-line-muted px-2 py-0.5 text-label text-secondary">{p.kind}</span>}
             {p.label}
@@ -450,5 +474,12 @@ export function PriceSlot({ prices, className = "" }: { prices: Price[]; classNa
         </dd>
       ))}
     </dl>
+  );
+  if (!title) return box;
+  return (
+    <div className={`flex flex-col gap-4 ${className}`}>
+      <h2 className="text-h3 text-primary">{title}</h2>
+      {box}
+    </div>
   );
 }
