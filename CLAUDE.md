@@ -4,6 +4,13 @@
 
 **이 파일은 항상 유지한다.** 저장소를 비우거나 재구성해도 지우지 않고 새 상태에 맞춰 갱신한다 (2026-10-25 사용자 지시).
 
+## 2026-12-09 병원 회의 반영 — 초록 통일 · 명사형 문구 · 진료 분야 상세 사진/영상 (아래 절들의 색 시안 · 진료 분야 "사진 없음" 설명보다 이 절이 앞선다)
+
+- **포인트 색 = 웰케어 초록 하나** — 색 시안 셋(navy · warmgray · mint), `data-theme`, `?color=`, `ColorPreview`, `lib/theme.ts` 를 전부 없앴다. 값은 globals.css `@theme` 한 곳: 로고 초록(#38AB9E) 색상에 맞춰 accent #0F6E62(글자 링크 · 선택 표시) · brand #198275(버튼, 조금 밝은 초록 · 흰 글자 4.7) · panel #155A51(큰 면, 흰 글자) · tint #E6F4F1. 로고 색 그대로는 흰 글자 대비 2.8 이라 글자 · 버튼에 쓰지 않는다. 정확한 색값은 병원이 본 시안과 다를 수 있어 **확인 대기**
+- **문구 명사형(초안, 병원 확인 전)** — "~합니다" 어미를 명사형으로: 홈 소개 제목 '아프기 전에, 내 몸을 먼저 살피는 곳' + 소개 문단(무엇을 하는 곳인지 먼저: 위치 · 대상 · 하는 일 순), 진료 분야 여섯 쪽 lead(content/care, programs.json summary 도 같이), 첫 진료 5단계(lib/first-visit.ts). 상세 본문(알아보기 · 접근 · FAQ) · 진료 철학 · 외국어 번역은 그대로. "의사가 뚝뚝 떨어진다"는 어느 부분인지 병원에 다시 묻기로 함
+- **진료 분야 상세** — 맨 위 화면 폭 대표 사진(photos.json `care.<slug>`, 관리자 사진 바꾸기 '진료 분야' 묶음, 비면 안 그림). 지금 만성피로만 숲길 사진(`photos/stock/rest-forest.jpg`, Wikimedia Commons 의 Unsplash 원본 · CC0, 출처 credits.json), 나머지 다섯은 비어 있다(사용자 "자연 사진은 하나만"). AI 생성 · 핀터레스트 사진은 여전히 쓰지 않는다. 원고에 `youtube`(주소 또는 id) 칸 — 값이 있으면 진단과 치료 안 '원장님 영상'으로 임베드(youtube-nocookie). 관련 특수 프로그램(`related`)은 관리 쪽에서 체크박스로 고른다
+- **관리 쪽 입력 그대로** — 목록 항목(증상 등)은 여러 줄 칸으로 적고, 증상 체크 목록(`Checklist`)은 띄어쓰기 · 줄바꿈을 그대로 보인다(whitespace-pre-wrap)
+
 ## 2026-12-07 헬로웰 톤 · 구간 글 떠오름 · 첫 화면 사진 (가지 design/hellowell-tone)
 
 - **구간 글 떠오름 복원** — 12-06 에 없앤 `reveal` 을 레퍼런스(헬로웰 `.reveal`)에서 잰 값으로 다시 넣었다: 24px 아래 · 투명 → 제자리, 0.9s ease, 지연 없음. 값은 globals.css "구간 글 떠오름" 절, 동작은 `components/Reveals.tsx`(`app/template.tsx` 가 `page-enter` 감싸개로 씀, 자기 아래 `.reveal` 만 훑음). 처음 화면에 보이던 글 · 자바스크립트 없음 · 움직임 줄이기 · 키보드 초점(focusin + `:focus-within`)에서는 숨기지 않는다. 카드 목록은 `li` 하나씩, 사진 줄(CardRail) · 첫 화면 · 소개 블록에는 걸지 않는다. 아래 "움직임" 줄의 '떠오름을 없앴다'는 이것으로 대체
@@ -44,6 +51,7 @@
 - **관리 쪽 전체 틀(같은 날 사용자 "전체적인 어드민 디자인을 다 저렇게")** — /admin 에서는 사이트 머리말 · 바닥글을 그리지 않는다(`Header` · `Footer` 가 null). 감싸개 `.admin`(globals.css 맨 아래, 층 밖): 옅은 회색 바탕 #F6F7F9 위 흰 판 `admin-panel`(모서리 12 · 1px 선 · 그림자 없음), 이 범위에서만 토큰을 바꿔(`--radius-btn` 8 · `--radius-card` 12 · `--color-line` #E3E7EC) 버튼은 높이 40 · 글자 16. 쪽 머리는 `components/admin/AdminHead.tsx`(묶음 이름 · 제목 · 설명 · 오른쪽 버튼) + 안내 상자 `AdminNote`. 관리 홈은 묶음마다 흰 판 + 문서 줄, 편집 쪽은 저장 띠(붙는 흰 판, 저장 = `btn-brand`) → 폼 흰 판 → 원본 JSON 흰 판, 입력 칸은 모서리 8 + 초점 고리. 로그인도 같은 바탕 · 흰 판. 옆 메뉴는 화면 맨 위부터(폭 272)
 - **미리보기 판(같은 날 사용자 "미리보기에 올리면 오른쪽에 뜨게")** — `components/admin/PreviewDock.tsx`(클라이언트, 편집 쪽 · 사진 바꾸기, 1024 이상). 오른쪽 가장자리 '미리보기' 손잡이에 마우스를 올리면 그 문서가 보이는 사이트 쪽이 오른쪽 판에 iframe 으로 뜬다(누르면 고정, Esc 로 해제). 모바일(390) · PC(1280 을 줄여서) 전환, 쪽 고르기, 새로고침. 문서 → 쪽 대응은 `lib/admin/preview.ts`(클라이언트도 읽음 — 문서를 더하면 같이 더한다). **저장된 내용만 보인다** — 원고를 빌드 때 읽어서 저장 전 입력은 반영되지 않는다(깃허브 모드는 저장 1~2분 뒤). 저장 전 입력까지 보이게 하려면 쪽들이 초안 JSON 을 받아 그리도록 바꿔야 한다(안 했다)
 - **미리보기 고정(같은 날 사용자 "고정 가능하게")** — 손잡이나 판 안 [고정]을 누르면 판이 편집 화면 옆에 나란히 붙는다: PreviewDock 이 html 에 `--admin-preview-w` 를 걸고 `.admin-main`(globals.css)이 그 폭만큼 비켜난다. 고정 여부는 localStorage `wc-admin-preview-pin`(useSyncExternalStore). 저장이 끝나면 JsonEditor · PhotoAdmin 이 `admin:saved` 이벤트를 내고 판이 저절로 다시 불러온다(로컬 바로, 깃허브 모드 1.5분 · 2.5분 뒤). 저장 전 입력이 안 보이는 것은 그대로
+- **미리보기는 눌러서 연다(같은 날 사용자 "hover 말고 누르면 계속 올라와 있게")** — 마우스 올림으로는 열리지 않는다. 손잡이를 누르면 판이 옆에 붙어 계속 떠 있고, 손잡이(미리보기 닫기)나 판 안 [닫기]로 닫는다. Esc 로 닫기와 따로 있던 [고정] 버튼은 없앴다(열림 = 고정). 위 두 줄의 "올리면 뜬다 · Esc 로 해제"는 이것으로 대체
 - **Vercel 프레임워크 설정(12-09)** — 프로젝트 `wellcare-redesign` 의 Framework Preset 이 비어 있어(Other) 깃 푸시 배포가 Ready 인데도 전부 404 였다(CLI 배포만 로컬 `vercel.json` 의 `framework: nextjs` 덕에 정상). 사용자 요청으로 Next.js 로 바꿨다. **깃 푸시 배포에는 로컬 `vercel.json` 이 안 들어가서 검색 차단(X-Robots-Tag noindex)이 빠진다** — 차단을 유지하려면 CLI 로 배포하거나 머리말을 저장소 쪽(next.config headers)으로 옮긴다. 배포 뒤에는 목록의 Ready 만 보지 말고 공개 주소를 열어 확인
 - 배포처 `ADMIN_PASSWORD` 는 12-09 에 넣었다(값은 Vercel · `.env.local`). `GITHUB_TOKEN` · `GITHUB_REPO` 는 아직 없어 저장은 안 된다
 

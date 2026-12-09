@@ -43,6 +43,8 @@ export type CareDoc = {
   approach: { title: string; body: string[] }[];
   /** 관련 특수 프로그램 slug */
   related: string[];
+  /** 원장님 유튜브 영상 id 또는 주소 — 비면 안 그린다 (2026-12-09 병원 회의) */
+  youtube: string;
   faq: { question: string; answer: string[] }[];
   cost: Cost[];
 };

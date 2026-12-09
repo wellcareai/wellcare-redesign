@@ -100,18 +100,18 @@ export default function Home() {
           <p className="reveal label-en -mb-4 text-primary md:-mb-6 lg:-mb-10">About Wellcare</p>
           <h2 id="home-intro" className="reveal text-center text-display text-primary">
             {/* 모바일은 쉼표 뒤에서 줄을 바꾼다(글자는 그대로). PC 는 한 줄 */}
-            아프기 전에, <br className="md:hidden" />내 몸을 먼저 살핍니다
+            아프기 전에, <br className="md:hidden" />내 몸을 먼저 살피는 곳
           </h2>
           <div className="reveal flex max-w-text flex-col gap-6 text-center text-[19px] font-medium leading-[1.75] tracking-[-0.01em] text-secondary md:text-[20px]">
             <LineBlock
               lines={[
-                "웰케어클리닉은 건강하고 아름다운 삶을 위한 예방의학 클리닉입니다.",
-                "아직 질병은 아니지만 피로 · 수면 · 소화 · 체중 등 여러 불편을 겪는 분들의",
-                "임상 데이터와 생체 데이터를 함께 분석해, 한 사람에게 맞는 영양 진료와 항노화 진료를 설계합니다.",
+                "웰케어클리닉은 선정릉역의 예방의학 · 기능의학 클리닉.",
+                "아직 질병은 아니지만 피로 · 수면 · 소화 · 체중으로 불편한 분들을 위한 곳.",
+                "기능의학 검사로 몸 상태를 확인하고, 한 사람에게 맞춘 영양 진료와 항노화 진료를 설계.",
               ]}
             />
             <LineBlock
-              lines={["치료보다 조기 발견, 조기 발견보다 예방.", "웰케어클리닉이 진료에서 가장 소중히 여기는 순서입니다. 당신의 인생 오후를 함께합니다."]}
+              lines={["치료보다 조기 발견, 조기 발견보다 예방.", "웰케어클리닉이 진료에서 가장 소중히 여기는 순서."]}
               className="[&>span:first-child]:block [&>span:first-child]:font-bold [&>span:first-child]:text-primary"
             />
           </div>

@@ -7,7 +7,7 @@ export type PreviewPage = { label: string; href: string };
 const HOME: PreviewPage = { label: "홈", href: "/" };
 
 const FIXED: Record<string, PreviewPage[]> = {
-  photos: [HOME, { label: "병원소개", href: "/about" }, { label: "의료진", href: "/about/doctors" }, { label: "특수 프로그램(HBOT)", href: "/special/hbot" }],
+  photos: [HOME, { label: "병원소개", href: "/about" }, { label: "의료진", href: "/about/doctors" }, { label: "진료 분야(만성피로)", href: "/functional/fatigue" }, { label: "특수 프로그램(HBOT)", href: "/special/hbot" }],
   clinic: [HOME, { label: "진료시간 · 오시는 길", href: "/about/visit" }],
   programs: [HOME, { label: "진료 분야", href: "/functional" }, { label: "특수 프로그램(HBOT)", href: "/special/hbot" }],
   "test-items": [{ label: "진료 분야(검사 표)", href: "/functional/fatigue" }],

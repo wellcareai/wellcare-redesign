@@ -307,11 +307,12 @@ export function Checklist({ items, className = "" }: { items: readonly string[];
     <ul className={`grid gap-x-10 md:grid-cols-2 ${className}`}>
       {items.map((t) => (
         <li key={t} className="flex items-start gap-3 border-b border-line py-4 text-body-16 text-primary">
+          {/* 12-09: 관리 쪽에 적은 띄어쓰기 · 줄바꿈을 그대로 보인다(whitespace-pre-wrap) */}
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden className="mt-0.5 shrink-0 text-accent">
             <rect x="2.5" y="2.5" width="17" height="17" rx="3" stroke="currentColor" strokeWidth="1.5" />
             <path d="M6.5 11.2l3 3 6-6.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {t}
+          <span className="min-w-0 whitespace-pre-wrap">{t}</span>
         </li>
       ))}
     </ul>

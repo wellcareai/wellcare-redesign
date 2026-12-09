@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, useTransition } from "react";
 import type { SaveResult } from "@/lib/admin/actions";
+import { SPECIAL } from "@/lib/programs";
 
 /**
  * 원고 JSON 을 그 모양대로 폼으로 펼치는 편집기.
@@ -83,7 +84,7 @@ const LABEL: Record<string, string> = {
   category: "분류 (소식: 이벤트 · 공지 / 글: 증상 · 검사 · 용어 · 생활)",
   articles: "글",
   date: "날짜 (2026-12-04 형식)",
-  youtube: "원장님 유튜브 영상 id 또는 주소 (비우면 채널)",
+  youtube: "원장님 유튜브 영상 주소 또는 id (비우면 안 보임 · 소식 글은 채널 링크)",
   link: "누르면 갈 주소 (비우면 카카오톡 상담)",
   highlights: "홈 약력 3줄",
   cost: "비용 (값이 있을 때만 보임)",
@@ -97,7 +98,7 @@ const LABEL: Record<string, string> = {
   test: "검사 (검사 항목 slug)",
   desc: "무엇을 보나요",
   approach: "기능의학적 접근",
-  related: "관련 특수 프로그램 (slug)",
+  related: "관련 특수 프로그램 (고른 것만 쪽에 보임)",
   intro: "소개 문단 (줄바꿈 = 화면 줄바꿈)",
   weeks: "일부 주만 진료하는 요일 (주차)",
   adult: "성인 검진",
@@ -232,15 +233,15 @@ function summaryOf(v: J, i: number): string {
 
 const INPUT = "w-full rounded-sm border border-[#d5dae1] bg-white px-3 py-2 text-[16px] text-primary outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:bg-[#f1f3f5] disabled:text-tertiary";
 
-function Field({ value, path, label, readonly, onChange }: { value: J; path: Path; label: string; readonly: boolean; onChange: (p: Path, v: J) => void }) {
+function Field({ value, path, label, readonly, multiline, onChange }: { value: J; path: Path; label: string; readonly: boolean; multiline?: boolean; onChange: (p: Path, v: J) => void }) {
   if (typeof value === "string" || value === null) {
     const s = value ?? "";
-    const long = s.length > 60 || s.includes("\n");
+    const long = multiline || s.length > 60 || s.includes("\n");
     return (
       <label className="flex flex-col gap-1.5">
         <span className="text-caption text-secondary">{label}</span>
         {long ? (
-          <textarea className={`${INPUT} field-sizing-content min-h-[72px] leading-[1.6]`} value={s} disabled={readonly} onChange={(e) => onChange(path, e.target.value)} />
+          <textarea className={`${INPUT} field-sizing-content ${multiline ? "min-h-[44px]" : "min-h-[72px]"} leading-[1.6]`} value={s} disabled={readonly} onChange={(e) => onChange(path, e.target.value)} />
         ) : (
           <input className={INPUT} value={s} disabled={readonly} onChange={(e) => onChange(path, value === null && e.target.value === "" ? null : e.target.value)} />
         )}
@@ -284,6 +285,31 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
       [next[i], next[j]] = [next[j], next[i]];
       onChange(path, next);
     };
+    // 12-09: 관련 특수 프로그램은 slug 를 적는 대신 이름을 보고 고른다(순서는 프로그램 목록 순)
+    if (key === "related") {
+      const picked = new Set(value.filter((v): v is string => typeof v === "string"));
+      return (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-caption font-semibold text-secondary">{label}</legend>
+          {SPECIAL.map((p) => (
+            <label key={p.slug} className="flex min-h-[40px] items-center gap-3 text-[16px] text-primary">
+              <input
+                type="checkbox"
+                className="size-5"
+                checked={picked.has(p.slug)}
+                onChange={(e) => {
+                  const next = new Set(picked);
+                  if (e.target.checked) next.add(p.slug);
+                  else next.delete(p.slug);
+                  onChange(path, SPECIAL.filter((x) => next.has(x.slug)).map((x) => x.slug));
+                }}
+              />
+              {p.name}
+            </label>
+          ))}
+        </fieldset>
+      );
+    }
     if (isFlatRows(value, key)) {
       const cols = Object.keys((value[0] ?? template) as { [k: string]: J });
       return (
@@ -373,7 +399,7 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
           <div key={i} className={primitive ? "flex items-start gap-2" : "flex flex-col gap-3 rounded-[10px] border border-line bg-[#fafbfc] p-4"}>
             {primitive ? (
               <div className="min-w-0 flex-1">
-                <Field value={item} path={[...path, i]} label={`${i + 1}`} readonly={false} onChange={onChange} />
+                <Field value={item} path={[...path, i]} label={`${i + 1}`} readonly={false} multiline onChange={onChange} />
               </div>
             ) : (
               <details open={value.length <= 3 || depth > 1}>

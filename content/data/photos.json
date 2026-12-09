@@ -85,6 +85,60 @@
       "alt": "유은혜 원장"
     },
     {
+      "id": "care.fatigue",
+      "title": "만성피로 · 면역증강 케어 상단 사진",
+      "group": "진료 분야",
+      "page": "/functional/fatigue",
+      "src": "/photos/stock/rest-forest.jpg",
+      "alt": "햇빛 드는 숲길을 걷는 사람의 뒷모습",
+      "optional": true
+    },
+    {
+      "id": "care.stress",
+      "title": "불면 · 우울 · 뇌건강 케어 상단 사진",
+      "group": "진료 분야",
+      "page": "/functional/stress",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "care.gut",
+      "title": "장건강 · 마이크로바이옴 케어 상단 사진",
+      "group": "진료 분야",
+      "page": "/functional/gut",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "care.autonomic",
+      "title": "자율신경실조 케어 상단 사진",
+      "group": "진료 분야",
+      "page": "/functional/autonomic",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "care.detox",
+      "title": "해독 · 중금속 케어 상단 사진",
+      "group": "진료 분야",
+      "page": "/functional/detox",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "care.glycation",
+      "title": "당독소 · 영양 케어 상단 사진",
+      "group": "진료 분야",
+      "page": "/functional/glycation",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
       "id": "special.hbot",
       "title": "HBOT 고압산소치료 첫 화면",
       "group": "특수 프로그램",

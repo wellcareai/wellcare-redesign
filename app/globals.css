@@ -21,31 +21,32 @@
   --color-black: #000000;
 
   /*
-   * 2026-12-04 11-30 요청서 2-4: 진한 초록 폐기, 포인트 색 시안 셋(navy · warmgray · mint).
-   * 여기 값은 기본 시안 navy. 나머지 둘은 아래 @layer base 의 html[data-theme] 가 같은 이름의 변수를 덮어쓴다.
-   * 잉크(본문 글자)는 세 시안 공통 중립색 — 흰 바탕 대비 primary 16.0 / secondary 9.9 / tertiary 6.1.
+   * 2026-12-09 병원 회의 "웰케어 브랜드 초록 한 가지로 통일": 색 시안 셋(navy · warmgray · mint)과 전환 장치를 없애고
+   * 로고 초록(#38AB9E) 색상에 맞춘 값 하나만 둔다. 로고 색 그대로는 흰 글자 대비 2.8 이라 글자 · 버튼은 같은 색상을 어둡게 썼다.
+   * 버튼(brand)은 조금 밝은 초록, 큰 면(panel)은 진한 초록, 글자 링크(accent)는 그 사이.
+   * 잉크(본문 글자)는 중립색 — 흰 바탕 대비 primary 16.0 / secondary 7.3 / tertiary 6.1.
    */
   /* Text */
   --color-primary: #1d2226;
   --color-secondary: #50565c; /* 2026-12-07 헬로웰 톤: 본문 보조 회색을 한 단계 밝게(흰 바탕 7.3) */
   --color-tertiary: #5b636a;
-  --color-accent: #2b5a8c; /* 흰 바탕 7.13, tint 위 6.22 */
+  --color-accent: #0f6e62; /* 흰 바탕 6.13, tint 위 5.42 */
   --color-ondark: #ffffff;
-  --color-ondark-accent: #b4cbe6; /* brand 위 6.91 */
+  --color-ondark-accent: #bfe6df; /* panel 위 5.97 — 진한 면 위 강조 글자 */
   --color-cream: #f7f5f0; /* 홈 히어로 위 글자색 */
 
   /* Surface — 2026-12-06 고급화: 네이비 시안의 옅은 면(sand · paper)과 가는 선을 푸른 회색에서 따뜻한 중립색으로. 바탕은 흰색 그대로 */
   --color-base: #ffffff; /* 2026-11-29 대표: 미색 → 흰색 */
   --color-sand: #f5f3ee;
-  --color-tint: #eaf0f7;
-  --color-tint-strong: #dbe5f0; /* tint 의 hover */
+  --color-tint: #e6f4f1;
+  --color-tint-strong: #d3ece7; /* tint 의 hover */
   --color-footer: #f5f3ee;
-  --color-brand: #1f3a5f; /* 흰 글자 대비 11.49 */
-  --color-band: #22406a;
+  --color-brand: #198275; /* 버튼 — 조금 밝은 초록. 흰 글자 대비 4.7 */
+  --color-band: #17645a;
   --color-ink: #1d2226;
   /* 2026-12-07 헬로웰 톤: 바닥글 바탕(거의 검정) */
   --color-night: #111315;
-  --color-chip: #8a9bb0;
+  --color-chip: #7fa9a2;
   --color-overlay: #1f1c1a;
   /* 카카오톡 버튼만 카카오 노란색 (2026-11-28 병원 요청) */
   --color-kakao: #fee500;
@@ -55,9 +56,9 @@
    * 버튼 색(brand)과 따로 둔다: navy · warmgray 는 진한 면 + 흰 글자, mint 는 옅은 민트 면 + 잉크 글자.
    * 면 위 글자는 text-on-panel, 강조 글자는 text-on-panel-accent, 면 위 보조 버튼은 btn-onpanel.
    */
-  --color-panel: #1f3a5f;
+  --color-panel: #155a51; /* 흰 글자 8.04 */
   --color-on-panel: #ffffff;
-  --color-on-panel-accent: #b4cbe6; /* panel 위 6.91 */
+  --color-on-panel-accent: #bfe6df; /* panel 위 5.97 */
   --color-panel-cta: #ffffff;
   --color-on-panel-cta: #1d2226;
   --color-kakao-ink: #191919;
@@ -65,7 +66,7 @@
   /* Line */
   --color-line: #dcdad5;
   --color-line-strong: #1d2226;
-  --color-line-muted: #8a99aa;
+  --color-line-muted: #84a8a2;
 
   /* Layout */
   --spacing-gutter: 40px;
@@ -794,70 +795,6 @@
     scroll-behavior: smooth;
   }
 
-  /*
-   * 포인트 색 시안 — <html data-theme>. base 층이 theme 층보다 뒤라 같은 변수를 덮어쓴다.
-   * html 뿐 아니라 아무 요소에나 걸리게 해 디자인보드가 세 시안을 나란히 보여 준다. navy 는 @theme 기본값과 같다.
-   * 대비값은 디자인보드 맨 위에 적었다.
-   */
-  [data-theme="navy"] {
-    --color-accent: #2b5a8c;
-    --color-ondark-accent: #b4cbe6;
-    --color-sand: #f5f3ee;
-    --color-tint: #eaf0f7;
-    --color-tint-strong: #dbe5f0;
-    --color-footer: #f5f3ee;
-    --color-brand: #1f3a5f;
-    --color-band: #22406a;
-    --color-chip: #8a9bb0;
-    --color-paper: #f7f5f1;
-    --color-line: #dcdad5;
-    --color-line-muted: #8a99aa;
-    --color-panel: #1f3a5f;
-    --color-on-panel: #ffffff;
-    --color-on-panel-accent: #b4cbe6;
-    --color-panel-cta: #ffffff;
-    --color-on-panel-cta: #1d2226;
-  }
-  [data-theme="warmgray"] {
-    --color-accent: #6b5d50; /* 흰 바탕 6.35, tint 위 5.49 */
-    --color-ondark-accent: #e3d6c6; /* brand 위 5.55 */
-    --color-sand: #f6f4f1;
-    --color-tint: #f1eee9;
-    --color-tint-strong: #e6e0d8;
-    --color-footer: #f6f4f1;
-    --color-brand: #575049; /* 흰 글자 7.93 */
-    --color-band: #5e5750;
-    --color-chip: #a39a90;
-    --color-paper: #f7f5f2;
-    --color-line: #ddd8d1;
-    --color-line-muted: #a0978d;
-    --color-panel: #575049;
-    --color-on-panel: #ffffff;
-    --color-on-panel-accent: #e3d6c6;
-    --color-panel-cta: #ffffff;
-    --color-on-panel-cta: #1d2226;
-  }
-  /* 2026-12-04 작업 D: 옛 초록과 겹치지 않게 푸른 쪽 청록으로 옮기고, 큰 면은 옅은 민트 + 잉크 글자 */
-  [data-theme="mint"] {
-    --color-accent: #12666c; /* 흰 바탕 6.47, tint 위 5.84, panel 위 5.79 */
-    --color-ondark-accent: #e3f6f3; /* brand 위 4.78 */
-    --color-sand: #f1f8f7;
-    --color-tint: #e3f3f1;
-    --color-tint-strong: #d0ebe8;
-    --color-footer: #f1f8f7;
-    --color-brand: #17767d; /* 버튼 · 작은 강조만. 흰 글자 5.36 */
-    --color-band: #17767d;
-    --color-chip: #84aeab;
-    --color-paper: #f2f8f8;
-    --color-line: #cde2e0;
-    --color-line-muted: #84aeab;
-    --color-panel: #dff3ef;
-    --color-on-panel: #1d2226; /* panel 위 13.9 */
-    --color-on-panel-accent: #12666c; /* panel 위 5.79 */
-    --color-panel-cta: #17767d; /* 흰 글자 5.36 */
-    --color-on-panel-cta: #ffffff;
-  }
-
   body {
     font-family: var(--font-sans);
     /* Asta Sans 가변 굵기 — 12-08 "주제목 · 부제목 · 내용 굵기를 다르게": 본문 500 → 400 (제목 700 · 소제목 600) */
@@ -932,13 +869,6 @@
   @media (width < 48rem) {
     body:has(> .quick-bar) {
       padding-bottom: calc(64px + env(safe-area-inset-bottom));
-    }
-  }
-
-  /* PC 왼쪽 아래 색 시안 버튼(ColorPreview, 높이 약 46 + 아래 16)이 바닥글 마지막 줄을 가리지 않게 — 버튼이 있을 때만 (2026-12-05 G2) */
-  @media (width >= 48rem) {
-    body:has(.color-preview) footer {
-      padding-bottom: 72px;
     }
   }
 

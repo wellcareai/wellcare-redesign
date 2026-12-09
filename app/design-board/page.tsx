@@ -8,7 +8,6 @@ import { FUNCTIONAL } from "@/lib/programs";
 import { Arrow, Chevron, ExternalIcon, KakaoIcon, SectionHead, TextLink } from "@/components/ui";
 import { Checklist, ExpandRow, HoursList, ProcessSteps, NoticeList, PriceSlot, ShortcutTiles, StepRow, TestTable, TierCard } from "@/components/blocks";
 import { FIRST_VISIT_STEPS } from "@/lib/first-visit";
-import { ThemeSwitch } from "@/components/ColorPreview";
 import { ArticleBody, ArticleCard } from "@/components/Articles";
 import PhotoSlotCard from "@/components/admin/PhotoSlotCard";
 import HeroSlides from "@/components/HeroSlides";
@@ -27,31 +26,13 @@ export const metadata: Metadata = { title: "디자인보드", robots: { index: f
  */
 const THEME_SPECS = [
   {
-    key: "navy",
-    name: "네이비",
-    brand: "#1F3A5F",
-    accent: "#2B5A8C",
-    panel: "#1F3A5F",
-    tint: "#EAF0F7",
-    ratios: ["흰 글자 / brand 11.49", "accent / 흰 바탕 7.13", "accent / tint 6.22", "흰 글자 / panel 11.49", "panel 강조 #B4CBE6 / panel 6.91"],
-  },
-  {
-    key: "warmgray",
-    name: "웜그레이",
-    brand: "#575049",
-    accent: "#6B5D50",
-    panel: "#575049",
-    tint: "#F1EEE9",
-    ratios: ["흰 글자 / brand 7.93", "accent / 흰 바탕 6.35", "accent / tint 5.49", "흰 글자 / panel 7.93", "panel 강조 #E3D6C6 / panel 5.55"],
-  },
-  {
-    key: "mint",
-    name: "민트 (청록)",
-    brand: "#17767D",
-    accent: "#12666C",
-    panel: "#DFF3EF",
-    tint: "#E3F3F1",
-    ratios: ["흰 글자 / brand 5.36", "accent / 흰 바탕 6.47", "accent / tint 5.84", "잉크 #1D2226 / panel 13.9", "panel 강조 #12666C / panel 5.79"],
+    key: "green",
+    name: "웰케어 초록 (12-09 통일)",
+    brand: "#198275",
+    accent: "#0F6E62",
+    panel: "#155A51",
+    tint: "#E6F4F1",
+    ratios: ["흰 글자 / brand 4.7", "accent / 흰 바탕 6.13", "accent / tint 5.42", "흰 글자 / panel 8.04", "panel 강조 #BFE6DF / panel 5.97"],
   },
 ] as const;
 
@@ -248,14 +229,13 @@ export default function DesignBoard() {
         </section>
 
         <section className="flex flex-col gap-5">
-          <h2 className="text-h2">포인트 색 시안 셋</h2>
+          <h2 className="text-h2">포인트 색</h2>
           <p className="text-body text-secondary">
-            사이트 전체는 PC 왼쪽 아래 &lsquo;색 시안&rsquo; 버튼(모바일은 머리말 아래 오른쪽 &lsquo;색&rsquo;)이나 주소 뒤 ?color=navy · warmgray · mint 로 바꿉니다. 고른 값은 이 브라우저에 남습니다.
-            큰 면(panel: 진료시간 판 · 머리 띠 · 진료 흐름 띠 · 5P 띠 · 사진 없는 카드)과 버튼 색(brand)은 따로입니다 — 네이비 · 웜그레이는 진한 면, 민트는 옅은 민트 면 + 잉크 글자이고 청록은 버튼 · 링크 · 작은 강조에만 씁니다.
+            12-09 병원 회의에서 웰케어 브랜드 초록 하나로 통일했습니다(색 시안 셋 · 전환 버튼 없앰). 버튼(brand)은 조금 밝은 초록, 큰 면(panel)은 진한 초록 + 흰 글자, 글자 링크 · 선택 표시는 accent 입니다.
           </p>
           <div className="grid gap-5 lg:grid-cols-3">
             {THEME_SPECS.map((t) => (
-              <div key={t.key} data-theme={t.key} className="flex flex-col gap-5 rounded-card border border-line bg-white p-6">
+              <div key={t.key} className="flex flex-col gap-5 rounded-card border border-line bg-white p-6">
                 <h3 className="text-h3 text-primary">{t.name}</h3>
                 <ul className="grid grid-cols-4 gap-2 text-label text-secondary">
                   {[
@@ -300,12 +280,6 @@ export default function DesignBoard() {
                 </ul>
               </div>
             ))}
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-small text-secondary">
-              색 시안 전환 버튼 (확인용, 환경변수 NEXT_PUBLIC_COLOR_PREVIEW=0 이면 숨김). PC 는 왼쪽 아래 작은 알약. 모바일은 머리말 바로 아래 오른쪽 &lsquo;색&rsquo; 버튼 하나로 접혀 있다가 누르면 아래 묶음이 펼쳐지고, 고르면 다시 접힙니다. 선택 = brand 바탕 흰 글자, 마우스 올림 = tint, 초점 = 2px 먹색 테두리.
-            </p>
-            <ThemeSwitch current="navy" className="flex self-start" />
           </div>
         </section>
 

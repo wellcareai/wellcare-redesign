@@ -43,5 +43,14 @@
   "photographer": "@saladinazad",
   "license": "Unsplash License",
   "desc": "팔 윗부분에 부착된 노란색 연속혈당측정 센서(얼굴 없음)"
+ },
+ {
+  "slug": "fatigue",
+  "file": "rest-forest.jpg",
+  "site": "Wikimedia Commons (Unsplash 원본)",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Lost_in_the_forest_(Unsplash).jpg",
+  "photographer": "Samuel Schwendener",
+  "license": "CC0",
+  "desc": "햇빛 드는 숲길에서 머리를 묶으며 걷는 사람의 뒷모습"
  }
 ]

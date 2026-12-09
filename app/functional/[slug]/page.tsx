@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -8,6 +9,7 @@ import Toc, { type TocItem } from "@/components/Toc";
 import { Checklist, ExpandRow, LineBlock, PriceSlot, TestTable, type TestRow } from "@/components/blocks";
 import { Arrow } from "@/components/ui";
 import { findTestItem, getCare, type CareDoc } from "@/lib/care";
+import { photoOrNone } from "@/lib/photos";
 import { FUNCTIONAL, findProgram, type Program } from "@/lib/programs";
 import { faqJsonLd } from "@/lib/schema";
 
@@ -15,6 +17,8 @@ import { faqJsonLd } from "@/lib/schema";
  * 진료 분야 여섯 — 2026-12-04 11-30 병원 요청서 5-1 (TABLE 24·25·26). 원고는 content/care/<slug>.json 만 읽는다.
  * 순서: 제목 → 한 줄 설명 → 이런 증상이 있으신가요? → 알아보기 → 진단과 치료(검사 표 · 기능의학적 접근) → 관련 특수 프로그램
  *       → 자주 묻는 질문 → 진료 흐름 + 버튼 셋.
+ * 2026-12-09 병원 회의(만성피로 기준, 여섯 쪽 공통): 맨 위 대표 사진(photos.json care.<slug>, 관리자 사진 바꾸기 · 비면 안 그림) → 제목 · 글,
+ *       진단과 치료 안에 원장님 유튜브 영상(원고 youtube, 비면 안 그림), 관련 특수 프로그램은 관리 쪽에서 고른다. 아래 "뺀 것"의 사진 전부는 이것으로 대체.
  * 뺀 것(TABLE 24): 사진 전부, 경로 표시, 상단 문구, 첫 화면 카카오 · 전화 버튼, 정보 바, '소개' 절, 적용 대상 목록,
  *       함께 볼 프로그램 카드, TMS · 영양주사 반복 절, 대표원장 사진 · 원장님 한마디.
  */
@@ -34,6 +38,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const doc = getCare(slug);
   if (!program || !doc) return {};
   return { title: program.name, description: doc.lead.join(" "), alternates: { canonical: program.href } };
+}
+
+/** 유튜브 주소 · id → 영상 id (못 읽으면 빈 값) */
+function youtubeId(v: string): string {
+  const s = v.trim();
+  if (!s) return "";
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+  if (m) return m[1];
+  return /^[\w-]{11}$/.test(s) ? s : "";
 }
 
 /** 검사 표 한 줄 — 이 쪽의 '무엇을 보나요' + 공용 검사 항목의 방법 · 준비 사항 · 결과 안내 · 비용 */
@@ -72,6 +85,8 @@ export default async function FunctionalDetail({ params }: Props) {
   const doc = getCare(slug);
   if (!program || !doc) notFound();
 
+  const hero = photoOrNone(`care.${slug}`);
+  const video = youtubeId(doc.youtube ?? "");
   const related = doc.related.map(findProgram).filter((p): p is Program => !!p);
   // 2026-12-06 대표 "중복 내용 점검 후 전체 지워": 답 문장이 모두 위 검사 표(방법 · 준비 · 결과)에 이미 있는 질문은 뺀다(원고는 그대로)
   const shown = new Set(testRows(doc).flatMap((r) => r.detail.map((d) => d.text.trim())));
@@ -87,6 +102,13 @@ export default async function FunctionalDetail({ params }: Props) {
   return (
     <>
       {faq.length > 0 && <JsonLd data={faqJsonLd(faq)} />}
+
+      {/* 대표 사진 — 메인처럼 화면 폭 사진을 먼저, 글은 그 아래 */}
+      {hero && (
+        <div className="media-flat relative h-[52vw] max-h-[520px] min-h-[220px] w-full overflow-hidden bg-paper">
+          <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" className="object-cover object-[center_25%]" />
+        </div>
+      )}
 
       {/* 제목 + 한 줄 설명 — 경로 표시는 TABLE 24 에서 뺐다 */}
       <PageHead title={program.name} desc={<LineBlock lines={doc.lead} className="[&>span:first-child]:text-primary" />} />
@@ -135,6 +157,21 @@ export default async function FunctionalDetail({ params }: Props) {
                 ))}
               </ol>
             </div>
+            {video && (
+              <div className="flex flex-col gap-4 pt-6">
+                <h3 className="text-h3 text-primary">원장님 영상</h3>
+                <div className="relative aspect-video w-full overflow-hidden rounded-[14px] bg-paper">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${video}`}
+                    title={`${program.name} — 원장님 영상`}
+                    loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+              </div>
+            )}
             {related.length > 0 && (
               <p className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-6 text-body-16">
                 <span className="font-semibold text-primary">관련 특수 프로그램</span>

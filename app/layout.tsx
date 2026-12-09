@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import ColorPreview from "@/components/ColorPreview";
 import FloatingActions from "@/components/FloatingActions";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { CLINIC, SITE_URL } from "@/lib/clinic";
 import { clinicJsonLd } from "@/lib/schema";
-import { COLOR_PREVIEW, DEFAULT_THEME, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 /*
@@ -35,10 +33,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // data-theme 는 head 스크립트가 첫 그림 전에 바꿀 수 있어 hydration 경고를 끈다 (html 요소에만 적용)
-    <html lang="ko" className="h-full" data-theme={DEFAULT_THEME} suppressHydrationWarning>
+    <html lang="ko" className="h-full">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
@@ -51,7 +47,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingActions />
-        {COLOR_PREVIEW && <ColorPreview />}
       </body>
     </html>
   );
