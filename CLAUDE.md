@@ -4,6 +4,14 @@
 
 **이 파일은 항상 유지한다.** 저장소를 비우거나 재구성해도 지우지 않고 새 상태에 맞춰 갱신한다 (2026-10-25 사용자 지시).
 
+## 2026-12-09 시안 사이트 모양으로 — 홈 · 검진 상세 (사용자 "https://adorable-monstera-c97d84.netlify.app/ 홈화면과 검진 상세 디자인을 다 이 페이지로", 홈 구성 · 검진 쪽에 관해서는 아래 모든 절보다 이 절이 앞선다)
+
+- **홈(`app/page.tsx`)** — 첫 화면(병원 실사 한 장 위 제목 · 한 줄 · 흰 알약 버튼, 왼쪽 아래) → 소개 띠(bg-sand 가운데: 제목 · 소개 문단 · 강조 두 줄 · 대표원장 인용 흰 카드) → 탭 타일(진료 분야 6 · 검진 프로그램 4 · 치료 프로그램 4 · 웰케어 라이프 4, 라디오 + group-has 라 JS 없음 · 네 묶음 모두 서버 HTML) → 웰케어TV 셋(held 아닌 최신 셋, 유튜브 제목 그대로) → 웰케어 소식 카드(clinic.json notices) → 오시는 길 | 진료시간(굵은 선 아래 줄 목록 두 칸) → 예약 안내 띠(`components/ReserveBand.tsx`, bg-panel). 12-06 헬로웰 구성(사진만 큰 첫 화면 · 넘김 · 반반 타일 · 첫 진료 단계 · 의료진 · 칼럼 · 약도)은 홈에서 뺐다 — 부품 파일(HeroSlides · ShortcutTiles · StepRow · Columns · IntroReveal)은 남아 있고 쓰는 곳이 없다
+- **검진 상세** — 틀 `components/checkup/Frame.tsx`(`CheckupFrame` · `CheckupSection`): PC 왼쪽 세로 메뉴(굵은 선 아래 쪽 목록, 머리말 아래 붙음) | 오른쪽 사진 띠 제목 → 소개 줄 → 구간, 1024 미만은 위 알약 줄. 맨 아래 예약 안내 띠. 세 쪽(`/checkup/adult` · `kids` · `custom`)이 이 틀. 진한 머리 띠(BandHead)는 `/checkup` 목록 · `/functional` 에만 남았다
+- **성인 검진 내용이 바뀌었다** — '웰케어 성인 검진'(스탠다드~프리미엄 네 단계) → **'웰케어 검진' = 기본 검진 4(번호 칸) + 추가 검진 패키지 7(선 카드)**. 시안 사이트 문구 그대로이고 **병원 확인 대기**. checkups.json `adult` 모양: `lead[]`, `basic{title,desc,steps[{name,desc}]}`, `plus{title,desc,packages[{name,when,tests[]}]}`, `costNote`, `cost[]`. 예전 네 단계는 git 기록(커밋 ce3024f 이전)에. `TierCard` 는 이제 쓰는 곳 없음. 외국어 안내(lib/intl-content.ts)의 'Adult Checkup' 이름은 안 바꿨다
+- **안 가져온 것** — 시안의 타일 · 머리 그림(출처 확인 못 함 — 병원 실사 · 기존 스톡으로 대신: photos.json `home.tile.care.<slug>` · `home.tile.checkup.*` · `home.tile.life.*` · `checkup.<slug>`, 관리자 사진 바꾸기. 비면 진한 면), 청록 포인트 색(같은 날 병원 회의의 초록 유지), 시안의 '검사 프로그램'(/tests) 쪽(없음 — 메뉴 셋째는 맞춤 검진 그대로, 버튼은 첫 진료 안내로), 머리말 · 바닥글(지금 것 그대로), 홈 제목 · 소개 문단의 '~합니다'(회의의 명사형 초안 유지). 소개 제목 '질병보다 먼저, 건강의 근본을 봅니다' · 탭 타일 한 줄 · 웰케어 라이프 네 칸은 시안 문구
+- **사진 위 글 막 `.photo-veil`**(globals.css 맨 아래, 아래로 짙어지는 그라데이션) — 홈 첫 화면 · 탭 타일 · 검진 머리 사진에만. "사진 위 글 · 그라데이션 금지"(12-06)의 예외(사용자가 이 모양을 골랐다)
+
 ## 2026-12-09 병원 회의 반영 — 초록 통일 · 명사형 문구 · 진료 분야 상세 사진/영상 (아래 절들의 색 시안 · 진료 분야 "사진 없음" 설명보다 이 절이 앞선다)
 
 - **포인트 색 = 웰케어 초록 하나** — 색 시안 셋(navy · warmgray · mint), `data-theme`, `?color=`, `ColorPreview`, `lib/theme.ts` 를 전부 없앴다. 값은 globals.css `@theme` 한 곳: 로고 초록(#38AB9E) 색상에 맞춰 accent #0F6E62(글자 링크 · 선택 표시) · brand #198275(버튼, 조금 밝은 초록 · 흰 글자 4.7) · panel #155A51(큰 면, 흰 글자) · tint #E6F4F1. 로고 색 그대로는 흰 글자 대비 2.8 이라 글자 · 버튼에 쓰지 않는다. 정확한 색값은 병원이 본 시안과 다를 수 있어 **확인 대기**

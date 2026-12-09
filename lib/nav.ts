@@ -39,7 +39,7 @@ export const NAV: NavMenu[] = [
     label: "웰케어 검진 프로그램",
     href: "/checkup",
     items: [
-      { label: "웰케어 성인 검진", href: "/checkup/adult" },
+      { label: "웰케어 검진", href: "/checkup/adult" },
       { label: "웰케어 어린이 검진", href: "/checkup/kids" },
       { label: "웰케어 맞춤 검진", href: "/checkup/custom" },
     ],

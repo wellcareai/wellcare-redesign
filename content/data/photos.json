@@ -173,6 +173,159 @@
       "src": "/photos/programs/site/fmt.jpg",
       "alt": "경구용 FMT 캡슐 병",
       "optional": true
+    },
+    {
+      "id": "home.tile.care.fatigue",
+      "title": "홈 진료 분야 타일 · 만성피로",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/stock/rest-forest.jpg",
+      "alt": "햇빛 드는 숲길을 걷는 사람의 뒷모습",
+      "optional": true
+    },
+    {
+      "id": "home.tile.care.stress",
+      "title": "홈 진료 분야 타일 · 불면 · 우울 · 뇌건강",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/stock/stress.jpg",
+      "alt": "침대 옆 협탁과 스탠드",
+      "optional": true
+    },
+    {
+      "id": "home.tile.care.gut",
+      "title": "홈 진료 분야 타일 · 장건강",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/stock/gut.jpg",
+      "alt": "베리와 그래놀라가 담긴 그릇",
+      "optional": true
+    },
+    {
+      "id": "home.tile.care.autonomic",
+      "title": "홈 진료 분야 타일 · 자율신경실조",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/exam-1.jpg",
+      "alt": "웰케어클리닉 검사실",
+      "optional": true
+    },
+    {
+      "id": "home.tile.care.detox",
+      "title": "홈 진료 분야 타일 · 해독 · 중금속",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/stock/detox.jpg",
+      "alt": "반으로 자른 레몬과 잎",
+      "optional": true
+    },
+    {
+      "id": "home.tile.care.glycation",
+      "title": "홈 진료 분야 타일 · 당독소 · 영양",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/stock/glycation.jpg",
+      "alt": "팔에 붙인 연속혈당측정기",
+      "optional": true
+    },
+    {
+      "id": "home.tile.checkup.adult",
+      "title": "홈 검진 타일 · 웰케어 검진",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/exam-2.jpg",
+      "alt": "웰케어클리닉 검사실",
+      "optional": true
+    },
+    {
+      "id": "home.tile.checkup.plus",
+      "title": "홈 검진 타일 · 추가 검진 패키지",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/exam-3.jpg",
+      "alt": "웰케어클리닉 검사실",
+      "optional": true
+    },
+    {
+      "id": "home.tile.checkup.kids",
+      "title": "홈 검진 타일 · 어린이 검진",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/consult-3.jpg",
+      "alt": "웰케어클리닉 진료실",
+      "optional": true
+    },
+    {
+      "id": "home.tile.checkup.custom",
+      "title": "홈 검진 타일 · 맞춤 검진",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/consult-1.jpg",
+      "alt": "웰케어클리닉 진료실",
+      "optional": true
+    },
+    {
+      "id": "home.tile.life.table",
+      "title": "홈 웰케어 라이프 타일 · 식탁",
+      "group": "홈",
+      "page": "/",
+      "src": "/photos/space/life-kitchen.jpg",
+      "alt": "웰케어 라이프 4층 키친 클래스 공간",
+      "optional": true
+    },
+    {
+      "id": "home.tile.life.move",
+      "title": "홈 웰케어 라이프 타일 · 움직임",
+      "group": "홈",
+      "page": "/",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "home.tile.life.mind",
+      "title": "홈 웰케어 라이프 타일 · 마음",
+      "group": "홈",
+      "page": "/",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "home.tile.life.learn",
+      "title": "홈 웰케어 라이프 타일 · 배움",
+      "group": "홈",
+      "page": "/",
+      "src": "",
+      "alt": "",
+      "optional": true
+    },
+    {
+      "id": "checkup.adult",
+      "title": "웰케어 검진 머리 사진",
+      "group": "검진",
+      "page": "/checkup/adult",
+      "src": "/photos/space/exam-2.jpg",
+      "alt": "웰케어클리닉 검사실",
+      "optional": true
+    },
+    {
+      "id": "checkup.kids",
+      "title": "어린이 검진 머리 사진",
+      "group": "검진",
+      "page": "/checkup/kids",
+      "src": "/photos/space/consult-3.jpg",
+      "alt": "웰케어클리닉 진료실",
+      "optional": true
+    },
+    {
+      "id": "checkup.custom",
+      "title": "맞춤 검진 머리 사진",
+      "group": "검진",
+      "page": "/checkup/custom",
+      "src": "/photos/space/consult-1.jpg",
+      "alt": "웰케어클리닉 진료실",
+      "optional": true
     }
   ],
   "lists": [

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { BandHead, PriceSlot, ReserveButtons } from "@/components/blocks";
+import Link from "next/link";
+import CheckupFrame from "@/components/checkup/Frame";
+import { PriceSlot } from "@/components/blocks";
+import { Arrow, KakaoCta } from "@/components/ui";
 import { CUSTOM } from "@/lib/checkups";
 
-/* 웰케어 맞춤 검진 — 11-30 요청서 6-3 (TABLE 76) + [첫 진료 안내 보기] · [카카오톡 상담] */
+/* 웰케어 맞춤 검진 — 11-30 요청서 6-3 (TABLE 76). 2026-12-09 검진 틀(왼쪽 메뉴 + 사진 띠 제목)로 옮김 */
 
 export const metadata: Metadata = {
   title: CUSTOM.title,
@@ -12,12 +15,15 @@ export const metadata: Metadata = {
 
 export default function CustomCheckupPage() {
   return (
-    <>
-      <BandHead eyebrow="웰케어 검진 프로그램" lines={[CUSTOM.title]} desc={CUSTOM.lead} />
-      <section aria-label="상담 · 예약" className="wrap flex flex-col items-center gap-8 py-section">
-        <PriceSlot prices={CUSTOM.cost} className="w-full max-w-[560px]" />
-        <ReserveButtons firstVisit phone={false} />
-      </section>
-    </>
+    <CheckupFrame slug="custom" title={CUSTOM.title} lead={CUSTOM.lead}>
+      <PriceSlot prices={CUSTOM.cost} title="비용" className="mt-10 max-w-[560px] border border-line" />
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link href="/consult/first-visit" className="btn btn-lg">
+          첫 진료 안내 보기
+          <Arrow />
+        </Link>
+        <KakaoCta>카카오톡 상담</KakaoCta>
+      </div>
+    </CheckupFrame>
   );
 }

@@ -1,71 +1,148 @@
 {
   "adult": {
-    "title": "웰케어 성인 검진",
-    "tiers": [
-      {
-        "n": "01",
-        "name": "웰케어 스탠다드 검진",
-        "en": "BASIC FUNCTIONAL",
-        "base": "",
-        "tests": ["자율신경계 검사 (HRV)", "당독소(AGEs) 검사", "혈액검사", "소변유기산 검사"],
-        "desc": "기본 대사 · 영양 상태와 신체 밸런스를 평가합니다.",
-        "cost": []
-      },
-      {
-        "n": "02",
-        "name": "웰케어 시그니처 검진",
-        "en": "BODY & MIND · GUT & METABOLIC",
-        "base": "스탠다드 전체",
-        "tests": ["장내 마이크로바이옴 검사", "체성분 검사", "뇌파 검사", "우울 · 불안 척도 설문 (BDI · BAI)"],
-        "desc": "장내 환경을 중심으로 대사 · 영양 · 신체 구성까지 분석하는 웰케어 핵심 검진입니다.",
-        "cost": []
-      },
-      {
-        "n": "03",
-        "name": "웰케어 어드밴스드 검진",
-        "en": "GUT-BRAIN & IMMUNE",
-        "base": "시그니처 전체",
-        "tests": ["오메가3 검사", "NK 세포 검사", "알츠플러스 검사", "모발 검사", "푸드항체 90종 검사"],
-        "desc": "장내 환경과 면역, 뇌 기능 · 신경계, 식품 반응과 환경적 요인까지 폭넓게 평가합니다.",
-        "cost": []
-      },
-      {
-        "n": "04",
-        "name": "웰케어 프리미엄 검진",
-        "en": "TOTAL FUNCTIONAL MEDICINE",
-        "base": "어드밴스드 전체",
-        "tests": ["아미노산 검사", "혈액 중금속 4종", "테라젠 유전자 검사 (Platinum Lite · GeneStyle)", "텔로미어 검사"],
-        "desc": "장 · 뇌 · 대사 통합 분석에 유전적 특성과 생물학적 노화 지표까지 더한 가장 넓은 범위의 검진입니다.",
-        "cost": []
-      }
-    ]
+    "title": "웰케어 검진",
+    "lead": [
+      "기본 검진으로 지금 내 몸의 균형을 확인하고,",
+      "필요한 부분은 추가 검진 패키지로 더 자세히 살펴봅니다."
+    ],
+    "basic": {
+      "title": "기본 검진",
+      "desc": "모든 분이 함께 받는 기본 검사입니다.",
+      "steps": [
+        {
+          "name": "자율신경계 · 당독소 검사",
+          "desc": "심박변이도로 스트레스를 평가하고, 당독소로 신체 노화 · 만성 염증 · 당 대사 상태를 확인합니다."
+        },
+        {
+          "name": "진료",
+          "desc": "자율신경계 · 당독소 검사 결과를 설명하고, 지금 불편한 증상을 상담합니다."
+        },
+        {
+          "name": "혈액검사",
+          "desc": "일반혈액(CBC) · 간 · 신장 기능 · 콜레스테롤 · 혈당 · 호르몬(갑상선 · 부신 · 성장 · 남성호르몬 등) · 영양 평가(비타민 D · 구리 · 아연 · 호모시스테인 · 펩시노겐 · 페리틴)"
+        },
+        {
+          "name": "소변유기산 검사",
+          "desc": "미토콘드리아 · 신경전달물질 · 해독 기능 · 장내세균군 등 54종 대사 분석"
+        }
+      ]
+    },
+    "plus": {
+      "title": "추가 검진 패키지",
+      "desc": "걱정되는 부분에 맞춰 기본 검진에 더해 받습니다. 각 항목은 하나씩 골라 받을 수도 있습니다.",
+      "packages": [
+        {
+          "name": "심혈관 · 콜레스테롤",
+          "when": "혈관 건강이 걱정될 때",
+          "tests": [
+            "지단백 검사 3종",
+            "오메가3/6 검사",
+            "안저혈관 검사"
+          ]
+        },
+        {
+          "name": "장 건강",
+          "when": "더부룩함 · 변비 · 설사가 잦을 때",
+          "tests": [
+            "장 마이크로바이옴 (칸디다 포함)",
+            "푸드항체(IgG4) 222종"
+          ]
+        },
+        {
+          "name": "뇌 기능 · 인지",
+          "when": "기억력 · 집중력 변화가 느껴질 때",
+          "tests": [
+            "뇌파 · 경도인지장애(MCI)",
+            "알츠플러스 (알츠하이머)",
+            "APOE (치매 유전자)"
+          ]
+        },
+        {
+          "name": "다이어트 · 대사 · 영양",
+          "when": "체중 · 혈당 관리가 필요할 때",
+          "tests": [
+            "오메가3/6 검사",
+            "체성분 검사",
+            "연속혈당측정기 (CGM)",
+            "인슐린 · C-펩타이드"
+          ]
+        },
+        {
+          "name": "해독 (중금속 · 환경호르몬)",
+          "when": "생활 속 노출이 걱정될 때",
+          "tests": [
+            "혈액 중금속 5종",
+            "모발 미네랄 · 중금속",
+            "환경호르몬 (소변)"
+          ]
+        },
+        {
+          "name": "여성 건강 · 갱년기",
+          "when": "생리 불편 · 갱년기 변화가 있을 때",
+          "tests": [
+            "여성호르몬 5종",
+            "DUTCH 여성호르몬 검사 · 성호르몬 대사"
+          ]
+        },
+        {
+          "name": "심리 · 정신 건강",
+          "when": "스트레스 · 불안 · 우울감이 있을 때",
+          "tests": [
+            "심리 평가",
+            "뇌파 (QEEG)"
+          ]
+        }
+      ]
+    },
+    "costNote": "비용은 상담 시 안내해 드립니다.",
+    "cost": []
   },
   "kids": {
     "title": "웰케어 어린이 검진",
     "lead": [
       "아이의 대사 · 영양 · 장 건강과 성장 환경을 함께 살펴보는 기능의학 검진입니다.",
-      "혈액검사가 어려운 아이는 소변 · 모발 · 대변 검사로, 혈액검사가 가능한 아이는 혈액검사까지 더해 살펴봅니다."
+      "혈액검사가 어려운 아이는 소변 · 모발 · 대변 검사로,",
+      "혈액검사가 가능한 아이는 혈액검사까지 더해 살펴봅니다."
     ],
     "tiers": [
       {
         "n": "01",
         "name": "웰케어 키즈 검진",
         "target": "혈액검사가 어려운 아이",
-        "tests": ["소변유기산 검사", "모발 검사 (중금속 · 미네랄)", "자율신경계 검사 (HRV, 만 4세 이상)", "마이크로바이옴 검사", "키 · 몸무게"],
+        "tests": [
+          "소변유기산 검사",
+          "모발 검사 (중금속 · 미네랄)",
+          "자율신경계 검사 (HRV, 만 4세 이상)",
+          "마이크로바이옴 검사",
+          "키",
+          "몸무게"
+        ],
         "cost": []
       },
       {
         "n": "02",
         "name": "웰케어 키즈 플러스 검진",
         "target": "혈액검사가 가능한 아이",
-        "tests": ["소변유기산 검사", "혈액검사 (성장호르몬 · 비타민 포함)", "자율신경계 검사 (HRV, 만 4세 이상)", "마이크로바이옴 검사", "키 · 몸무게"],
+        "tests": [
+          "소변유기산 검사",
+          "혈액검사 (성장호르몬 · 비타민 포함)",
+          "자율신경계 검사 (HRV, 만 4세 이상)",
+          "마이크로바이옴 검사",
+          "키",
+          "몸무게"
+        ],
         "cost": []
       },
       {
         "n": "03",
         "name": "웰케어 그로스 검진 (GROWTH)",
         "target": "발달이 궁금한 아이 (발달 검진)",
-        "tests": ["소변유기산 검사", "혈액검사 (MTHFR 유전자 포함)", "뇌파 검사 (QEEG)", "마이크로바이옴 검사"],
+        "tests": [
+          "소변유기산 검사",
+          "혈액검사 (MTHFR 유전자 포함)",
+          "뇌파 검사 (QEEG)",
+          "마이크로바이옴 검사"
+        ],
         "cost": []
       }
     ],
@@ -92,24 +169,91 @@
       }
     ],
     "blood": [
-      { "group": "혈액세포 · 혈액건강", "items": "RBC, RBC Index, Hb, Hct, WBC, WBC Diff, Platelet", "plus": true, "growth": true },
-      { "group": "염증 · 면역 상태", "items": "CRP, WBC, WBC Diff", "plus": true, "growth": true },
-      { "group": "신경 · 뇌 건강", "items": "NSE", "plus": false, "growth": true },
-      { "group": "메틸레이션 · 유전", "items": "MTHFR 유전자, Homocysteine", "plus": false, "growth": true },
-      { "group": "갑상선 기능", "items": "TSH, Free T3, Free T4", "plus": true, "growth": true },
-      { "group": "혈당 대사", "items": "Glucose", "plus": true, "growth": true },
-      { "group": "지질 · 심혈관계 대사", "items": "Total Cholesterol, HDL, LDL-C, TG", "plus": true, "growth": true },
-      { "group": "간 · 담도 및 해독", "items": "AST, ALT, r-GTP, ALP, Total bilirubin", "plus": true, "growth": true },
-      { "group": "신장 기능 및 단백질", "items": "BUN, Creatinine, eGFR, Total Protein, Albumin", "plus": true, "growth": true },
-      { "group": "미네랄", "items": "Calcium, Magnesium, Zinc, Copper, Phosphorus", "plus": true, "growth": true },
-      { "group": "부신 · 스트레스", "items": "Cortisol, DHEA", "plus": true, "growth": false },
-      { "group": "성장 호르몬", "items": "IGF-1, IGF-BP3", "plus": true, "growth": false },
-      { "group": "철분 · 영양", "items": "Ferritin, Homocysteine, Vitamin D, Folate, Vit B12", "plus": true, "growth": true }
+      {
+        "group": "혈액세포 · 혈액건강",
+        "items": "RBC, RBC Index, Hb, Hct, WBC, WBC Diff, Platelet",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "염증 · 면역 상태",
+        "items": "CRP, WBC, WBC Diff",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "신경 · 뇌 건강",
+        "items": "NSE",
+        "plus": false,
+        "growth": true
+      },
+      {
+        "group": "메틸레이션 · 유전",
+        "items": "MTHFR 유전자, Homocysteine",
+        "plus": false,
+        "growth": true
+      },
+      {
+        "group": "갑상선 기능",
+        "items": "TSH, Free T3, Free T4",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "혈당 대사",
+        "items": "Glucose",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "지질 · 심혈관계 대사",
+        "items": "Total Cholesterol, HDL, LDL-C, TG",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "간 · 담도 및 해독",
+        "items": "AST, ALT, r-GTP, ALP, Total bilirubin",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "신장 기능 및 단백질",
+        "items": "BUN, Creatinine, eGFR, Total Protein, Albumin",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "미네랄",
+        "items": "Calcium, Magnesium, Zinc, Copper, Phosphorus",
+        "plus": true,
+        "growth": true
+      },
+      {
+        "group": "부신 · 스트레스",
+        "items": "Cortisol, DHEA",
+        "plus": true,
+        "growth": false
+      },
+      {
+        "group": "성장 호르몬",
+        "items": "IGF-1, IGF-BP3",
+        "plus": true,
+        "growth": false
+      },
+      {
+        "group": "철분 · 영양",
+        "items": "Ferritin, Homocysteine, Vitamin D, Folate, Vit B12",
+        "plus": true,
+        "growth": true
+      }
     ]
   },
   "custom": {
     "title": "웰케어 맞춤 검진",
-    "lead": ["첫 상담에서 증상과 걱정되는 부분을 듣고, 꼭 필요한 검사만 골라 나에게 맞는 검진을 구성합니다."],
+    "lead": [
+      "첫 상담에서 증상과 걱정되는 부분을 듣고, 꼭 필요한 검사만 골라 나에게 맞는 검진을 구성합니다."
+    ],
     "cost": []
   }
 }

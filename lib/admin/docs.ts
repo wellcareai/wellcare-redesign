@@ -62,7 +62,7 @@ export const DOCS: DocMeta[] = [
     path: "content/data/checkups.json",
     title: "웰케어 검진 프로그램",
     group: GROUPS.tests,
-    note: "성인 · 어린이 · 맞춤 검진. 성인 base 는 '스탠다드 전체' 같은 앞 단계 한 줄, tests 는 그 단계에서 더하는 검사. 어린이 혈액검사 표의 plus · growth 는 ○ 여부. 비용은 값을 넣을 때만 보입니다.",
+    note: "웰케어 검진(기본 검진 steps + 추가 검진 패키지 packages) · 어린이 · 맞춤 검진. 어린이 혈액검사 표의 plus · growth 는 ○ 여부. 비용은 값을 넣을 때만 보입니다.",
   },
   {
     id: "articles",

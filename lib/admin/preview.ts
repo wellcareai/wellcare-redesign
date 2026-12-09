@@ -11,7 +11,7 @@ const FIXED: Record<string, PreviewPage[]> = {
   clinic: [HOME, { label: "진료시간 · 오시는 길", href: "/about/visit" }],
   programs: [HOME, { label: "진료 분야", href: "/functional" }, { label: "특수 프로그램(HBOT)", href: "/special/hbot" }],
   "test-items": [{ label: "진료 분야(검사 표)", href: "/functional/fatigue" }],
-  checkups: [{ label: "웰케어 검진 프로그램", href: "/checkup" }, { label: "성인 검진", href: "/checkup/adult" }, { label: "어린이 검진", href: "/checkup/kids" }, { label: "맞춤 검진", href: "/checkup/custom" }],
+  checkups: [{ label: "웰케어 검진 프로그램", href: "/checkup" }, { label: "웰케어 검진", href: "/checkup/adult" }, { label: "홈", href: "/" }, { label: "어린이 검진", href: "/checkup/kids" }, { label: "맞춤 검진", href: "/checkup/custom" }],
   articles: [{ label: "소식 · 칼럼", href: "/news" }],
   "non-covered": [{ label: "비급여 진료비", href: "/non-covered" }],
   doctors: [{ label: "의료진", href: "/about/doctors" }, { label: "진료시간 · 오시는 길", href: "/about/visit" }, HOME],
