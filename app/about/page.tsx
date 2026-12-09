@@ -96,8 +96,10 @@ export default function AboutPage() {
               <p className="text-caption font-bold text-accent">진료 철학</p>
               <h2 id="about-philosophy" className="text-h2 text-primary">
                 <span className="block">{PHILOSOPHY_TITLE[0]}</span>
-                <span className="block text-accent">{PHILOSOPHY_TITLE[1]}</span>
-                <span className="block">{PHILOSOPHY_TITLE[2]}</span>
+                {/* 12-09: 마지막 '의사' 한 단어가 따로 한 줄로 떨어지지 않게 앞줄에 잇는다(글자 · 강조는 그대로) */}
+                <span className="block">
+                  <span className="text-accent">{PHILOSOPHY_TITLE[1]}</span> {PHILOSOPHY_TITLE[2]}
+                </span>
               </h2>
             </div>
             <figure className="flex flex-col gap-5 rounded-card bg-white p-6 sm:flex-row sm:items-start md:p-8">

@@ -849,8 +849,16 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li,
+  dd,
+  summary,
+  blockquote {
     text-wrap: pretty;
+  }
+  /* 마지막 줄에 한 단어만 남는 글 — components/WrapFix.tsx 가 건다(2026-12-09). 줄 길이를 고르게 */
+  [data-wrap="balance"] {
+    text-wrap: balance;
   }
 
   h3,
