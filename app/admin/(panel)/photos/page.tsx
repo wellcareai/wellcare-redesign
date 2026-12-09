@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import AdminHead, { AdminNote } from "@/components/admin/AdminHead";
+import PreviewDock from "@/components/admin/PreviewDock";
+import { previewPages } from "@/lib/admin/preview";
 import PhotoAdmin from "@/components/admin/PhotoAdmin";
 import { PHOTOS_DOC, readDoc, storageMode } from "@/lib/admin/docs";
 import type { PhotosDoc } from "@/lib/admin/photo-logic";
@@ -34,6 +36,7 @@ export default async function PhotosPage() {
         </ul>
       </AdminNote>
       <PhotoAdmin initialDoc={doc} initialSha={loaded.sha} />
+      <PreviewDock pages={previewPages("photos")} mode={mode} />
     </div>
   );
 }
