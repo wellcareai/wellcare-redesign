@@ -49,7 +49,10 @@ function SocialIcon({ k }: { k: (typeof SOCIAL)[number]["key"] }) {
  */
 export default function Footer() {
   // 2026-12-08: 외국어 안내 쪽에서는 그 언어 바닥글 — 주소로 언어를 알아야 해서 클라이언트 부품이 됐다(서버에서도 그대로 그려진다)
-  const locale = localeOf(usePathname());
+  const pathname = usePathname();
+  const locale = localeOf(pathname);
+  // 관리 쪽(/admin)은 자기 틀만 쓴다 — 2026-12-09
+  if (pathname.startsWith("/admin")) return null;
   if (locale) return <IntlFooter locale={locale} />;
   return (
     // 2026-12-07 헬로웰 톤: 레퍼런스 바닥글처럼 왼쪽 병원 이름 | 오른쪽에 주소 · 사업자 정보 · 메뉴 · 전화 · 저작권을 세로로 쌓는다

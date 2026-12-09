@@ -48,7 +48,7 @@ export default function PhotoAdmin({ initialDoc, initialSha }: { initialDoc: Pho
     <div className="flex flex-col gap-12">
       {groups.map((g) => (
         <section key={g} aria-labelledby={`photos-${g}`} className="flex flex-col gap-5">
-          <h2 id={`photos-${g}`} className="text-h3 text-primary">
+          <h2 id={`photos-${g}`} className="text-[20px] font-bold text-primary">
             {g}
           </h2>
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

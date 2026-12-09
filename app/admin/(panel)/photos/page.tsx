@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdminHead, { AdminNote } from "@/components/admin/AdminHead";
 import PhotoAdmin from "@/components/admin/PhotoAdmin";
 import { PHOTOS_DOC, readDoc, storageMode } from "@/lib/admin/docs";
 import type { PhotosDoc } from "@/lib/admin/photo-logic";
@@ -15,11 +16,10 @@ export default async function PhotosPage() {
   const mode = storageMode();
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex max-w-[860px] flex-col gap-3">
-        <p className="text-eyebrow text-accent">사진</p>
-        <h1 className="text-h2 text-primary">사진 바꾸기</h1>
-        <ul className="flex flex-col gap-1.5 text-small text-secondary">
+    <div className="flex flex-col gap-6">
+      <AdminHead group="사진" title="사진 바꾸기" />
+      <AdminNote>
+        <ul className="flex flex-col gap-1">
           <li>· [사진 바꾸기]로 고르면 미리보기가 바로 보입니다. [저장]을 눌러야 사이트에 올라갑니다.</li>
           <li>· 큰 사진은 올리기 전에 브라우저에서 긴 변 2400px · 4MB 이하로 줄입니다. jpg · png · webp, 원본 20MB까지 받습니다.</li>
           <li>· 사진 설명(alt)은 꼭 적어 주세요. 화면을 못 보는 분과 검색에 쓰입니다.</li>
@@ -32,7 +32,7 @@ export default async function PhotosPage() {
           </li>
           <li>· 저서 표지와 웰케어TV 썸네일은 여기서 바꾸지 않습니다.</li>
         </ul>
-      </div>
+      </AdminNote>
       <PhotoAdmin initialDoc={doc} initialSha={loaded.sha} />
     </div>
   );

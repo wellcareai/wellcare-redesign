@@ -35,6 +35,9 @@ export default function Header() {
     if (el instanceof HTMLElement && nav.current?.contains(el)) el.blur();
   }, [pathname]);
 
+  // 관리 쪽(/admin)은 자기 틀(옆 메뉴)만 쓴다 — 2026-12-09
+  if (pathname.startsWith("/admin")) return null;
+
   const locale = localeOf(pathname);
   if (locale) return <IntlHeader locale={locale} />;
 

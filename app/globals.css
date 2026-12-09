@@ -957,3 +957,28 @@
     overflow: hidden;
   }
 }
+
+/*
+ * 관리 쪽(/admin) 틀 — 2026-12-09 사용자 "전체적인 어드민 디자인을 다 저렇게"(ERP 형 화면 참고).
+ * 옅은 회색 바탕 위 흰 판(모서리 12 · 1px 선 · 그림자 없음), 작은 버튼(높이 40 · 모서리 8). 토큰 값만 이 범위에서 바꿔 card · btn · 입력 칸이 따라온다.
+ * 층 밖에 둔 것은 btn 유틸리티 크기를 이 범위에서만 이기기 위해서다.
+ */
+.admin {
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-sm: 8px;
+  --color-line: #e3e7ec;
+  --admin-canvas: #f6f7f9;
+  background-color: var(--admin-canvas);
+}
+.admin .btn {
+  min-height: 40px;
+  padding: 7px 16px;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.admin .admin-panel {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background-color: var(--color-white);
+}

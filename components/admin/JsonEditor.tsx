@@ -230,7 +230,7 @@ function summaryOf(v: J, i: number): string {
   return `${i + 1}번째`;
 }
 
-const INPUT = "w-full border border-line bg-white px-3 py-2 text-body text-primary outline-none focus:border-accent disabled:bg-footer disabled:text-tertiary";
+const INPUT = "w-full rounded-sm border border-[#d5dae1] bg-white px-3 py-2 text-[16px] text-primary outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:bg-[#f1f3f5] disabled:text-tertiary";
 
 function Field({ value, path, label, readonly, onChange }: { value: J; path: Path; label: string; readonly: boolean; onChange: (p: Path, v: J) => void }) {
   if (typeof value === "string" || value === null) {
@@ -296,11 +296,11 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
               <thead>
                 <tr>
                   {cols.map((c) => (
-                    <th key={c} scope="col" className="border-b border-line px-1 pb-2 text-caption font-semibold text-secondary">
+                    <th key={c} scope="col" className="border-b border-line bg-[#f6f7f9] px-2 py-2.5 text-[16px] font-semibold text-secondary">
                       {labelOf(c)}
                     </th>
                   ))}
-                  <th scope="col" className="w-[120px] border-b border-line pb-2">
+                  <th scope="col" className="w-[120px] border-b border-line bg-[#f6f7f9] pb-2">
                     <span className="sr-only">순서 · 삭제</span>
                   </th>
                 </tr>
@@ -358,7 +358,7 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
               </tbody>
             </table>
           )}
-          <button type="button" onClick={add} className="self-start text-small text-accent hover:underline">
+          <button type="button" onClick={add} className="self-start rounded-sm border border-dashed border-[#c5ccd6] px-3 py-1.5 text-[16px] font-semibold text-accent hover:border-accent hover:bg-tint">
             + 줄 추가
           </button>
         </fieldset>
@@ -370,7 +370,7 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
           {label} <span className="font-normal text-tertiary">{value.length}</span>
         </legend>
         {value.map((item, i) => (
-          <div key={i} className={primitive ? "flex items-start gap-2" : "card flex flex-col gap-3 p-4"}>
+          <div key={i} className={primitive ? "flex items-start gap-2" : "flex flex-col gap-3 rounded-[10px] border border-line bg-[#fafbfc] p-4"}>
             {primitive ? (
               <div className="min-w-0 flex-1">
                 <Field value={item} path={[...path, i]} label={`${i + 1}`} readonly={false} onChange={onChange} />
@@ -393,7 +393,7 @@ function Node({ value, path, label, depth, onChange }: { value: J; path: Path; l
             </div>
           </div>
         ))}
-        <button type="button" onClick={add} className="self-start text-small text-accent hover:underline">
+        <button type="button" onClick={add} className="self-start rounded-sm border border-dashed border-[#c5ccd6] px-3 py-1.5 text-[16px] font-semibold text-accent hover:border-accent hover:bg-tint">
           + 항목 추가
         </button>
       </fieldset>
@@ -475,29 +475,29 @@ export default function JsonEditor({
     });
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="sticky top-0 z-10 -mx-5 flex flex-wrap items-center gap-3 border-b border-line bg-white/95 px-5 py-3 backdrop-blur lg:-mx-10 lg:px-10">
+    <div className="flex max-w-[980px] flex-col gap-4">
+      <div className="admin-panel sticky top-3 z-10 flex flex-wrap items-center gap-3 px-4 py-3">
         <input
           className={`${INPUT} max-w-[360px] flex-1`}
           placeholder="변경 메모 (선택) — 예: 토요일 진료시간 변경"
           value={memo}
           onChange={(e) => setMemo(e.target.value)}
         />
-        <button type="button" onClick={submit} disabled={pending || !dirty} className="btn btn-solid disabled:opacity-50">
+        <button type="button" onClick={submit} disabled={pending || !dirty} className="btn btn-brand disabled:opacity-50">
           {pending ? "저장 중…" : "저장"}
         </button>
         {dirty && !pending && <span className="text-caption text-accent">저장하지 않은 변경이 있습니다</span>}
         {result && <span className={`text-small ${result.ok ? "text-accent" : "text-[#b4453a]"}`}>{result.message}</span>}
       </div>
 
-      <div className="max-w-[900px]">
+      <div className="admin-panel p-5 md:p-7">
         <InitialDoc.Provider value={initial}>
           <Node value={doc} path={[]} label={Array.isArray(doc) ? "항목" : ""} depth={0} onChange={onChange} />
         </InitialDoc.Provider>
       </div>
 
-      <details className="max-w-[900px] border-t border-line pt-6">
-        <summary className="cursor-pointer text-small text-secondary">원본 JSON 으로 고치기</summary>
+      <details className="admin-panel px-5 py-4 md:px-7">
+        <summary className="cursor-pointer text-[16px] font-semibold text-secondary">원본 JSON 으로 고치기</summary>
         <div className="mt-4 flex flex-col gap-3">
           <p className="text-caption text-tertiary">항목 이름은 바꾸지 말고 값만 고치세요. 적용을 누르면 위 폼에 반영되고, 저장은 따로 눌러야 합니다.</p>
           <textarea

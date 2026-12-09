@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AdminHead, { AdminNote } from "@/components/admin/AdminHead";
 import JsonEditor from "@/components/admin/JsonEditor";
 import { saveDoc } from "@/lib/admin/actions";
 import { DOCS, findDoc, readDoc } from "@/lib/admin/docs";
@@ -23,21 +24,23 @@ export default async function EditDoc({ params }: Props) {
   const loaded = await readDoc(meta);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <p className="text-eyebrow text-accent">{meta.group}</p>
-        <h1 className="text-h2 text-primary">{meta.title}</h1>
-        <p className="text-small text-tertiary">
-          {meta.path}
-          {meta.note && ` · ${meta.note}`}
-        </p>
-        <p className="text-small text-secondary">
-          문장은 병원이 쓴 그대로 두는 것이 원칙입니다. 최상급·효과 보장 표현(국내 최고, 완치 등)은 의료법 제56조에 걸리니 피해 주세요.{" "}
-          <Link href="/" className="link-line" target="_blank">
+    <div className="flex flex-col gap-4">
+      <AdminHead
+        group={meta.group}
+        title={meta.title}
+        desc={
+          <>
+            <span className="text-tertiary">{meta.path}</span>
+            {meta.note && ` · ${meta.note}`}
+          </>
+        }
+        actions={
+          <Link href="/" className="btn" target="_blank">
             사이트 보기
           </Link>
-        </p>
-      </div>
+        }
+      />
+      <AdminNote>문장은 병원이 쓴 그대로 두는 것이 원칙입니다. 최상급·효과 보장 표현(국내 최고, 완치 등)은 의료법 제56조에 걸리니 피해 주세요.</AdminNote>
       <JsonEditor id={meta.id} initialText={loaded.text} sha={loaded.sha} save={saveDoc} />
     </div>
   );

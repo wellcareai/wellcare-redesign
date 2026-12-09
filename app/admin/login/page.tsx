@@ -20,10 +20,10 @@ async function Gate() {
 
 export default function AdminLogin() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center gap-8 px-5 py-20">
+    <div className="admin flex min-h-svh flex-col items-center justify-center gap-7 px-5 py-20">
       <div className="flex flex-col items-center gap-1">
         <span className="font-logo text-[22px] font-medium text-primary">WELLCARE</span>
-        <span className="text-caption text-tertiary">홈페이지 관리</span>
+        <span className="text-[16px] font-semibold text-secondary">홈페이지 관리</span>
       </div>
       <Suspense fallback={<p className="text-small text-tertiary">확인 중…</p>}>
         <Gate />

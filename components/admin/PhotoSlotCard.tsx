@@ -118,7 +118,7 @@ export default function PhotoSlotCard({ title, page, src, alt, optional, adding,
   }
 
   return (
-    <article className="flex flex-col gap-4 rounded-card border border-line bg-white p-4 md:p-5" aria-busy={status !== "idle"}>
+    <article className="flex flex-col gap-4 admin-panel p-4 md:p-5" aria-busy={status !== "idle"}>
       <header className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <h3 className="text-body font-semibold text-primary">{title}</h3>
