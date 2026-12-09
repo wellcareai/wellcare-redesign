@@ -982,3 +982,10 @@
   border-radius: 12px;
   background-color: var(--color-white);
 }
+/* 미리보기 판을 고정하면(PreviewDock 이 html 에 --admin-preview-w 를 건다) 본문이 그 폭만큼 비켜서 나란히 보인다 */
+@media (min-width: 64rem) {
+  .admin .admin-main {
+    padding-right: calc(2rem + var(--admin-preview-w, 0px));
+    transition: padding-right 0.2s;
+  }
+}

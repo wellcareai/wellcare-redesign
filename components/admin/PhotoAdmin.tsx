@@ -29,6 +29,7 @@ export default function PhotoAdmin({ initialDoc, initialSha }: { initialDoc: Pho
     try {
       const r = await savePhoto(form);
       if (r.ok) {
+        window.dispatchEvent(new Event("admin:saved"));
         setDoc(r.doc);
         if (r.sha) setSha(r.sha);
       }

@@ -42,7 +42,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </form>
             </div>
           </aside>
-          <div className="min-w-0 flex-1 px-4 py-6 md:px-6 lg:px-8 lg:py-7">{children}</div>
+          <div className="admin-main min-w-0 flex-1 px-4 py-6 md:px-6 lg:px-8 lg:py-7">{children}</div>
         </div>
       </Gate>
     </Suspense>

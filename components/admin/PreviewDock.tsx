@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { PreviewPage } from "@/lib/admin/preview";
 
 /**
@@ -8,16 +8,38 @@ import type { PreviewPage } from "@/lib/admin/preview";
  * 화면 오른쪽 가장자리의 '미리보기' 손잡이에 마우스를 올리면(또는 눌러 고정하면) 그 문서가 보이는 사이트 쪽이 오른쪽 판에 뜬다.
  * - 사이트 쪽을 그대로 iframe 으로 띄운다: 모바일(390 폭) · PC(1280 폭을 줄여서). 쪽이 여럿이면 고른다.
  * - **저장된 내용만 보인다.** 원고는 빌드 때 읽히므로 저장 전 입력은 반영되지 않는다 — 저장 뒤 [새로고침].
+ * - 고정: 손잡이나 판 안 [고정]을 누르면 판이 편집 화면 옆에 나란히 붙고(본문이 그 폭만큼 비켜남) 다음에 와도 그대로다(localStorage). Esc · 다시 누르면 풀림.
+ * - 저장이 끝나면(admin:saved) 저절로 다시 불러온다. 깃허브 모드는 배포가 끝나는 1.5분 · 2.5분 뒤에.
  * - iframe 은 처음 열 때 붙인다(편집 화면을 열 때마다 사이트 쪽을 받지 않게).
  */
 
 const PC_W = 1280;
 const MOBILE_W = 390;
+const PC_PANEL = 680;
+const HANDLE_W = 44;
+const PIN_KEY = "wc-admin-preview-pin";
+const PIN_EVENT = "admin:preview-pin";
+
+function subscribePin(cb: () => void) {
+  window.addEventListener(PIN_EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(PIN_EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+}
+const readPin = () => localStorage.getItem(PIN_KEY) === "1";
+function writePin(on: boolean) {
+  localStorage.setItem(PIN_KEY, on ? "1" : "0");
+  window.dispatchEvent(new Event(PIN_EVENT));
+}
 
 export default function PreviewDock({ pages, mode }: { pages: PreviewPage[]; mode: "github" | "local" }) {
   const [hover, setHover] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // 고정 상태는 localStorage 에 둔다(다음에 와도 그대로). 서버에서는 늘 풀린 상태로 그린다
+  const pinned = useSyncExternalStore(subscribePin, readPin, () => false);
+  const [opened, setMounted] = useState(false);
+  const mounted = opened || pinned;
   const [view, setView] = useState<"mobile" | "pc">("mobile");
   const [href, setHref] = useState(pages[0]?.href ?? "/");
   const [tick, setTick] = useState(0);
@@ -34,9 +56,43 @@ export default function PreviewDock({ pages, mode }: { pages: PreviewPage[]; mod
     return () => ro.disconnect();
   }, [mounted]);
 
+  // 고정하면 본문이 판 폭만큼 비켜난다(globals.css .admin-main)
+  const panelWidth = view === "pc" ? PC_PANEL : MOBILE_W + 34;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (pinned) root.style.setProperty("--admin-preview-w", `${panelWidth + HANDLE_W}px`);
+    else root.style.removeProperty("--admin-preview-w");
+    return () => {
+      root.style.removeProperty("--admin-preview-w");
+    };
+  }, [pinned, panelWidth]);
+
+  // 저장이 끝나면 다시 불러온다
+  useEffect(() => {
+    const timers: number[] = [];
+    const onSaved = () => {
+      const bump = () => setTick((t) => t + 1);
+      if (mode === "local") timers.push(window.setTimeout(bump, 600));
+      else timers.push(window.setTimeout(bump, 90_000), window.setTimeout(bump, 150_000));
+    };
+    window.addEventListener("admin:saved", onSaved);
+    return () => {
+      window.removeEventListener("admin:saved", onSaved);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [mode]);
+
+  const pin = (on: boolean) => {
+    setMounted(true);
+    writePin(on);
+  };
+
   useEffect(() => {
     if (!pinned) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPinned(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      writePin(false);
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [pinned]);
@@ -52,7 +108,7 @@ export default function PreviewDock({ pages, mode }: { pages: PreviewPage[]; mod
     closeTimer.current = window.setTimeout(() => setHover(false), 180);
   };
 
-  const panelW = view === "pc" ? 680 : MOBILE_W + 34;
+  const panelW = panelWidth;
   const scale = view === "pc" ? (panelW - 34) / PC_W : 1;
   const frameW = view === "pc" ? PC_W : MOBILE_W;
   const SEG = "min-h-[36px] rounded-[6px] px-3 text-[16px] font-semibold transition-colors";
@@ -68,10 +124,7 @@ export default function PreviewDock({ pages, mode }: { pages: PreviewPage[]; mod
         type="button"
         aria-expanded={open}
         aria-controls="admin-preview"
-        onClick={() => {
-          setMounted(true);
-          setPinned((p) => !p);
-        }}
+        onClick={() => pin(!pinned)}
         onFocus={() => setMounted(true)}
         className={`mt-[30vh] flex h-fit flex-col items-center gap-2 self-start rounded-l-[10px] border border-r-0 px-2.5 py-4 text-[16px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
           pinned ? "border-brand bg-brand text-white" : "border-line bg-white text-accent hover:bg-tint"
@@ -98,7 +151,7 @@ export default function PreviewDock({ pages, mode }: { pages: PreviewPage[]; mod
               aria-label="미리 볼 쪽"
               value={href}
               onChange={(e) => setHref(e.target.value)}
-              className="min-h-[40px] min-w-0 flex-1 rounded-[8px] border border-[#d5dae1] bg-white px-2 text-[16px] text-primary outline-none focus:border-accent"
+              className="order-last min-h-[40px] w-full rounded-[8px] border border-[#d5dae1] bg-white px-2 text-[16px] text-primary outline-none focus:border-accent"
             >
               {pages.map((p) => (
                 <option key={p.href} value={p.href}>
@@ -110,9 +163,12 @@ export default function PreviewDock({ pages, mode }: { pages: PreviewPage[]; mod
           <button type="button" onClick={() => setTick((t) => t + 1)} className="btn ml-auto">
             새로고침
           </button>
+          <button type="button" aria-pressed={pinned} onClick={() => pin(!pinned)} className={`btn ${pinned ? "btn-brand" : ""}`}>
+            {pinned ? "고정 풀기" : "고정"}
+          </button>
         </div>
         <p className="text-[16px] leading-[1.5] text-tertiary">
-          저장된 내용이 보입니다. 저장 전 입력은 아직 반영되지 않습니다.{mode === "github" ? " 저장하고 1~2분 뒤 [새로고침]을 누르세요." : " 저장한 뒤 [새로고침]을 누르세요."}
+          저장된 내용이 보입니다. 저장 전 입력은 아직 반영되지 않습니다.{mode === "github" ? " 저장하면 1~2분 뒤 저절로 다시 불러옵니다." : " 저장하면 저절로 다시 불러옵니다."}
         </p>
         <div ref={box} className="relative min-h-0 flex-1 overflow-hidden rounded-[10px] border border-line bg-[#f6f7f9]">
           {mounted && (

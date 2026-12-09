@@ -469,6 +469,7 @@ export default function JsonEditor({
       const r = await save(id, JSON.stringify(doc), sha, memo);
       setResult(r);
       if (r.ok) {
+        window.dispatchEvent(new Event("admin:saved")); // 미리보기 판이 다시 불러온다
         setSavedText(JSON.stringify(doc));
         setMemo("");
       }
